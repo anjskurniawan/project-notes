@@ -4,6 +4,8 @@ Creative Universe adalah portal internal PT Doran Sukses Indonesia. Portal ini m
 
 Guidebook ini mendokumentasikan rancangan portal, alur kerja, hak akses, tampilan, skema database, serta skenario pengujian. Mulai dari [Peta Creative Universe](Creative%20Universe.md) untuk melihat hubungan antara Main App dan setiap modul.
 
+[Kode aplikasi Creative Universe](https://github.com/anjskurniawan/creative-universe-app) memuat implementasi backend Laravel dan pengujian.
+
 ## Navigasi panduan
 
 | Bagian | Cakupan |
