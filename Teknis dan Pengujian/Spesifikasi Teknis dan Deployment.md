@@ -8,7 +8,7 @@ Creative Universe menggunakan frontend dan backend terpisah. Target deployment a
 
 | Komponen | Pilihan |
 | --- | --- |
-| Backend | Laravel 11 dengan PHP 8.2, mengikuti batas hosting yang dicatat |
+| Backend | Laravel 10.50.3 dengan PHP 8.2, mengikuti batas hosting yang dicatat |
 | Frontend | Next.js dengan static export. Versi masih perlu dikunci. |
 | Styling | Tailwind CSS |
 | Database | Dikelola melalui phpMyAdmin. Konfirmasi engine dan versi database di cPanel. |
@@ -90,7 +90,7 @@ Polling Messages lokal memakai `GET /api/messages/conversations/{conversation}/m
 
 Messages lokal menggunakan Pusher Channels dengan event privat tanpa isi pesan, otorisasi sesi pada `/broadcasting/auth`, dan pengambilan isi lewat API setelah event. Konfigurasi menggunakan variabel `BROADCAST_DRIVER`, `PUSHER_APP_ID`, `PUSHER_APP_KEY`, `PUSHER_APP_SECRET`, dan `PUSHER_APP_CLUSTER`; nilainya tidak ditulis di vault. Worker terminal membutuhkan Node.js yang menyediakan WebSocket bawaan. Belum ada antrean retry untuk event yang gagal diterbitkan.
 
-Pada pemeriksaan Composer setelah penambahan SDK Pusher, enam advisory dilaporkan untuk `laravel/framework` 10.50.3. Kesesuaian masing-masing advisory dengan konfigurasi dan rencana pembaruan versi Laravel masih harus dianalisis. Versi yang terpasang saat ini berbeda dari target Laravel 11 di catatan ini.
+Pada pemeriksaan Composer setelah penambahan SDK Pusher, enam advisory dilaporkan untuk `laravel/framework` 10.50.3. Kesesuaian masing-masing advisory dengan konfigurasi dan rencana pembaruan versi Laravel masih harus dianalisis.
 
 ### API pelengkapan Messages lokal
 

@@ -87,3 +87,22 @@ P0 adalah keputusan yang memengaruhi beberapa modul atau fondasi rilis. P1 dirin
 2. Kerjakan matriks akses dan status untuk alur itu. Uji dua peran yang paling berbeda, misalnya User luar Creative dan Creative Designer, lalu tambahkan Admin, SPV, dan Manajer sesuai titik keputusan.
 3. Turunkan tabel, kontrak API, notifikasi, akses percakapan, dan skenario gagal dari alur tersebut. Isi kebutuhan Home berdasarkan tindakan yang benar-benar wajib dilakukan setiap peran.
 4. Ulangi pola yang sama untuk Video dan Foto, Retail Store, Creative Space, dan Form sesuai urutan rilis yang disepakati.
+
+## Audit implementasi lokal · 30 November 2026
+
+Repo creative-universe-new pada commit 1ec65a9. Pemeriksaan mencocokkan route, controller, migrasi, aset tampilan dan catatan aktif. Suite Laravel dengan SQLite terisolasi lulus 54 tes dan 490 assertion. Semua 17 migrasi lokal tercatat sudah diterapkan, termasuk service_checks, operational_settings dan operational_audit_events. Scheduler mendeklarasikan pemeriksaan operasional setiap jam. Pemeriksaan ini belum menguji runner yang aktif terus-menerus, login Doran nyata, Pusher lintas akun, atau hosting.
+
+| Area | Implementasi dan kelengkapan yang masih terbuka |
+| --- | --- |
+| Fondasi Portal | Login lokal dan Doran, onboarding, persetujuan, role, keanggotaan, pengaturan akun, sesi perangkat dan izin Assessment HRD tersedia di backend. Profil anggota Creative dan spesialisasi khusus belum memiliki migrasi. Katalog modules dan role_permissions masih rancangan. Tabel sessions belum ada dan template memakai sesi file. |
+| Home dan tampilan | Home berbasis role tersedia melalui API dan terminal. Katalog serta navigasi Sub App bergantung pada modul sumber. Repo hanya memiliki view Blade welcome. Frontend portal dan layar yang dirancang di Tampilan belum dibangun. |
+| Help and Support | Belum ada API atau migrasi support_tickets dan support_ticket_events. Antrean bersama Admin, Manajer dan SPV, pengambilan oleh satu petugas, percakapan tertaut, status dan histori pelapor, serta panel pada dashboard masih terbuka. Pengalihan, pembukaan ulang, dan retensi mengikuti keputusan lanjutan pada catatan pemilik. |
+| Dashboard Admin dan Operasional | Ringkasan, audit, health check manual dan terjadwal, serta maintenance lokal tersedia. Cleanup terbatas pada token reset kedaluwarsa. Panel backup membaca laporan operator. Backup, uji restore, runner permanen, konfirmasi endpoint kesehatan Doran, retensi dan cleanup lainnya masih perlu implementasi atau verifikasi operasional sesuai cakupan masing-masing. |
+| Dashboard Pimpinan | Akses dan jumlah persetujuan Creative tersedia. Panel tiket, rekam kerja, ringkasan aktivitas Sub App dan pengelolaan Assessment masih menunggu sumber. |
+| Messages | Chat langsung, pencarian, status baca pribadi, arsip, senyap, lampiran privat dan sinyal Pusher tersedia. Grup ODCS, percakapan tiket, referensi objek dan Calendar belum tersedia. Preview tautan, perekaman voice message, read receipt, indikator mengetik, reaksi dan edit atau hapus berada pada rancangan lanjutan. |
+| Pusat Notifikasi | Peristiwa chat langsung dan onboarding tersedia. Pemicu tiket dan Sub App, pengelompokan, retry broadcast dan penyelarasan popup saat chat yang sama terbuka masih terbuka. |
+| ODCS | Belum ada route, controller atau migrasi domain. Pengajuan Design, workflow Designer dan Pengorder Kerja, timer, review, revisi dan histori belum tersedia. Pengajuan Video dan Foto, jadwal, kuota dan penyerahan hasil juga belum tersedia. |
+| Creative Space | Direktori, showcase, Report dan Assessment bulanan belum tersedia sebagai modul. Pemberian izin Assessment HRD sudah tersedia di pengelolaan akun. Lima tabel Assessment di vault belum memiliki migrasi. |
+| Retail Store | Data toko, Branding, timeline pembukaan, tugas KV, vendor dan ringkasan performa belum tersedia. Tujuh tabel Retail Store di vault belum memiliki migrasi. |
+| Form | Builder, logika cabang, pratinjau, versi terbit, pengisian dan pengelolaan respons belum tersedia. |
+| Deployment | Laravel lokal 10.50.3 sesuai versi yang ditetapkan di vault. Lingkungan deployment tetap shared hosting. Pemeriksaan ini belum memverifikasi build frontend, database dan sesi hosting, routing, batas unggahan, worker, atau prosedur backup dan pemulihan di lingkungan tujuan. |
