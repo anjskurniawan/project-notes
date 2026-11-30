@@ -1,0 +1,52 @@
+# Home dan Navigasi Portal
+
+[[Main App]]
+
+Home adalah halaman awal setelah akses diberikan. Kondisi login, onboarding, dan izin mengikuti Fondasi Portal. Home dibedakan antara User luar Creative dan anggota Creative. User dengan izin Assessment HRD tetap memakai Home User. Tabel berikut berisi ide prioritas konten untuk tahap desain halaman.
+
+| Peran | Informasi yang diusulkan di Home | Aksi utama yang dapat ditawarkan sesuai izin |
+| --- | --- | --- |
+| User luar Creative | Request sendiri, pembaruan yang perlu ditindaklanjuti, dan jalur bantuan. | Buka Sub App untuk membuat request atau lanjutkan review hasil. |
+| Creative Designer | Brief masuk, task yang sedang berjalan atau dijeda, serta antrean berikutnya. | Periksa brief atau kembali ke task aktif. |
+| Creative Video, Content Creator, Video Analyst | Assignment produksi, sesi terjadwal, dan review yang menunggu sesuai peran. | Buka pekerjaan atau jadwal yang ditugaskan. |
+| SPV Design | Review hasil Design, revisi tambahan, dan keputusan jeda sesuai izin. | Buka antrean keputusan. |
+| Manajer | Status kerja tim, keputusan yang menunggu, dan ringkasan lintas modul yang tersedia. | Buka Dashboard Pimpinan atau modul pemilik data. |
+| Admin | Status layanan, akun atau persetujuan yang perlu ditinjau, dan audit operasional. | Buka Dashboard Admin sesuai izin. |
+| User dengan izin Assessment HRD | Home User. | Dapat membuka bagian HRD pada Assessment sesuai izin tambahan. |
+
+## Navigasi dan kondisi halaman
+
+1. Backend menentukan modul dan aksi yang diizinkan. Home menampilkan informasi sesuai peran aktif dan cakupan data. Home mengikuti role utama. Izin tambahan Assessment HRD tidak mengubah Home User. Isi halaman pada tabel masih usulan untuk pembahasan desain berikutnya.
+2. Pisahkan pintu masuk aplikasi dari daftar tindakan pribadi. Setiap ringkasan mengarah ke objek atau daftar yang memilikinya. Tentukan tempat kembali saat pengguna berpindah antarmodul.
+3. Bedakan **belum ada pekerjaan**, **fitur belum tersedia**, **data gagal dimuat**, dan **akses tidak tersedia**. Satu ringkasan yang gagal tidak perlu menghalangi Home jika bagian lain masih dapat dibuka.
+4. Deep link dari notifikasi membuka tujuan hanya setelah pemeriksaan sesi dan izin. Jika tujuan tidak tersedia, tampilkan bantuan navigasi dan pertahankan akses ke portal.
+
+## Data dan kriteria penerimaan
+
+Home membaca role, izin, katalog modul, dan ringkasan dari sumbernya. Usulan awal memakai kode modul dan tautan tujuan stabil. Jangan menggandakan status task atau angka dashboard sebagai data Home. Uji pengguna tanpa modul, perubahan role saat Home terbuka, notifikasi ke objek arsip, sumber statistik gagal, dan tampilan di layar kecil.
+
+## Hasil review Main App
+
+Dasar keputusan berlaku sesuai jawaban pengguna. Bagian berlabel usulan dan detail yang masih menunggu desain belum ditetapkan sebagai aturan final.
+
+- **HOM-01** — Dasar keputusan: Home dibedakan antara User luar Creative dan anggota Creative. User dengan izin Assessment HRD tetap memakai Home User. Isi panel, urutan aksi, dan variasi Creative Video, Content Creator, serta Video Analyst dibahas pada desain halaman.
+- **HOM-02** — Dasar keputusan: Home mengikuti role utama. Izin Assessment HRD ditambahkan kepada User dan tidak membuat Home atau role baru. Kebutuhan multi-role lain belum ada.
+- **HOM-03** — **Usulan.** Home menjadi titik kembali yang tetap. Daftar Sub App menampilkan modul yang boleh dibuka. Pintasan berada di konteks kerja pengguna. Favorit dan riwayat modul diputuskan pada desain halaman.
+- **HOM-04** — Dasar keputusan: dokumen menyiapkan semua modul tanpa menetapkan urutan rilis. Usulan: tampilkan status sementara jika modul yang biasanya dapat diakses sedang dimatikan. Modul di luar izin disembunyikan. Jika tidak ada Sub App, Home tetap dapat menawarkan fitur bersama sesuai izin.
+- **HOM-05** — **Usulan.** contoh tautan adalah notifikasi yang membuka detail task ketika sesi habis. Setelah login, kembali ke tujuan jika onboarding selesai, data masih ada, dan izin berlaku. Jika arsip masih boleh dibaca, buka arsip. Jika tujuan tidak tersedia, arahkan ke daftar modul atau Home dengan keterangan.
+- **HOM-06** — **Usulan.** indikator notifikasi dan tindakan yang menunggu diperbarui setelah ada peristiwa. Ringkasan statistik bisa dimuat ulang dari sumber. Jumlah item per panel dibahas saat desain halaman.
+
+
+## Implementasi lokal Home terminal
+
+- Setelah login, terminal membaca `GET /api/home`. Akun Doran dengan onboarding belum selesai langsung masuk ke alur pengisian atau status onboarding. Setelah kembali, pengguna dapat membuka ulang status atau keluar. Messages, Notifikasi, dan Pengaturan Akun tersedia setelah onboarding selesai.
+- Home menampilkan sapaan, menu sesuai izin, dan jumlah notifikasi belum dibaca dari data penerima. Admin, Manajer, dan SPV Design mendapat tautan dan jumlah permohonan Creative yang menunggu. Akses daftar dan detail akun tetap khusus Admin lokal. Saat kembali ke Home, terminal meminta ulang data sehingga perubahan role atau onboarding berlaku dalam sesi yang sama.
+- Home User tetap berlaku bagi akun User yang memiliki izin tambahan Assessment HRD. Daftar Sub App dan ringkasan kerja menunggu modul sumber. Jumlah nol berarti belum ada item. Jika query ringkasan gagal, terminal menampilkan Gagal dimuat.
+- Menu `creative:terminal` memakai daftar pilihan tunggal: panah atas/bawah untuk memindahkan tanda `[x]`, Enter untuk memilih. Konfirmasi memakai daftar Ya/Tidak. Jika terminal tidak mendukung mode ini, gunakan nomor yang ditampilkan. Isian seperti login, ID, pencarian, dan alasan tetap berupa teks.
+- Uji lokal memakai SQLite. Suite Laravel lulus 44 tes dan 410 assertion. Uji terminal Windows (ConPTY) dengan basis data terisolasi memverifikasi login Admin lokal, pemilihan Dashboard Admin dari Home, Status operasional, dan pembatalan dengan Ctrl+C. Jalur cadangan angka juga diperiksa pada prompt metode login. Home untuk akun Doran belum dicoba secara interaktif pada pemeriksaan ini.
+
+
+Home Admin lokal sudah memiliki pintasan **Dashboard Admin** melalui aksi `admin_dashboard`. Manajer dan SPV membuka persetujuan Creative melalui pintasan mereka sendiri.
+
+
+Home juga menampilkan **Dashboard Pimpinan Creative** untuk Manajer dan SPV Design yang telah menyelesaikan onboarding. Pintasan persetujuan Creative tetap tersedia.

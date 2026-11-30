@@ -1,0 +1,30 @@
+# conversations
+
+Percakapan langsung atau grup yang merujuk ke task ODCS.
+
+Rujukan alur · `Percakapan Langsung dan Grup Task` · [[Tabel Percakapan]]
+
+## Kolom usulan
+
+| Kolom | Tipe logis | Boleh kosong | Kunci |
+| --- | --- | --- | --- |
+| `id` | `bigint` | Tidak | PK |
+| `kind` | `varchar(30)` | Tidak | — |
+| `odcs_task_id` | `bigint` | Ya | UQ |
+| `status` | `varchar(30)` | Tidak | — |
+| `created_at` | `datetime` | Tidak | — |
+| `archived_at` | `datetime` | Ya | — |
+
+## Aturan dan keputusan terbuka
+
+Jika terhubung ke task, satu percakapan per task. Relasi fisik ke tabel task menunggu rancangan ODCS. Tiket merujuk ke percakapan dari tabel support_tickets.
+
+Untuk task ODCS Design, percakapan dibuat sekali ketika pengerjaan dimulai. Tautkan ke identitas task dan arsipkan ketika task selesai. Relasi fisik ke tabel task menunggu rancangan ODCS.
+
+Usulan Main App memisahkan jenis chat langsung, grup task, dan percakapan tiket. Konteks tiket merujuk support_tickets. Keunikan percakapan langsung per pasangan dan aturan arsip masih menunggu keputusan.
+
+Usulan review Main App: satu percakapan langsung per pasangan akun dan pengarsipan pribadi tidak menutup percakapan bagi peserta lain. Arsip per peserta merupakan preferensi tampilan; tentukan penyimpanannya sebelum implementasi.
+
+## Implementasi lokal tahap awal
+
+Migrasi lokal membuat `id`, `kind`, `direct_pair_key` (nullable, unik; ID pasangan terurut untuk chat langsung), `status`, `created_at`, dan `archived_at`. Nilai saat ini `kind=direct` dan `status=active`. `odcs_task_id` belum dibuat karena integrasi ODCS belum dikerjakan. Keunikan pasangan diterapkan sebagai dasar kerja awal MSG-02.
