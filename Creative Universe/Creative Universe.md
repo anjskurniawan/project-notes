@@ -14,7 +14,6 @@ Creative Universe adalah portal internal PT Doran Sukses Indonesia. Tim Creative
 - [[Main App]] — percakapan, notifikasi, pengaturan akun, bantuan, dan kedua dashboard.
 - [[Tampilan]] — dokumentasi view dan katalog komponen Creative Universe.
 - [[Teknis dan Pengujian]] — keputusan implementasi, deployment, dan skenario uji.
-- [[Hermes Agent]] — peran tim agent, alur penugasan, dan bukti kesiapan.
 - [[ODCS]] — permintaan pekerjaan Creative, penugasan, proses produksi, review, dan histori task.
 - [[Creative Space]] — direktori anggota, Report, Assessment, dan review dua implementasi lama.
 - [[Retail Store]] — tugas KV, jadwal pembukaan toko, dan ringkasan performa.
