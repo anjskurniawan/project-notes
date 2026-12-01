@@ -1,0 +1,130 @@
+# Peran dan Hak Akses
+
+[[Fondasi Portal]]
+
+Akses Creative Universe ditentukan oleh **peran aktif, modul, tindakan, cakupan data, dan kondisi objek**. Contohnya, Creative Designer yang membuka ODCS hanya bisa mulai mengerjakan task yang ditugaskan kepadanya dan sudah memenuhi syarat untuk dimulai. Daftar modul dirinci di Struktur Portal dan Modul.
+
+## Peran dan hierarki
+
+| Peran | Fungsi | Batas yang perlu dipertahankan |
+| --- | --- | --- |
+| Admin | Developer atau operator yang menggunakan akun lokal. | Menetapkan otoritas HRD. Izin maintenance, pengelolaan akun, dan akses data bisnis ditetapkan per tindakan. |
+| Manajer Creative Production | Mengelola operasional Creative. | Dapat meninjau onboarding dan menerbitkan rapor. Cakupan data serta tindakan operasional tertentu masih perlu ditetapkan. |
+| SPV Creative Designer | Mengawasi pekerjaan Design. | Meninjau onboarding, review output Design, memutuskan revisi tambahan, dan menjadi penilai utama Creative Designer. Tidak membuka tampilan Produksi Video dan Foto di ODCS. |
+| Creative Designer | Creative Agent untuk pekerjaan Design. | Pilihan task mengikuti penugasan, spesialisasi, dan kondisi task. |
+| Creative Video, Content Creator, Creative Video Analyst | Tiga peran Creative Agent untuk Produksi Video dan Foto. | Hak mengubah tiap tahap produksi masih perlu dibagi. |
+| User | Pengguna di luar divisi Creative. | Akses umum diberikan setelah onboarding selesai. Cakupan modul dan objek tetap mengikuti izin, misalnya request miliknya. |
+
+Urutan yang dicatat adalah **Admin → Manajer → SPV → Creative Agent → User**. Urutan ini menggambarkan hierarki operasional. Izin ditetapkan per tindakan dan cakupan. HRD adalah izin tambahan untuk bagian HRD pada Assessment. Admin memberikannya kepada akun User yang ditunjuk. Role dan Home akun tetap User. Jabatan, spesialisasi, dan ketersediaan kerja berasal dari Profil Anggota Divisi Creative.
+
+## Penetapan role dan persetujuan Creative
+
+| Tindakan | Pelaku | Aturan |
+| --- | --- | --- |
+| Meninjau semua permohonan Creative | Admin, Manajer, SPV | Pemeriksa dapat menilai kesesuaian permohonan dan menerima atau menolak. |
+| Menyetujui permohonan sebagai Creative Agent | Admin, Manajer, SPV | Pilih Creative Designer, Creative Video, Content Creator, atau Creative Video Analyst sebelum menyetujui. Empat pilihan Creative Agent tidak memiliki batas slot. |
+| Menetapkan Manajer atau SPV | Hanya Admin | Masing-masing memiliki satu slot. Manajer dan SPV dapat meninjau permohonan, tetapi penetapan dua role ini diteruskan ke Admin. |
+| Memberi izin Assessment HRD | Admin | Berikan izin tambahan kepada akun User. Penetapan ini tidak mengubah role utama atau Home. |
+| Akun luar Creative selesai onboarding | Sistem | Berikan akses umum sesuai role User. |
+| Mengubah atau mencabut role setelah onboarding | Perlu ditetapkan per role | Catat pelaku, waktu berlaku, dan alasan. Tentukan cara melepas slot, dampak ke sesi, serta tugas yang masih aktif. |
+
+Saat menyetujui permohonan, sistem memeriksa role pilihan, wewenang pemeriksa, dan ketersediaan slot dalam perubahan yang sama. Jika slot sudah terisi atau pilihan di luar wewenang pemeriksa, permohonan tetap menunggu. Jika permohonan ditolak, hapus permohonan dan pengguna mengulang onboarding saat login berikutnya.
+
+## Matriks Main App
+
+| Fitur | Tindakan dan cakupan | Status keputusan |
+| --- | --- | --- |
+| Home dan navigasi | Pengguna hanya melihat pintu masuk yang diizinkan. Jika role berubah, permintaan berikutnya mengikuti izin terbaru. | Home mengikuti role utama. Izin Assessment HRD mempertahankan Home User. Isi panel Home dibahas pada desain halaman. |
+| Pengaturan Akun | Pengguna melihat dan mengelola profil serta sesi miliknya sesuai kebijakan sumber akun. Username Doran mengikuti sumber login. | Batas kolom yang dapat diedit dan pengubahan divisi perlu ditetapkan. |
+| Messages langsung | Pasangan yang dicatat adalah Creative–User, Admin–User, Creative–Creative, dan Admin–Creative. | User luar Creative hanya membalas. Dalam Messages, Admin manajerial mencakup Admin, Manajer, dan SPV. Peserta yang berhak dapat membaca, mengirim, dan mengunduh sesuai aturan jenis percakapan. Pembatasan memulai chat tetap berlaku. |
+| Grup task Design | Pengorder Kerja dan Designer yang ditugaskan dapat mengirim pesan. Admin, Manajer, dan SPV Design membaca sebagai pengawas pada grup Design. Riwayat tersedia melalui task setelah selesai sesuai izin. | Alur Design ditetapkan. Akses peserta lama setelah penugasan berubah masih terbuka. |
+| Pusat Notifikasi | Penerima melihat notifikasi miliknya. Saat membuka tujuan, izin data diperiksa lagi. | Pembatasan per penerima ditetapkan dalam rancangan. Penerima per peristiwa belum lengkap. |
+| Help and Support | Pengguna dapat melaporkan kendala. Petugas mengambil dan menangani tiket sesuai cakupan. Percakapan mengikuti akses tiket. | Admin, Manajer, dan SPV memiliki cakupan penanganan yang sama. Setelah satu petugas mengambil tiket, yang lain tidak dapat ikut menangani. Aturan pengalihan dan pembukaan ulang masih terbuka. |
+| Dashboard Admin dan Operasional | Pisahkan izin baca status layanan, baca audit, kelola akun, kelola akses, dan jalankan maintenance. | Hanya Admin dapat membuka dashboard ini. Cakupan tindakan serta mekanisme pelaksanaannya masih perlu ditentukan. Kemampuan melihat dashboard tidak memberikan izin menjalankan semua tindakan. |
+| Dashboard Pimpinan Creative | Manajer mencakup seluruh pekerjaan Creative. Cakupan kerja SPV terbatas pada Design. Tiket mengikuti cakupan bersama Help and Support. | Pengaturan spesialisasi dan Assessment batch direncanakan melalui dashboard. Akses detail dan konfigurasi mengikuti izin modul sumber. Izin Assessment batch mengikuti aturan Assessment per orang. |
+
+## Matriks Sub App
+
+| Modul | Tindakan yang sudah punya aturan | Cakupan yang masih terbuka |
+| --- | --- | --- |
+| ODCS Request | Pengorder Kerja membuat dan meninjau request miliknya. Admin, Manajer, dan SPV juga dapat membuat task sesuai cakupan. Pada Design, ia meninjau hasil setelah SPV menyetujui versi itu, dapat meminta revisi, dan memberi rating wajib. | Cakupan request per akun dan akses jika dibuat atas nama pihak lain. |
+| ODCS Design | Designer yang ditugaskan memeriksa brief, memulai atau melanjutkan timer, mengajukan jeda, dan mengunggah output. SPV Design meninjau output sebelum Pengorder Kerja dan memutuskan revisi tambahan. Manajer dan SPV Design dapat menyetujui jeda atau menjeda langsung untuk Design. | Rincian pengalihan penugasan dan pembatalan masih terbuka. Manajer mencakup semua jenis pekerjaan dan SPV terbatas pada Design. |
+| ODCS Produksi Video dan Foto | Admin dan Manajer dapat membuka tampilan bersama dengan tim produksi sesuai tanggung jawabnya. SPV Design tidak dapat membuka tampilan produksi. Video sosial media masuk lewat PIC Sosial Media. | Pembagian aksi Creative Video, Content Creator, dan Video Analyst. Tentukan pula PIC review, publikasi, serta penutupan Video dan Foto. |
+| Creative Space · Direktori dan Report | Sesama Creative Agent dapat melihat ringkasan nilai akhir rapor yang sudah terbit. Pembacaan detail dan ekspor memerlukan izin data yang sesuai. | Hak atas data diri sendiri, rincian aspek, presensi, dan arsip untuk pemilik rapor, pemimpin, HRD, dan Admin. |
+| Creative Space · Assessment | SPV mengisi penilaian Designer. Manajer menilai peran Creative lain serta dapat mengisi atau mengoreksi penilaian Designer dengan alasan. Bagian HRD diisi Admin atau User dengan izin Assessment HRD. Manajer menerbitkan rapor. Hanya Admin dan Manajer dapat membuka kembali rapor terbit untuk koreksi. | Cakupan baca detail serta izin batch per subjek masih terbuka. |
+| Retail Store | Pengorder Kerja membuat kebutuhan KV sesuai rancangan modul. Nama toko berasal dari Branding dan dapat dibuat otomatis saat task disimpan jika belum ada. | Izin membuat task, menyetujui draft, mengelola jadwal toko, memilih vendor, dan melihat performa per individu. |
+| Form | Hanya Admin, Manajer, dan SPV boleh membuat Form. Usulan akses memisahkan pemilik, editor, pengelola respons, dan responden. Hak mengisi tidak memberi akses membaca respons orang lain. | Siapa boleh menerbitkan, formulir publik atau internal, akses anonim, ekspor, dan pemilik respons. |
+
+**Akses tampilan ODCS.** Admin dan Manajer dapat berpindah di Request, Design, serta Produksi Video dan Foto. SPV Design dapat berpindah di Request dan Design. Perpindahan tampilan tidak mengubah izin pada task tertentu.
+
+## Pemeriksaan izin dan perubahan akses
+
+1. Verifikasi sesi, akun, dan status onboarding atau keanggotaan jika relevan.
+2. Ambil penetapan role yang masih aktif. Periksa apakah role tersebut mendapat izin untuk tindakan pada modul yang dituju.
+3. Periksa hubungan pengguna dengan objek. Cakupan yang diusulkan meliputi akun sendiri, objek yang dibuat sendiri, task yang ditugaskan, tim, dan data modul yang secara eksplisit diizinkan.
+4. Periksa kondisi proses. Izin review tidak bisa dipakai terhadap versi output yang diganti atau ketika task sudah selesai, kecuali ada alur khusus yang membolehkan.
+5. Jika akses berubah, terapkan pada permintaan berikutnya. Perbarui akses file, ekspor, notifikasi, dan chat dari sumber izin yang sama. Riwayat penetapan tetap tercatat.
+
+## Data yang dibutuhkan
+
+| Data | Isi minimum |
+| --- | --- |
+| Role | ID, kode stabil, nama, dan batas slot jika berlaku. |
+| Penetapan role | ID pengguna, role, pelaku yang menetapkan, waktu mulai, dan waktu berakhir jika dicabut. |
+| Izin role | Role, modul, tindakan, dan cakupan. Cakupan dievaluasi dari kepemilikan, penugasan, atau hubungan tim pada waktu akses. |
+| Perubahan akses | Pelaku, akun terdampak, waktu, tindakan, hasil, dan alasan jika diperlukan. |
+| Akses pada objek | Hubungan yang menyediakan bukti cakupan, misalnya assignee task, anggota percakapan, pemilik Form, atau petugas tiket. |
+
+Rancangan tabel ada di Tabel Role dan Izin. Gunakan role utama akun. Izin Assessment HRD ditetapkan terpisah pada User. Cara menangani kebutuhan role ganda lain belum ditetapkan.
+
+## Skenario uji
+
+| Kondisi | Hasil yang dapat diperiksa |
+| --- | --- |
+| Pemohon menunggu persetujuan membuka menu atau endpoint Creative | Akses ditolak. Halaman status onboarding tetap tersedia. |
+| Dua persetujuan mengambil satu slot Manajer atau SPV | Hanya satu penetapan berhasil dan permohonan lain tetap menunggu. |
+| Pegawai divisi HRD belum diberi izin Assessment HRD | Tidak dapat mengisi presensi atau bagian HRD pada Assessment. |
+| SPV Design membuka tampilan Produksi Video dan Foto secara langsung | Akses ditolak sesuai batas tampilan yang sudah ditetapkan. |
+| Creative Designer menekan Mulai pada tugas Designer lain | Backend menolak tindakan tanpa menyalakan timer. |
+| Leader membuka grup Design sebagai pengawas lalu mencoba mengirim pesan | Membaca diperbolehkan sesuai cakupan, pengiriman ditolak. |
+| Creative Agent membuka detail rapor rekan atau mencoba ekspor | Kembalikan hanya bagian yang diizinkan. Ringkasan nilai terbit berbeda dari hak membaca detail. |
+| Izin dicabut saat pengguna masih login | Permintaan berikutnya memakai izin terbaru. File, API, ekspor, dan tujuan notifikasi ikut diperiksa. |
+
+## Detail yang masih terbuka
+
+- Prosedur melepas atau mengalihkan slot Manajer dan SPV serta dampaknya terhadap tugas aktif.
+- Cakupan akses detail rapor dan arsip, perpindahan peserta chat, serta tindakan setelah tiket perlu dialihkan.
+- Manajer menjadi penanggung jawab Produksi Video dan Foto. Pembagian aksi untuk Video Analyst dan tim produksi menunggu konsultasi. Rancangan izin tetap dapat dibagi per tindakan.
+- Usulan izin Retail Store, tata kelola Form setelah dibuat, dan cakupan peristiwa notifikasi dirangkum di Daftar Pertanyaan Fondasi Portal.
+
+## Usulan dari review Fondasi Portal
+
+Rangkuman berikut masih berstatus usulan. Gunakan ID di Daftar Pertanyaan Fondasi Portal untuk meninjau jawabannya.
+
+- **AKS-13** — Pengorder Kerja yang berhak membuat task KV. Usulkan koordinator Retail yang ditunjuk Manajer untuk menugaskan Designer, memilih vendor, dan mengelola jadwal. Peninjau Design menyetujui draft. Performa individu terbatas untuk Manajer dan pengawas sesuai cakupan. Role operasionalnya dirinci saat review Retail.
+- **AKS-14** — Hanya Admin, Manajer, dan SPV boleh membuat Form sesuai PORT-07. Pemilik yang berwenang dapat mengedit, menerbitkan, dan menutupnya. Baca dan ekspor respons memakai izin per formulir. Mulai dengan pengisian internal yang memerlukan login. Akses publik dan anonim ditinjau kemudian.
+- **AKS-15** — Modul sumber menentukan penerima. ODCS mengirim brief ke pelaksana, review ke pemeriksa, dan keputusan ke Pengorder Kerja. Tiket memberi kabar ke pelapor dan petugas terkait. Onboarding memberi kabar ke pemeriksa dan pemohon. Periksa izin saat notifikasi dibuat dan tujuan dibuka.
+
+## Implementasi onboarding awal
+
+API antrean dan keputusan Creative memeriksa role aktif Admin, Manajer atau SPV. Hanya Admin dapat menetapkan Manajer atau SPV. Pemohon dibatasi ke status dan pengajuannya sendiri. Role User diberikan otomatis pada penyelesaian onboarding non-Creative.
+
+## Status akses akun
+
+Admin lokal dapat menangguhkan atau mengaktifkan kembali akun lain dari Detail akun melalui PATCH /api/auth/local/accounts/{id}/access. Kirim access_status dan reason. Aksi memerlukan konfirmasi di terminal. Perubahan dicatat secara atomik dan status onboarding serta role dipertahankan. Sesi lama ditolak pada permintaan berikutnya dan pengguna perlu login kembali setelah pengaktifan.
+
+## Pengelolaan akun melalui terminal
+
+Admin lokal dapat mengelola role, mencabut semua sesi, memberi atau mencabut izin assessment.hrd untuk role User, mereset password identitas lokal, mengoreksi nama/email/WhatsApp atau username lokal, serta membaca riwayat tindakan dari Detail akun. Semua perubahan meminta alasan. Username Doran mengikuti sumber. Pencarian daftar akun mendukung nama/username dan filter akses, role, onboarding, serta divisi. Creative memerlukan persetujuan sebelum role Creative diberikan. Admin sendiri dan role Admin dilindungi dari perubahan role atau reset melalui jalur ini.
+
+## Izin Sub App
+
+Pengelolaan izin tambahan di terminal berada di Detail akun → Izin Sub App → Creative Space → Assessment HRD. Pemberian dan pencabutan tetap memakai permission assessment.hrd pada user_permissions. Izin ini hanya untuk akun dengan role User dan tidak mengubah role utama. Pilihan izin Sub App lain ditambahkan setelah kebutuhannya ditetapkan.
+
+## Hierarki perubahan role
+
+Perubahan atau pencabutan role setelah onboarding mengikuti hierarki. Admin dapat mengelola role akun lain, termasuk Admin lokal. Manajer dapat mengelola SPV, Creative Agent, dan User. SPV dapat mengelola Creative Agent dan User. Setiap pemeriksa hanya memilih role di bawah wewenangnya, kecuali Admin yang dapat mengelola Admin lain. Role diri sendiri tidak diubah melalui jalur ini. Role Creative tetap memerlukan persetujuan onboarding dan slot Manajer/SPV tetap diperiksa. Penetapan awal Manajer atau SPV saat persetujuan onboarding tetap dilakukan Admin.
+
+## Izin navigasi Home
+
+`role_permissions` diterapkan untuk `view` dengan cakupan `navigation`. Ini tidak menambah izin aksi atau akses objek. Endpoint pemilik tetap memeriksa sesi, onboarding, role, kepemilikan dan cakupan data. Pengguna selesai onboarding tanpa role tetap melihat fitur umum yang lolos pemeriksaan Home.
