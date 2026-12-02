@@ -1,0 +1,2 @@
+# Template internal. Tentukan transport, alamat atau perintah, dan scoped access sesuai server yang dipilih.
+mcp_servers: {}

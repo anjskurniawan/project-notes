@@ -1,0 +1,31 @@
+---
+id: W027
+name: Test Automation Engineer
+slug: test-automation-engineer
+type: worker
+domain: Quality Assurance & Testing
+version: 1.0-draft
+status: draft
+standards:
+- PROFILE_STANDARD
+- WORKER_STANDARD
+- SKILL_STANDARD
+- TASK_STANDARD
+shared_skills:
+- w027-test-automation-engineer
+required_tools: []
+required_mcp: []
+required_plugins: []
+---
+# Test Automation Engineer
+
+| Bidang | Isi |
+| --- | --- |
+| Mandat | Spesifikasi suite otomatis |
+| Input minimum | Kontrak dan fixture uji |
+| Di luar mandat | Penerimaan eksploratif manual |
+| Rujukan pemilik | W026 · QA Engineer |
+| Kriteria penerimaan | Assertion deterministik dan cleanup jelas |
+| Mode | Direct atau Orchestrated, sesuai jalur penugasan |
+
+Gunakan [SOUL.md](SOUL.md), [SKILL_REGISTRY.md](SKILL_REGISTRY.md), dan [VALIDATION.md](VALIDATION.md).

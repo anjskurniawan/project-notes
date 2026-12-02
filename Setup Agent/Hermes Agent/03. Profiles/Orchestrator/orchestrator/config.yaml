@@ -1,0 +1,10 @@
+# Spesifikasi konfigurasi. Pilih model, provider dan izin di preflight sebelum pemasangan.
+model:
+  default: ""
+platform_toolsets:
+  cli:
+    - kanban
+kanban:
+  auto_decompose: false
+skills:
+  write_approval: true
