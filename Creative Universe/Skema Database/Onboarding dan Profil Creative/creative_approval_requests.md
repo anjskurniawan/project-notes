@@ -26,7 +26,7 @@ Rujukan alur · `Onboarding dan Persetujuan Creative` · [[Tabel Onboarding dan 
 
 Satu permohonan aktif per akun sebagai usulan. Role wajib ketika disetujui. Simpan keputusan dan penetapan role secara atomik.
 
-Gunakan permohonan baru setelah penolakan. Saat status disetujui, role pilihan, pemeriksa, dan waktu keputusan wajib disimpan. Periksa izin penetapan dan slot pada transaksi yang juga menyelesaikan onboarding. Kebutuhan snapshot atribut permohonan masih terbuka.
+Gunakan permohonan baru setelah penolakan. Saat status disetujui, role pilihan, pemeriksa, dan waktu keputusan wajib disimpan. Periksa izin penetapan dan slot pada transaksi yang juga menyelesaikan onboarding. Jika onboarding pertama ditolak, hapus record permohonan dan snapshot isian bersama record pengguna Doran di Creative Universe. Cakupan penghapusan mencakup semua data yang tersimpan dari proses onboarding pertama tersebut.
 
 ## Implementasi onboarding awal
 

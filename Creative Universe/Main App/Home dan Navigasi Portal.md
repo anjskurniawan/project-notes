@@ -2,21 +2,41 @@
 
 [[Main App]]
 
-Home adalah halaman awal setelah akses diberikan. Kondisi login, onboarding, dan izin mengikuti Fondasi Portal. Home dibedakan antara User luar Creative dan anggota Creative. User dengan izin Assessment HRD tetap memakai Home User. Tabel berikut berisi ide prioritas konten untuk tahap desain halaman.
+Home adalah halaman awal setelah akses diberikan. Kondisi login, onboarding, dan izin mengikuti Fondasi Portal. Home dibedakan antara User luar Creative dan anggota Creative. User dengan izin Assessment HRD tetap memakai Home User. Susunan awal Home mengikuti peran dengan isi ringkas. Detail pengelolaan akun, kerja tim, atau operasional mengikuti halaman sumber dan dashboard masing-masing.
 
 | Peran | Informasi yang diusulkan di Home | Aksi utama yang dapat ditawarkan sesuai izin |
 | --- | --- | --- |
-| User luar Creative | Request sendiri, pembaruan yang perlu ditindaklanjuti, dan jalur bantuan. | Buka Sub App untuk membuat request atau lanjutkan review hasil. |
-| Creative Designer | Brief masuk, task yang sedang berjalan atau dijeda, serta antrean berikutnya. | Periksa brief atau kembali ke task aktif. |
-| Creative Video, Content Creator, Video Analyst | Assignment produksi, sesi terjadwal, dan review yang menunggu sesuai peran. | Buka pekerjaan atau jadwal yang ditugaskan. |
-| SPV Design | Review hasil Design, revisi tambahan, dan keputusan jeda sesuai izin. | Buka antrean keputusan. |
-| Manajer | Status kerja tim, keputusan yang menunggu, dan ringkasan lintas modul yang tersedia. | Buka Dashboard Pimpinan atau modul pemilik data. |
-| Admin | Status layanan, akun atau persetujuan yang perlu ditinjau, dan audit operasional. | Buka Dashboard Admin sesuai izin. |
+| User luar Creative | Sapaan singkat, pintasan sesuai izin, dan panel Perlu Ditindaklanjuti saat memiliki tindakan yang menunggu. | Buka fitur yang diizinkan atau langsung ke item yang memerlukan tindakan. |
+| Creative Designer | Pekerjaan aktif dan tindakan berikutnya sesuai izin. | Buka tugas yang perlu ditangani atau lanjutkan pekerjaan aktif. |
+| Creative Video, Content Creator, Video Analyst | Pekerjaan aktif dan tindakan berikutnya sesuai peran dan penugasan. | Buka pekerjaan yang ditugaskan atau lanjutkan tindakan yang menunggu. |
+| SPV Design | Sapaan dan pintasan sesuai izin. Tampilkan indikator pengajuan Creative yang menunggu jika ada. | Buka Dashboard Pimpinan atau antrean pengajuan. |
+| Manajer | Sapaan dan pintasan sesuai izin. Tampilkan indikator pengajuan Creative yang menunggu jika ada. | Buka Dashboard Pimpinan atau antrean pengajuan. |
+| Admin | Sapaan dan pintasan sesuai izin. | Buka Dashboard Admin untuk melihat status layanan dan gangguan. |
 | User dengan izin Assessment HRD | Home User. | Dapat membuka bagian HRD pada Assessment sesuai izin tambahan. |
+
+## Rancangan awal Home User non-Creative
+
+Home User dimulai dengan sapaan singkat dan pintasan ke fitur yang bisa dipakai akun. Urutkan pintasan berdasarkan kegunaannya untuk User. Messages, Notifikasi, serta akses Bantuan tetap mengikuti navigasi portal.
+
+Tampilkan bagian **Perlu Ditindaklanjuti** ketika ada tindakan yang menunggu pengguna. Contohnya, petugas meminta balasan pada tiket bantuan milik pengguna. Setiap item menyebut tindakan berikutnya dan membuka tujuan langsung sesuai izin. Sembunyikan bagian ini ketika tidak ada tindakan dan sumber data berhasil dimuat. Kondisi gagal dimuat tetap mengikuti aturan status halaman.
+
+## Rancangan awal Home Creative Agent
+
+Pertahankan sapaan dan pintasan sesuai izin. Prioritaskan bagian **Pekerjaan Aktif** untuk membantu anggota melanjutkan pekerjaan yang sedang berjalan. Tampilkan judul, status, dan tindakan berikutnya bila ada. Tambahkan bagian **Perlu Ditindaklanjuti** untuk item yang memang menunggu aksi pengguna. Hindari menampilkan pekerjaan yang sama di kedua bagian jika tindakannya sama.
+
+Ringkasan performa dan nilai dibaca pada halaman detail yang menampilkan periode dan konteksnya. Home berfokus pada pekerjaan aktif dan tindakan berikutnya. Isi daftar mengikuti peran dan penugasan Creative Agent. Manajer dan SPV memiliki kebutuhan ringkasan tersendiri.
+
+## Rancangan awal Home pimpinan Creative
+
+Manajer dan SPV memakai susunan Home yang sama. Prioritaskan sapaan, pintasan ke Dashboard Pimpinan, dan indikator singkat jika ada pengajuan Creative yang menunggu. Isi navigasi tetap mengikuti izin. Detail antrean, pekerjaan tim, dan ringkasan performa dibaca melalui Dashboard Pimpinan sesuai cakupan masing-masing.
+
+## Rancangan awal Home Admin
+
+Home Admin berisi sapaan dan pintasan ke Dashboard Admin serta fitur lain yang diizinkan. Status layanan dan gangguan ditampilkan pada Dashboard Admin.
 
 ## Navigasi dan kondisi halaman
 
-1. Backend menentukan modul dan aksi yang diizinkan. Home menampilkan informasi sesuai peran aktif dan cakupan data. Home mengikuti role utama. Izin tambahan Assessment HRD tidak mengubah Home User. Isi halaman pada tabel masih usulan untuk pembahasan desain berikutnya.
+1. Backend menentukan modul dan aksi yang diizinkan. Home menampilkan informasi sesuai peran aktif dan cakupan data. Home mengikuti role utama. Izin tambahan Assessment HRD tidak mengubah Home User. Susunan awal masing-masing peran tercatat di atas.
 2. Pisahkan pintu masuk aplikasi dari daftar tindakan pribadi. Setiap ringkasan mengarah ke objek atau daftar yang memilikinya. Tentukan tempat kembali saat pengguna berpindah antarmodul.
 3. Bedakan **belum ada pekerjaan**, **fitur belum tersedia**, **data gagal dimuat**, dan **akses tidak tersedia**. Satu ringkasan yang gagal tidak perlu menghalangi Home jika bagian lain masih dapat dibuka.
 4. Deep link dari notifikasi membuka tujuan hanya setelah pemeriksaan sesi dan izin. Jika tujuan tidak tersedia, tampilkan bantuan navigasi dan pertahankan akses ke portal.
@@ -54,6 +74,10 @@ Home juga menampilkan **Dashboard Pimpinan Creative** untuk Manajer dan SPV Desi
 ## Akses Help and Support lokal
 
 Home menambahkan aksi `help_and_support` setelah onboarding selesai. Terminal membuka panduan singkat, pembuatan laporan, dan Tiket saya. Petugas mengakses antrean dari dashboard sesuai role.
+
+## Perubahan peran saat portal terbuka
+
+Saat peran utama pengguna berubah dan sesi masih berlaku, halaman yang terbuka langsung beralih ke Home sesuai peran baru. Menu dan ringkasan memuat akses baru. Berlaku tanpa klik atau refresh manual.
 
 ## Katalog dan kelanjutan tujuan Home API
 

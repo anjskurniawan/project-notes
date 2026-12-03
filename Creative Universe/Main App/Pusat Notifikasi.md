@@ -1,5 +1,7 @@
 # Pusat Notifikasi
 
+Pengajuan onboarding Creative baru memberi notifikasi di dalam portal kepada Manajer Creative Production dan SPV Creative Designer yang aktif. Admin tetap dapat membuka antrean. Pembaruan status bagi pemohon tampil di halaman tunggu melalui alur onboarding.
+
 [[Main App]]
 
 Notifikasi adalah pusat pemberitahuan dalam Main App yang menampung peristiwa dari Main App dan Sub App. Catatan awal menetapkan Pusher sebagai layanan realtime.
@@ -16,7 +18,8 @@ Notifikasi adalah pusat pemberitahuan dalam Main App yang menampung peristiwa da
 | Peristiwa | Penerima | Tujuan |
 | --- | --- | --- |
 | Pesan baru di percakapan yang diizinkan | Peserta yang masih berhak, selain pengirim | Percakapan terkait |
-| Tiket mulai diproses atau selesai | Pelapor | Detail tiket di Help and Support, atau percakapan terkait bila tersedia dan penerima berhak |
+| Tiket bantuan biasa mulai diproses, meminta informasi, dilanjutkan, atau selesai | Pelapor | Detail tiket di Help and Support. Percakapan tersedia bagi peserta berwenang. |
+| Tiket dialihkan atau ditugaskan | Petugas yang ditunjuk | Detail tiket setelah izin diperiksa. Isi tiket dan kontak pelapor tidak ditampilkan pada judul notifikasi. |
 | Permintaan keanggotaan Creative masuk | Admin, Manajer, dan SPV | Daftar persetujuan pada dashboard yang berwenang |
 | Keanggotaan Creative disetujui atau ditolak | Pemohon | Halaman status Onboarding dan Persetujuan Creative. Jika akun belum mendapat akses Main App, hasil tetap harus dapat dilihat dari jalur onboarding. |
 

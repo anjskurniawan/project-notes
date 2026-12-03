@@ -3,7 +3,7 @@
 ID **CMP-033** · **Draf**
 
 - **Pemakaian** — Help and Support, Dashboard Pimpinan, Dashboard Admin.
-- **Kebutuhan dan interaksi** — Usulan komponen tampilan tiket dengan varian untuk pelapor dan petugas. Antrean petugas mengikuti cakupan yang sama dan satu tiket mempunyai satu petugas aktif.
+- **Kebutuhan dan interaksi** — Daftar pelapor hanya memuat tiket biasa miliknya. Detail menunjukkan status, petugas, dan progres yang boleh dibaca. Pada daftar petugas, pisahkan tiket biasa di antrean bersama dan tiket login sesuai penanganannya. Satu tiket mempunyai satu petugas aktif. Detail tiket login untuk petugas berwenang menampilkan email, WhatsApp, dan riwayat tindak lanjut manual.
 - **Acuan kebutuhan** — Help and Support.
 
 ## Status implementasi terminal

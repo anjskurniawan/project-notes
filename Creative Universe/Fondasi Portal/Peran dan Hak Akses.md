@@ -17,18 +17,34 @@ Akses Creative Universe ditentukan oleh **peran aktif, modul, tindakan, cakupan 
 
 Urutan yang dicatat adalah **Admin → Manajer → SPV → Creative Agent → User**. Urutan ini menggambarkan hierarki operasional. Izin ditetapkan per tindakan dan cakupan. HRD adalah izin tambahan untuk bagian HRD pada Assessment. Admin memberikannya kepada akun User yang ditunjuk. Role dan Home akun tetap User. Jabatan, spesialisasi, dan ketersediaan kerja berasal dari Profil Anggota Divisi Creative.
 
+Admin memiliki akses dan wewenang yang tersedia bagi Manajer dan SPV Design, ditambah kewenangan khusus Admin. Pengelolaan rutin anggota Creative berjalan melalui Manajer dan SPV sesuai hierarki. Admin tetap dapat menangani tindakan tersebut bila dibutuhkan. Tindakan pengelola atas akun User biasa ditangani Admin. Tindakan khusus seperti perpindahan User ke Creative mengikuti wewenang pada tabel di bawah.
+
 ## Penetapan role dan persetujuan Creative
 
 | Tindakan | Pelaku | Aturan |
 | --- | --- | --- |
-| Meninjau semua permohonan Creative | Admin, Manajer, SPV | Pemeriksa dapat menilai kesesuaian permohonan dan menerima atau menolak. |
+| Meninjau semua permohonan Creative | Manajer dan SPV Design untuk pengajuan rutin. Admin memiliki wewenang sistem. | Pemeriksa dapat menilai kesesuaian permohonan dan menerima atau menolak. Halaman tunggu meminta pemohon memberi tahu Leader. |
 | Menyetujui permohonan sebagai Creative Agent | Admin, Manajer, SPV | Pilih Creative Designer, Creative Video, Content Creator, atau Creative Video Analyst sebelum menyetujui. Empat pilihan Creative Agent tidak memiliki batas slot. |
-| Menetapkan Manajer atau SPV | Hanya Admin | Masing-masing memiliki satu slot. Manajer dan SPV dapat meninjau permohonan, tetapi penetapan dua role ini diteruskan ke Admin. |
+| Menetapkan Manajer atau SPV | Hanya Admin | Masing-masing memiliki satu slot. Manajer dan SPV dapat meninjau permohonan, tetapi penetapan dua role ini diteruskan ke Admin. Rancangan awal menganggap kedua posisi stabil dan tidak membutuhkan alur pergantian pejabat aktif. |
 | Memberi izin Assessment HRD | Admin | Berikan izin tambahan kepada akun User. Penetapan ini tidak mengubah role utama atau Home. |
-| Akun luar Creative selesai onboarding | Sistem | Berikan akses umum sesuai role User. |
+| Mengubah nama profil sendiri setelah onboarding | User non-Creative | Pada Pengaturan Akun anggota Creative, nama tampil sebagai informasi. Koreksi nama dilakukan melalui pengelolaan profil Creative. |
+| Menerima dan mengalihkan tiket kendala login | Admin menerima tiket baru dan dapat mengalihkan ke Manajer atau SPV Design. | Setelah pengalihan, penerima menjadi penanggung jawab aktif dan dapat menghubungi pelapor. Histori tiket tetap terhubung ke tiket yang sama. |
+| Melihat nomor WhatsApp pada profil | Pemilik akun dan pengelola yang berwenang atas akun tersebut | Keanggotaan di divisi Creative saja tidak memberi izin melihat nomor anggota lain. |
+| Mengubah nomor WhatsApp sendiri setelah onboarding | Anggota Creative pada akunnya sendiri | Nomor WhatsApp dapat diubah langsung melalui Pengaturan Akun. Pembatasan edit nama sendiri tetap berlaku pada kolom nama. |
+| Melihat foto profil pengguna lain | Pengguna yang berhak membuka konteks yang menampilkan foto | Foto dapat tampil sebagai avatar di tempat yang relevan. Login saja tidak memberi hak melihat semua foto di luar konteks yang diizinkan. |
+| Mengganti atau menghapus foto profil sendiri | Semua pengguna aktif pada akunnya sendiri | Aksi tersedia dari Pengaturan Akun untuk Creative, non-Creative, dan Admin. Setelah dihapus, avatar kembali ke inisial nama. |
+| Mengedit profil anggota Creative, termasuk nama | Manajer Creative Production dan SPV Creative Designer sesuai wewenang pengelolaan Creative. Admin tetap memiliki wewenang sistem. | Aksi tersedia lewat pengelolaan profil Creative. Perubahan nama oleh Leader tidak mewajibkan alasan. Anggota tidak dapat mengubah nama sendiri setelah onboarding. |
+| Mengoreksi nama User non-Creative setelah perubahan nama resmi | Pengelola akun yang berwenang | Gunakan jalur pengelolaan akun. Perubahan resmi boleh berbeda jauh dari nama profil sebelumnya. |
+| Mengubah divisi sendiri dari non-Creative ke non-Creative lain | User pada akunnya sendiri | Pilih divisi tujuan yang aktif dari katalog. Perubahan langsung berlaku tanpa persetujuan dan peran tetap User. |
+| Memindahkan User aktif dari divisi lain ke Creative | Manajer Creative Production, SPV Creative Designer, atau Admin | User tidak dapat memilih Creative dari pengaturan sendiri. Pimpinan Creative menangani perpindahan rutin dan memilih peran Creative Agent. Penetapan peran Manajer atau SPV tetap khusus Admin dan mengikuti batas slot. Akses langsung berlaku setelah perubahan tersimpan. |
+| Anggota Creative pindah ke divisi lain dan tetap bekerja di Doran | Admin untuk Manajer, SPV, dan Creative Agent. Manajer untuk SPV dan Creative Agent. SPV untuk Creative Agent. | Wewenang mengikuti peran aktif anggota. Anggota tidak dapat memindahkan dirinya sendiri. Sistem mengakhiri peran Creative dan mengaktifkan peran User saat perpindahan disimpan. Permintaan berikutnya menggunakan akses User. |
+| Menangguhkan akun sementara atau membuka penangguhan | Admin untuk User, Manajer, SPV, dan Creative Agent. Manajer untuk SPV dan Creative Agent. SPV untuk Creative Agent. | Untuk akun Creative, periksa hierarki peran aktif. Untuk User biasa, kedua aksi manual hanya dapat dilakukan Admin. Penangguhan memerlukan alasan yang tercatat. Sistem dapat mengakhiri penangguhan pukul 08.00 WIB pada tanggal yang dipilih oleh pihak berwenang. |
+| Mengelola resign anggota Creative | Admin untuk Manajer, SPV, dan Creative Agent. Manajer untuk SPV dan Creative Agent. SPV untuk Creative Agent. | Pihak berwenang menetapkan status Resign melalui Kelola Resign pada pengelolaan akun anggota. Aksi terhadap akun sendiri tidak tersedia. Status Resign langsung berlaku saat berhasil disimpan. Sistem otomatis mengakhiri sesi dan akses portal. Login Doran tetap mengikuti hasil verifikasi Doran. |
+| Mengaktifkan kembali akun anggota yang berstatus Resign | Khusus Admin untuk mantan Manajer. Khusus Manajer atau Admin untuk mantan SPV. SPV, Manajer, atau Admin dapat mengaktifkan mantan Creative Agent. SPV dapat memilih Creative Agent atau User sebagai peran tujuan. | Pengaktifan memakai akun yang sama jika identitas Doran sama. Pihak berwenang memilih ulang divisi dan peran sesuai batas wewenang dan slot yang berlaku. Peran lama tidak dipulihkan otomatis. Sesi yang sudah dicabut tetap berakhir. |
+| Akun memilih divisi di luar Creative dan melengkapi onboarding | Sistem | Berikan akses umum sebagai User secara otomatis tanpa persetujuan. |
 | Mengubah atau mencabut role setelah onboarding | Perlu ditetapkan per role | Catat pelaku, waktu berlaku, dan alasan. Tentukan cara melepas slot, dampak ke sesi, serta tugas yang masih aktif. |
 
-Saat menyetujui permohonan, sistem memeriksa role pilihan, wewenang pemeriksa, dan ketersediaan slot dalam perubahan yang sama. Jika slot sudah terisi atau pilihan di luar wewenang pemeriksa, permohonan tetap menunggu. Jika permohonan ditolak, hapus permohonan dan pengguna mengulang onboarding saat login berikutnya.
+Saat menyetujui permohonan, sistem memeriksa role pilihan, wewenang pemeriksa, dan ketersediaan slot dalam perubahan yang sama. Jika slot sudah terisi atau pilihan di luar wewenang pemeriksa, permohonan tetap menunggu. Jika permohonan onboarding pertama ditolak, hapus record pengguna Doran di Creative Universe beserta data onboarding dan permohonannya. Login Doran berikutnya memulai onboarding dari awal.
 
 ## Matriks Main App
 
@@ -39,7 +55,7 @@ Saat menyetujui permohonan, sistem memeriksa role pilihan, wewenang pemeriksa, d
 | Messages langsung | Pasangan yang dicatat adalah Creative–User, Admin–User, Creative–Creative, dan Admin–Creative. | User luar Creative hanya membalas. Dalam Messages, Admin manajerial mencakup Admin, Manajer, dan SPV. Peserta yang berhak dapat membaca, mengirim, dan mengunduh sesuai aturan jenis percakapan. Pembatasan memulai chat tetap berlaku. |
 | Grup task Design | Pengorder Kerja dan Designer yang ditugaskan dapat mengirim pesan. Admin, Manajer, dan SPV Design membaca sebagai pengawas pada grup Design. Riwayat tersedia melalui task setelah selesai sesuai izin. | Alur Design ditetapkan. Akses peserta lama setelah penugasan berubah masih terbuka. |
 | Pusat Notifikasi | Penerima melihat notifikasi miliknya. Saat membuka tujuan, izin data diperiksa lagi. | Pembatasan per penerima ditetapkan dalam rancangan. Penerima per peristiwa belum lengkap. |
-| Help and Support | Pengguna dapat melaporkan kendala. Petugas mengambil dan menangani tiket sesuai cakupan. Percakapan mengikuti akses tiket. | Admin, Manajer, dan SPV memiliki cakupan penanganan yang sama. Setelah satu petugas mengambil tiket, yang lain tidak dapat ikut menangani. Aturan pengalihan dan pembukaan ulang masih terbuka. |
+| Help and Support | Pelapor melihat tiket miliknya yang dibuat setelah login. Percakapan privat mengikuti peserta tiket. | Tiket biasa masuk antrean bersama Admin, Manajer, dan SPV. Tiket login masuk ke Admin terlebih dahulu dan dapat dialihkan ke pimpinan. Satu petugas menangani tiket. Admin dapat mengalihkan atau membuka ulang tiket. |
 | Dashboard Admin dan Operasional | Pisahkan izin baca status layanan, baca audit, kelola akun, kelola akses, dan jalankan maintenance. | Hanya Admin dapat membuka dashboard ini. Cakupan tindakan serta mekanisme pelaksanaannya masih perlu ditentukan. Kemampuan melihat dashboard tidak memberikan izin menjalankan semua tindakan. |
 | Dashboard Pimpinan Creative | Manajer mencakup seluruh pekerjaan Creative. Cakupan kerja SPV terbatas pada Design. Tiket mengikuti cakupan bersama Help and Support. | Pengaturan spesialisasi dan Assessment batch direncanakan melalui dashboard. Akses detail dan konfigurasi mengikuti izin modul sumber. Izin Assessment batch mengikuti aturan Assessment per orang. |
 
@@ -88,12 +104,12 @@ Rancangan tabel ada di Tabel Role dan Izin. Gunakan role utama akun. Izin Assess
 | Creative Designer menekan Mulai pada tugas Designer lain | Backend menolak tindakan tanpa menyalakan timer. |
 | Leader membuka grup Design sebagai pengawas lalu mencoba mengirim pesan | Membaca diperbolehkan sesuai cakupan, pengiriman ditolak. |
 | Creative Agent membuka detail rapor rekan atau mencoba ekspor | Kembalikan hanya bagian yang diizinkan. Ringkasan nilai terbit berbeda dari hak membaca detail. |
-| Izin dicabut saat pengguna masih login | Permintaan berikutnya memakai izin terbaru. File, API, ekspor, dan tujuan notifikasi ikut diperiksa. |
+| Peran utama atau izin berubah saat pengguna masih login | Setelah peran utama berubah, layar langsung membuka Home yang sesuai. Permintaan berikutnya memakai izin terbaru. File, API, ekspor, dan tujuan notifikasi ikut diperiksa. |
 
 ## Detail yang masih terbuka
 
 - Prosedur melepas atau mengalihkan slot Manajer dan SPV serta dampaknya terhadap tugas aktif.
-- Cakupan akses detail rapor dan arsip, perpindahan peserta chat, serta tindakan setelah tiket perlu dialihkan.
+- Cakupan akses detail rapor dan arsip, serta perpindahan peserta chat di luar tiket Help and Support.
 - Manajer menjadi penanggung jawab Produksi Video dan Foto. Pembagian aksi untuk Video Analyst dan tim produksi menunggu konsultasi. Rancangan izin tetap dapat dibagi per tindakan.
 - Usulan izin Retail Store, tata kelola Form setelah dibuat, dan cakupan peristiwa notifikasi dirangkum di Daftar Pertanyaan Fondasi Portal.
 

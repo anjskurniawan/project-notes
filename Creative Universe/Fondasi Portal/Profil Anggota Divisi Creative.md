@@ -22,11 +22,16 @@ Profil Creative melengkapi akun anggota dengan informasi kerja, masa keanggotaan
 | --- | --- | --- |
 | Pemohon memilih divisi Creative dan menunggu | Simpan data onboarding. Profil Creative aktif baru tersedia setelah persetujuan yang sah. | Pemohon belum muncul di direktori aktif dan belum menjadi kandidat Designer. |
 | Permohonan disetujui | Kaitkan profil ke akun yang sama. Catat masa mulai keanggotaan dan siapkan data kerja yang perlu dilengkapi. Role ditetapkan lewat keputusan persetujuan. | Direktori dapat menampilkan anggota aktif. ODCS tetap memeriksa role, spesialisasi dan ketersediaan sebelum menawarkan pekerjaan. |
+| User aktif dipindahkan ke Creative oleh pihak berwenang | Catat awal keanggotaan dan peran Creative pada akun yang sama saat perpindahan disimpan. | Keanggotaan dan akses Creative langsung aktif tanpa persetujuan terpisah. |
+| Profil anggota Creative perlu diperbarui | Leader dapat mengedit profil anggota Creative, termasuk nama, melalui pengelolaan profil. Untuk perubahan nama, alasan tidak wajib diisi. | Pengaturan Akun anggota sendiri menampilkan nama sebagai informasi setelah onboarding. |
 | Jabatan atau spesialisasi berubah | Pengelola yang berwenang memperbarui data. Usulkan pencatatan pelaku, tanggal berlaku, nilai lama, dan nilai baru untuk perubahan yang memengaruhi pekerjaan. | Direktori membaca data terbaru. Periksa dampak pada pencocokan ODCS dan izin jika ada aturan pemetaan jabatan. |
-| Anggota pindah divisi atau resign | Catat tanggal efektif berakhir. Akun dan histori tetap tersimpan. | Anggota keluar dari direktori aktif dan kandidat penugasan baru. Penugasan yang masih berjalan dan hak akses harus ditinjau sesuai aturan modul. |
-| Anggota kembali bergabung | Cocokkan akun dan profil lama sebelum membuka masa aktif baru. Simpan rentang keanggotaan lama jika riwayat beberapa periode diperlukan. | Jangan menghitung jeda keanggotaan sebagai masa aktif untuk Assessment. Putuskan apakah periode baru memerlukan onboarding atau persetujuan ulang. |
+| Anggota Creative pindah ke divisi lain dan masih bekerja di Doran | Tutup periode keanggotaan Creative ketika pihak yang berwenang sesuai hierarki menyimpan perpindahan. Akun dan histori tetap tersimpan. | Peran menjadi User dan anggota keluar dari direktori Creative aktif. |
+| Anggota Creative resign dari Doran | Pihak yang berwenang sesuai hierarki peran anggota menetapkan status Resign melalui opsi **Kelola Resign**. Histori tetap tersimpan. | Saat status Resign berhasil disimpan, keanggotaan berakhir, anggota keluar dari direktori aktif, dan sesi serta akses portal terputus otomatis. Login mengikuti verifikasi Doran. |
+| Anggota kembali bergabung | Jika identitas Doran sama, pihak berwenang mengaktifkan kembali akun yang sudah ada dan memilih ulang divisi serta peran. | Jika kembali ke Creative, buka periode keanggotaan baru. Periode lama tetap tersimpan dan jeda keanggotaan tidak dihitung sebagai masa aktif. |
 
 ## Visibilitas dan perubahan data
+
+Nomor WhatsApp anggota hanya dapat dilihat oleh pemilik akun dan pengelola yang berwenang atas akun tersebut. Nomor tidak ditampilkan kepada sesama anggota Creative tanpa izin pengelolaan.
 
 | Permukaan | Informasi yang sesuai kebutuhan |
 | --- | --- |
@@ -61,7 +66,7 @@ Profil Creative melengkapi akun anggota dengan informasi kerja, masa keanggotaan
 ## Keputusan terbuka
 
 - Siapa yang boleh mengubah jabatan, spesialisasi, tanggal efektif keanggotaan, dan ketersediaan.
-- Apakah `joined_at` berasal dari tanggal masuk divisi atau keputusan onboarding, serta bagaimana menangani resign dan bergabung kembali.
+- Apakah `joined_at` berasal dari tanggal masuk divisi atau keputusan onboarding, serta bagaimana memulai periode baru saat anggota bergabung kembali.
 - Apakah setiap anggota dapat memiliki beberapa spesialisasi, dan bagaimana penugasan aktif ditangani saat spesialisasi dinonaktifkan.
 - Sumber status ketersediaan, definisi kapasitas, periode metrik ODCS, dan bagian profil yang terlihat bagi pengguna luar Creative.
 

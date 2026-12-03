@@ -9,15 +9,17 @@ Autentikasi memverifikasi identitas melalui Doran atau akun lokal. Setelah ident
 | Sumber | Pengguna | Pemeriksaan |
 | --- | --- | --- |
 | Doran | Pengguna dengan akun perusahaan. | Backend mengirim permintaan verifikasi ke API Doran. Cocokkan respons yang valid menggunakan sumber Doran dan ID karyawan stabil. Username mengikuti sumber. Password Doran tidak disimpan di Creative Universe. |
-| Lokal | Admin developer serta akun dummy selama development. | Backend mencari identitas lokal dan memeriksa hash password. Akun dummy tidak tersedia di lingkungan produksi. Pengelolaan akun lokal mengikuti Pengelolaan Akun. |
+| Lokal | Admin yang akun loginnya dikelola pemilik aplikasi. | Backend mencari identitas lokal dan memeriksa hash password. Pemilik aplikasi dapat menyiapkan akun Admin lokal untuk pengujian. Akun uji terbatas pada lingkungan pengujian. |
 
-Jalur autentikasi ditentukan sebelum pemeriksaan. Gangguan API Doran tidak memindahkan pengguna ke jalur lokal secara otomatis. Identitas dari dua sumber menggunakan pencocokan terpisah meskipun username sama.
+Pengguna perusahaan masuk melalui Doran. Nama dari respons Doran dipakai untuk isian awal onboarding jika tersedia. Kode divisi dari API Doran tidak digunakan untuk menentukan pilihan divisi atau memperbarui katalog Creative Universe secara otomatis. Pada login setelah onboarding selesai, portal memakai nama profil yang tersimpan. Record pengguna Doran di database Creative Universe merujuk ke identitas Doran dan tidak memiliki kredensial login lokal.
+
+Form Login digunakan bersama tanpa pemilih metode. Backend memilih jalur otomatis dari username. Jika username terdaftar sebagai identitas Admin lokal, gunakan autentikasi lokal. Untuk pengguna perusahaan, gunakan Doran. Gangguan API Doran tidak memindahkan pengguna ke jalur lokal secara otomatis. Pengguna yang sudah login dapat tetap memakai portal selama sesi dan aksesnya masih berlaku. Login Doran baru menunggu API dapat memverifikasi kredensial. Untuk pengguna yang resign, jika Doran tidak lagi menerima login, portal tidak membuat sesi baru. Sesi yang sudah aktif mengikuti masa berlaku normal sebelum status Resign berlaku. Begitu status Resign berhasil disimpan di portal, semua sesi dicabut otomatis dan permintaan privat berikutnya ditolak. Status akses portal tetap diperiksa setelah autentikasi Doran. Pada tahap awal, pihak berwenang menetapkan status Resign di Creative Universe melalui Kelola Resign. Kontrak Doran untuk akun resign masih perlu dikonfirmasi. Identitas dari dua sumber menggunakan pencocokan terpisah meskipun username sama.
 
 ## Alur autentikasi
 
 1. Pengguna mengisi kredensial dan mengirim formulir melalui koneksi terenkripsi. Backend memvalidasi input dan menerapkan batas percobaan sesuai kebijakan yang disepakati.
 2. Backend memverifikasi kredensial ke sumber yang dipilih. Bedakan kredensial ditolak, gangguan integrasi, dan respons sukses yang identitasnya belum bisa dipakai.
-3. Jika identitas valid, cari akun berdasarkan sumber dan ID stabil. Untuk login Doran pertama, buat atau cocokkan akun tanpa menggandakan identitas jika dua permintaan tiba bersamaan. Jika ID stabil hilang atau bertentangan, hentikan proses sampai data diperiksa.
+3. Jika identitas valid, cari akun berdasarkan sumber dan ID stabil. Untuk login Doran pertama, buat atau cocokkan akun tanpa menggandakan identitas jika dua permintaan tiba bersamaan. Jika ID stabil hilang atau bertentangan, hentikan proses sampai data diperiksa. Rancangan awal mengasumsikan ID Doran per karyawan tetap dan tidak mencakup alur penautan ulang. Field ID yang memenuhi asumsi tersebut masih perlu diverifikasi dengan kontrak API Doran.
 4. Periksa kondisi akun dan onboarding. Akses hanya diterbitkan sesuai tahap pengguna. Sesi setelah autentikasi memakai pengenal baru sebagai usulan agar pengenal pra-login tidak dipakai kembali.
 5. Tampilkan halaman tujuan. Permintaan privat selanjutnya tetap memeriksa sesi, kondisi akun, role, dan cakupan data sesuai Peran dan Hak Akses.
 
@@ -25,11 +27,13 @@ Jalur autentikasi ditentukan sebelum pemeriksaan. Gangguan API Doran tidak memin
 
 | Kondisi | Tujuan | Cakupan |
 | --- | --- | --- |
-| Kredensial ditolak atau integrasi gagal | Login | Tidak ada sesi baru yang dapat mengakses aplikasi. |
+| Kredensial ditolak atau integrasi gagal | Login | Pengguna dapat membuat tiket khusus kendala login dari layar ini tanpa sesi portal aktif. Gangguan API Doran tidak mencabut sesi portal yang sudah berlaku. |
 | Login Doran pertama dan data onboarding belum lengkap | Onboarding | Usulan akses terbatas untuk formulir milik pengguna dan aksi yang diperlukan proses masuk. |
 | Permohonan Creative masih menunggu | Menunggu Persetujuan | Akses terbatas untuk status milik pemohon. Endpoint Creative tidak dapat digunakan sebelum persetujuan. |
-| Permohonan Creative sebelumnya ditolak | Onboarding saat login berikutnya | Ulangi onboarding menggunakan akun yang sama. Permohonan yang ditolak dihapus. |
+| Permohonan Creative sebelumnya ditolak | Onboarding saat login berikutnya | Jika pemohon masih di halaman tunggu, pesan penolakan langsung tampil dan tombol **Home** membuka Login. Pada penolakan onboarding pertama, record pengguna Doran di Creative Universe dihapus. Login Doran berikutnya membuat record baru dan membuka formulir tanpa mengambil data pengajuan lama. |
 | Onboarding selesai dan akses tersedia, atau akun lokal yang berhak | Home sesuai peran | Sesi aplikasi dapat membuka fitur yang diizinkan. |
+| Identitas Doran valid, tetapi akun portal masih berstatus Resign | Login atau informasi status | Sesi baru belum tersedia sampai akun yang sama diaktifkan kembali oleh Manajer Creative Production, SPV Creative Designer, atau Admin. Pengguna kemudian login ulang melalui Doran. |
+| Kredensial valid dan akun sedang ditangguhkan | Informasi penangguhan | Tampilkan alasan penangguhan kepada pemilik akun. Jika ada jadwal akhir, tampilkan tanggal dan pukul 08.00 WIB. Portal tidak menerbitkan sesi aktif selagi penangguhan berlaku. Jika kredensial tidak valid, alasan tidak ditampilkan. |
 | Akses akun dibatasi atau sesi tidak sah | Login atau informasi status | Permintaan privat ditolak. Pilihan jalur pemulihan mengikuti alasan serta kebijakan pengelolaan akun. |
 
 Perilaku pengajuan dan persetujuan mengacu ke Onboarding dan Persetujuan Creative. Ketika permohonan berubah saat pengguna masih membuka halaman tunggu, status dapat dibaca ulang dari backend. Usulkan pemeriksaan ulang setelah persetujuan sebelum sesi mendapat akses Main App.
@@ -39,11 +43,15 @@ Perilaku pengajuan dan persetujuan mengacu ke Onboarding dan Persetujuan Creativ
 | Peristiwa | Perilaku yang diharapkan |
 | --- | --- |
 | Sesi diterbitkan | Hubungkan sesi ke akun, waktu mulai, aktivitas terakhir, dan waktu kedaluwarsa sesuai kebijakan yang dipilih. |
+| Browser ditutup lalu dibuka kembali | Pengguna tetap login pada profil browser yang sama selama sesi masih berlaku dan belum dicabut. |
+| Pengguna login dari perangkat lain | Satu akun boleh login bersamaan di maksimal empat perangkat pada rancangan awal. Selama jumlah perangkat aktif masih di bawah batas, login perangkat baru tidak mencabut sesi perangkat lain. |
+| Login dari perangkat kelima | Setelah kredensial valid, tampilkan pilihan sesi aktif milik akun. Setiap pilihan menampilkan nama perangkat dan waktu terakhir aktif. Pengguna memilih satu sesi untuk diakhiri sebelum perangkat baru masuk. Jika pengguna batal, login baru tidak dilanjutkan dan sesi yang ada tetap aktif. |
+| Portal lama tidak dipakai | Dalam rancangan awal, lama tidak aktif saja tidak mengharuskan login ulang. Pencabutan sesi dan batas usia total sesi, jika ditetapkan, tetap berlaku. |
 | Pengguna membuka fitur privat | Periksa sesi dan izin pada backend. Menu yang terlihat dan tautan langsung mengikuti izin yang sama. |
-| Pengguna melihat sesi perangkat | Pengaturan Akun membaca sesi milik pengguna dan memberi penanda sesi saat ini. Informasi perangkat ditampilkan jika tersedia dan sesuai kebijakan. |
+| Pengguna mengelola sesi perangkat | Pengaturan Akun menampilkan sesi miliknya dan menandai perangkat saat ini. Pengguna dapat mengakhiri satu sesi perangkat lain. Sesi saat ini dan sesi lain yang tidak dipilih tetap aktif. |
 | Keluar dari perangkat saat ini | Cabut sesi tersebut dan bersihkan sesi browser yang digunakan. Perangkat lain tetap mengikuti kondisi sesinya. |
-| Keluar dari semua perangkat | Setelah konfirmasi, cabut seluruh sesi aplikasi milik akun, termasuk sesi saat ini. Akses Doran di aplikasi lain bergantung pada kontrak IT. |
-| Role atau cakupan izin berubah | Permintaan berikutnya memakai izin terbaru. Tentukan kapan perubahan juga memerlukan pencabutan sesi atau login ulang. |
+| Keluar dari semua perangkat | Tombol tersedia di Pengaturan Akun. Setelah konfirmasi, cabut seluruh sesi Creative Universe milik akun, termasuk sesi saat ini, lalu buka Login. |
+| Peran utama berubah pada sesi yang masih berlaku | Portal langsung membuka Home sesuai peran baru tanpa refresh manual. Perubahan peran saja tidak mengharuskan login ulang. Backend memakai akses terbaru pada setiap permintaan. |
 | Sesi habis atau dicabut saat formulir dikirim | Minta pengguna masuk kembali. Jangan kirim ulang aksi tulis otomatis. Jika hasil sebelumnya belum diketahui, cek status sebelum pengguna mencoba lagi. |
 
 Usulan teknis untuk shared hosting adalah sesi server Laravel dengan cookie aman melalui HTTPS. Tentukan origin frontend dan API serta konfigurasi cookie dan proteksi CSRF sebelum deployment. Output frontend statis hanya memuat konfigurasi publik.
@@ -81,7 +89,7 @@ Usulan teknis untuk shared hosting adalah sesi server Laravel dengan cookie aman
 ## Keputusan terbuka untuk review Fondasi Portal
 
 - Kontrak permintaan dan respons Doran, field ID karyawan, kode kesalahan, batas percobaan, serta cara mengetahui perubahan status karyawan.
-- Lama sesi, timeout karena tidak aktif, batas perangkat, serta kapan cabut sesi saat password atau hak akses berubah.
+- Batas usia total sesi serta kapan cabut sesi saat password atau hak akses berubah. Rancangan awal tidak mewajibkan login ulang hanya karena tidak aktif.
 - Mekanisme akses terbatas pada onboarding, pergantian sesi setelah persetujuan, origin frontend dan API, serta konfigurasi deployment.
 - Informasi perangkat yang dapat diperlihatkan, masa retensi audit, dan prosedur pemulihan akun lokal serta Admin terakhir.
 
@@ -93,7 +101,7 @@ Rangkuman berikut masih berstatus usulan. Gunakan ID di Daftar Pertanyaan Fondas
 - **AUT-02** — Gunakan kontrak resmi IT. Minta contoh permintaan dan respons yang disamarkan, metode autentikasi integrasi, field ID karyawan stabil, dan arti kesalahan. Bentuk payload dan nama field menunggu konfirmasi.
 - **AUT-03** — Bedakan kegagalan kredensial, identitas tidak lengkap, timeout, dan layanan bermasalah di audit. Kandidat untuk diuji adalah 5 kegagalan per 15 menit per identitas dan sumber jaringan serta timeout 10 detik. Hindari retry otomatis yang menggandakan percobaan.
 - **AUT-04** — Periksa saat login dan gunakan pembaruan berkala atau sinyal IT bila tersedia. Admin dapat membatasi akses dan mencabut sesi jika perubahan harus berlaku segera. Kemampuan mendeteksi perubahan tanpa login bergantung pada kontrak IT.
-- **AUT-05** — Kandidat awal: maksimum sesi 12 jam dan tidak aktif 2 jam. Batas perangkat ditetapkan jika dibutuhkan. Cabut sesi saat akun ditangguhkan atau kata sandi lokal direset. Perubahan role memakai izin terbaru dan meminta login ulang jika memerlukan verifikasi tambahan.
+- **AUT-05** — Untuk rancangan awal, tidak ada timeout karena lama tidak aktif. Batas usia total sesi masih terbuka. Batas awal adalah empat perangkat aktif per akun. Cabut sesi saat akun ditangguhkan atau kata sandi lokal direset. Perubahan peran utama mengalihkan pengguna dengan sesi yang masih berlaku ke Home sesuai peran baru. Backend menerapkan izin terbaru.
 - **AUT-06** — Berikan sesi terbatas setelah Doran terverifikasi untuk formulir, status sendiri, dan logout. Periksa status pada permintaan privat. Setelah akses disetujui, ganti pengenal sesi sebelum membuka akses Main App. Lihat ONB-02.
 - **AUT-07** — Usulkan frontend dan API satu origin jika hosting mendukung. Gunakan HTTPS, cookie sesi Secure dan HttpOnly, serta proteksi CSRF untuk aksi yang mengubah data. Uji konfigurasi di hosting.
 - **AUT-08** — Tampilkan waktu, provider, hasil, dan label perangkat atau browser jika tersedia. Kandidat awal retensi 90 hari. Batasi audit detail kepada Admin berwenang. Password, token, dan payload Doran mentah tidak termasuk data riwayat.

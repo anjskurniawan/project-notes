@@ -14,7 +14,7 @@ Rujukan alur · `Onboarding dan Persetujuan Creative` · [[Tabel Akun dan Autent
 
 ## Aturan dan keputusan terbuka
 
-Gunakan kode stabil untuk mengenali Creative. Sumber daftar divisi perlu dikonfirmasi.
+Gunakan kode stabil untuk mengenali Creative. Katalog divisi dikelola di Creative Universe. Perubahan di Doran tidak disinkronkan otomatis ke tabel ini.
 
 ## Implementasi onboarding awal
 

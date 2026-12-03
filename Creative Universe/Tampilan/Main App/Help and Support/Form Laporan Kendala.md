@@ -2,8 +2,8 @@
 
 ID **CMP-032** · **Draf**
 
-- **Pemakaian** — Help and Support.
-- **Kebutuhan dan interaksi** — Mengumpulkan fitur terkait, ringkasan dan detail kendala, lalu memberi pengguna referensi tiket yang dibuat. Bukti tambahan masih usulan.
+- **Pemakaian** — Help and Support dan aksi Laporkan Kendala Login.
+- **Kebutuhan dan interaksi** — Tiket biasa meminta fitur terkait, ringkasan, deskripsi, langkah kejadian opsional, dan satu lampiran privat opsional sampai 20 MiB. Tiket login meminta uraian kendala, email, dan WhatsApp. Kedua formulir menampilkan nomor tiket setelah berhasil. Tiket login berhenti pada layar konfirmasi.
 - **Acuan kebutuhan** — Help and Support.
 
 ## Status implementasi terminal

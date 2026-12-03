@@ -4,6 +4,8 @@
 
 Tempat mencari komponen seluruh Creative Universe berdasarkan ID, nama, dan area pemilik. Setiap komponen memiliki satu catatan dan satu baris di katalog. Komponen yang digunakan pada beberapa view tetap memakai ID yang sama. Daftar pemakaian diperbarui saat view mulai dirinci.
 
+Status di tabel merujuk pada rancangan dan prototipe. Starter frontend lokal per 3 Desember 2026 belum memuat komponen portal di bawah ini. ID dan spesifikasinya tetap menjadi acuan. Lihat [[Spesifikasi Teknis dan Deployment]].
+
 | ID | Komponen | Area pemilik | View pemakai | Status |
 | --- | --- | --- | --- | --- |
 | CMP-001 | [[Form Login]] | Main App / Akses Portal | Login | Prototipe UI |

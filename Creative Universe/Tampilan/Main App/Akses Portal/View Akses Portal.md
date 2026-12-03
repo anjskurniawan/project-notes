@@ -8,7 +8,7 @@ Membawa pengguna dari login ke tahap yang sesuai dengan status akunnya.
 
 ## Susunan awal yang diusulkan
 
-CMP-001 Form Login membuka sesi. CMP-030 Form Onboarding mengumpulkan data yang dibutuhkan. CMP-031 Panel Status Persetujuan memberi konteks saat permohonan Creative menunggu.
+CMP-001 Form Login membuka sesi. CMP-030 Form Onboarding mengumpulkan data yang dibutuhkan. CMP-031 Panel Status Persetujuan memberi konteks saat permohonan Creative menunggu. Jika disetujui saat panel terbuka, portal langsung mengalihkan pengguna ke Home sesuai role baru tanpa refresh manual. Jika ditolak saat panel terbuka, panel langsung menampilkan pesan penolakan dan tombol **Home** menuju Login.
 
 ## Bahan review
 
@@ -24,6 +24,6 @@ Footer login menempatkan bantuan, ketentuan penggunaan, dan privasi di baris per
 
 ## Alur frontend HTML polos
 
-CMP-001 berada di /login/, CMP-030 di /onboarding/, dan CMP-031 di /onboarding/status/. Rute privat yang dibuka sebelum login menyimpan tujuan internal selama login dan onboarding. Akun yang selesai melewati tahap persetujuan kembali ke halaman tujuan jika diizinkan oleh akses terkini.
+CMP-001 berada di /login/, CMP-030 di /onboarding/, dan CMP-031 di /onboarding/status/. Rute privat yang dibuka sebelum login menyimpan tujuan internal selama login dan onboarding. Pada implementasi awal ini, akun yang selesai melewati tahap persetujuan kembali ke halaman tujuan jika diizinkan oleh akses terkini. Keputusan terbaru untuk persetujuan yang diterima saat panel tunggu terbuka adalah langsung membuka Home.
 
 Halaman login memakai CMP-001 dua langkah yang dimulai dari username. Backend menentukan sumber akun saat pengiriman kata sandi. Empat tautan teks di footer membuka panel informasi singkat dan halaman menampilkan pesan yang dapat ditindaklanjuti ketika pengguna gagal masuk.

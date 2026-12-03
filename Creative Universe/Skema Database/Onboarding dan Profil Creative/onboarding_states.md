@@ -21,7 +21,7 @@ Rujukan alur · `Onboarding dan Persetujuan Creative` · [[Tabel Onboarding dan 
 
 Bedakan belum lengkap, menunggu persetujuan, dan selesai. Penolakan memicu pengulangan onboarding saat login berikutnya.
 
-Tabel ini menyimpan status proses terkini. Riwayat keputusan tetap berada di creative_approval_requests. Penolakan mengembalikan pengguna ke onboarding pada login berikutnya tanpa mengganti user_id. Akses umum untuk pengguna di luar Creative diberikan setelah data wajib valid. Akses Creative mengikuti keputusan persetujuan dan role yang terpasang.
+Tabel ini menyimpan status proses terkini. Pada penolakan onboarding pertama, hapus status onboarding bersama record pengguna Doran di Creative Universe, pengajuan, dan data isian. Sampaikan hasil ke halaman tunggu yang masih terbuka. Login Doran berikutnya membuat user_id baru dan membuka formulir kosong. Akses umum untuk pengguna di luar Creative diberikan setelah data wajib valid. Akses Creative mengikuti keputusan persetujuan dan role yang terpasang.
 
 ## Implementasi onboarding awal
 

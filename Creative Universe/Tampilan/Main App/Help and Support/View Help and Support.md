@@ -8,7 +8,7 @@ Membantu pengguna membaca panduan, melaporkan kendala, dan mengikuti penanganan.
 
 ## Susunan awal yang diusulkan
 
-CMP-021 Akses Bantuan Akun menjadi salah satu pintu masuk. CMP-032 Form Laporan Kendala membuat laporan, dan CMP-033 Daftar dan Detail Tiket menampilkan status serta jalan ke Messages.
+CMP-021 Akses Bantuan Akun membuka bantuan dari portal. CMP-032 Form Laporan Kendala punya varian tiket biasa dan tiket login dari layar Login. CMP-033 Daftar dan Detail Tiket menampilkan status tiket biasa dan akses ke Messages sesuai izin. Penanganan tiket login hanya tampil untuk petugas yang berwenang.
 
 ## Bahan review
 

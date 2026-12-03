@@ -12,8 +12,8 @@ Onboarding melengkapi profil pada login pertama melalui Doran. Pengguna luar Cre
 
 | Atribut | Pemeriksaan |
 | --- | --- |
-| Nama lengkap | Wajib berisi nama yang valid. Tentukan apakah nama Doran diisi sebelumnya dan boleh dikoreksi pada formulir. |
-| Divisi | Wajib memilih divisi yang tersedia. Backend memakai ID atau kode divisi, bukan label teks yang dapat diubah pengguna. |
+| Nama lengkap | Wajib berisi nama yang valid. Isi otomatis dari Doran jika tersedia dan izinkan koreksi ringan. Perubahan yang jauh berbeda ditolak langsung. Jika Doran tidak mengirim nama lengkap, tampilkan langkah awal yang hanya berisi kolom nama lengkap dan wajib diisi pengguna. Setelah nama valid, lanjutkan ke langkah pilih divisi dan isi nomor WhatsApp. Nama yang dikirim saat onboarding menjadi nama profil dan dipertahankan saat login berikutnya. |
+| Divisi | Wajib memilih divisi yang aktif pada katalog Creative Universe. Katalog dan pilihan pengguna tidak disinkronkan otomatis dari API Doran. Backend memakai ID atau kode divisi, bukan label teks yang dapat diubah pengguna. |
 | Nomor WhatsApp | Wajib diisi dan lolos validasi format. Bentuk penyimpanan dan kebutuhan verifikasi mengikuti Pengelolaan Akun. |
 
 ## Alur setelah formulir dikirim
@@ -21,28 +21,31 @@ Onboarding melengkapi profil pada login pertama melalui Doran. Pengguna luar Cre
 | Kondisi | Tindakan sistem | Yang dilihat pengguna |
 | --- | --- | --- |
 | Data belum valid | Tampilkan bagian yang perlu diperbaiki. Pertahankan input yang sudah diisi sejauh memungkinkan. | Formulir dan pesan kesalahan per bagian. |
-| Memilih divisi di luar Creative | Simpan profil dan selesaikan onboarding. Beri akses umum sesuai role User. | Home sesuai aksesnya. |
-| Memilih divisi Creative | Simpan pengajuan dan tampilkan status menunggu. Usulan awal adalah satu permohonan aktif per akun agar pengiriman ulang tidak menggandakan antrean. | Halaman **Menunggu Persetujuan**. Akses Creative belum tersedia. |
-| Permohonan masih menunggu saat login ulang | Buka status permohonan yang sama. | Halaman Menunggu Persetujuan. |
-| Permohonan disetujui | Catat keputusan, role terpilih, dan penyelesaian onboarding dalam satu perubahan. | Home sesuai role yang ditetapkan. |
-| Permohonan ditolak karena pilihan divisi atau posisi tidak sesuai | Hapus permohonan dan simpan status ditolak. Pada login berikutnya, arahkan akun yang sama ke awal onboarding. | Formulir onboarding. Pengguna bisa mengirim permohonan baru. |
+| Memilih divisi di luar Creative dengan data wajib lengkap | Simpan profil, selesaikan onboarding, dan berikan peran User otomatis tanpa persetujuan. | Langsung ke Home pada sesi yang sama dan dapat membuka Pengaturan Akun sendiri. |
+| Memilih divisi Creative | Simpan pengajuan dan tampilkan status menunggu. Usulan awal adalah satu permohonan aktif per akun agar pengiriman ulang tidak menggandakan antrean. | Halaman **Menunggu Persetujuan** menampilkan status dan arahan untuk memberi tahu Leader. Akses Creative belum tersedia. |
+| Permohonan masih menunggu saat login ulang | Buka status permohonan yang sama. Pemohon tidak dapat menarik permohonan atau mengubah divisi selama menunggu. | Halaman Menunggu Persetujuan tetap menampilkan arahan untuk memberi tahu Leader. |
+| Permohonan disetujui | Catat keputusan, role terpilih, dan penyelesaian onboarding dalam satu perubahan. | Jika halaman tunggu masih terbuka, portal langsung membuka Home sesuai role yang ditetapkan tanpa refresh manual. |
+| Permohonan ditolak | Untuk onboarding pertama, hapus record pengguna Doran dari database Creative Universe beserta identitas yang tersimpan di portal, status onboarding, pengajuan, dan data isian. Pada login Doran berikutnya, buat record baru dan mulai dari formulir baru tanpa data pengajuan lama. Isian otomatis memakai respons Doran terbaru. | Jika halaman tunggu masih terbuka, langsung tampilkan pesan penolakan tanpa refresh manual. Tombol **Home** membuka formulir Login. |
+
+Halaman tunggu cukup menampilkan status dan arahan singkat untuk memberi tahu Leader. Nama, jabatan, dan kontak personal tidak ditampilkan.
 
 ## Pemeriksaan dan persetujuan
 
-1. **Admin, Manajer, dan SPV** dapat memproses semua permohonan Creative. Pemeriksa membuka permohonan yang masih menunggu dan meninjau data yang diajukan sebelum mengambil keputusan.
+1. **Manajer Creative Production dan SPV Creative Designer** menangani pengajuan rutin. Pemeriksa membuka permohonan yang masih menunggu dan meninjau pengajuan. Verifikasi nama bukan syarat persetujuan. Setelah anggota aktif, Leader dapat mengoreksi nama melalui pengelolaan profil Creative. Admin tetap memiliki wewenang sistem untuk memproses pengajuan. Alur rutin berjalan melalui pimpinan Creative.
 2. Jika menyetujui, pemeriksa wajib memilih salah satu role yang dapat ditetapkan melalui onboarding: Manajer Creative Production, SPV Creative Designer, Creative Designer, Creative Video, Content Creator, atau Creative Video Analyst.
 3. Hanya Admin menetapkan Manajer atau SPV sesuai Peran dan Hak Akses. Admin, Manajer, dan SPV dapat menetapkan empat pilihan Creative Agent. Masing-masing role Manajer dan SPV mempunyai satu slot.
 4. Backend memeriksa ulang status permohonan, wewenang pemeriksa, role yang dipilih, dan slot jika berlaku. Jika pemeriksaan gagal, permohonan tetap menunggu tanpa penetapan role.
 5. Saat disetujui, simpan keputusan dan penetapan role secara atomik, lalu hubungkan hasilnya dengan Profil Anggota Divisi Creative. Jika proses penyimpanan gagal, pengguna tetap menunggu sampai keputusan berhasil dicatat.
-6. Jika ditolak, simpan keputusan tanpa memberi role Creative. Pengulangan onboarding menggunakan identitas Doran yang sama. Usulan awal adalah setiap pengajuan baru memiliki ID permohonan baru agar keputusan lama tetap dapat ditelusuri.
+6. Jika onboarding pertama ditolak, hapus record pengguna Doran di Creative Universe beserta data onboarding dan pengajuannya. Jika halaman tunggu masih terbuka, tampilkan hasil penolakan. Saat pengguna login Doran lagi, buat record baru dan buka formulir dari awal.
 
 ## Status dan pemberitahuan
 
 | Data | Status atau peristiwa |
 | --- | --- |
 | Progres onboarding | Usulan status: belum lengkap, menunggu persetujuan, dan selesai. Hasil penolakan mengarahkan pengguna untuk mengulang pengisian saat login berikutnya. |
-| Permohonan Creative | Menunggu, disetujui, atau ditolak. Keputusan akhir tetap tercatat ketika onboarding diulang. |
+| Permohonan Creative | Menunggu atau disetujui selama record tersimpan. Setelah onboarding pertama ditolak, hasil tetap perlu disampaikan ke halaman tunggu. Record pengguna, status onboarding, dan record pengajuannya dihapus. |
 | Notifikasi pemeriksa | Permohonan baru dapat memberi tahu Admin, Manajer, dan SPV melalui aturan Pusat Notifikasi. Kirim pemberitahuan setelah permohonan tersimpan. |
+| Pemberitahuan pengajuan baru | Pengajuan Creative baru memberi notifikasi di portal kepada Manajer Creative Production dan SPV Creative Designer yang aktif. Admin tetap dapat membuka antrean. Notifikasi rutin dikirim kepada pimpinan Creative. |
 | Informasi untuk pemohon | Halaman status onboarding menampilkan keadaan terkini. Notifikasi persetujuan atau penolakan mengikuti rancangan Pusat Notifikasi. Pengguna yang belum mendapat akses Main App tetap mendapat arah yang jelas melalui jalur onboarding. |
 
 ## Data yang dibutuhkan
@@ -64,15 +67,15 @@ Onboarding melengkapi profil pada login pertama melalui Doran. Pengguna luar Cre
 | Dua pemeriksa memutuskan permohonan yang sama | Hanya satu keputusan akhir dan satu penetapan yang berlaku. Pemeriksa kedua melihat hasil terkini. |
 | Pemeriksa tidak memilih role atau slot sudah terisi | Persetujuan ditolak dan permohonan tetap menunggu. |
 | Manajer atau SPV memilih role Manajer atau SPV | Backend menolak. Admin dapat memproses penetapan sesuai slot. |
-| Pemohon ditolak lalu login ulang | Onboarding dimulai kembali dengan ID akun yang sama. Permohonan yang ditolak dihapus. |
+| Pemohon ditolak saat halaman tunggu terbuka | Pesan penolakan dan tombol **Home** muncul tanpa refresh manual. Tombol **Home** membuka Login. Setelah login Doran lagi, onboarding dimulai dari formulir baru tanpa memuat isian pengajuan lama. Record pengguna, pengajuan yang ditolak, dan data isian onboarding telah dihapus dari database Creative Universe. |
 | Penyimpanan role gagal ketika persetujuan dilakukan | Permohonan tidak tercatat sebagai disetujui sampai role berhasil ditetapkan dalam transaksi yang sama. |
 | Notifikasi gagal setelah keputusan disimpan | Status pengajuan tetap akurat saat pemohon memuat ulang halaman. Percobaan ulang pemberitahuan tidak mengulang keputusan. |
 
 ## Keputusan terbuka untuk review Fondasi Portal
 
-- Apakah data sebelumnya sudah ditampilkan saat onboarding diulang atau hanya dipertahankan di histori.
-- Apakah pengguna boleh menarik permohonan yang sedang menunggu dan bagaimana koreksi pilihan divisi ditangani.
-- Rincian akses terbatas untuk formulir serta status, cakupan pemeriksa pada notifikasi, dan prosedur pelepasan atau pemindahan slot Manajer serta SPV.
+- Rinci cara membandingkan nama sesuai [[Pengelolaan Akun#Validasi perubahan nama profil]]. Jika Doran mengirim nama lengkap, nama itu dapat menjadi acuan saat pengguna mengoreksi isian otomatis. Jika tidak, pengisian awal hanya dapat diperiksa formatnya melalui portal.
+
+- Rincian akses terbatas untuk formulir serta status.
 
 ## Catatan terkait
 
@@ -84,9 +87,9 @@ Rangkuman berikut masih berstatus usulan. Gunakan ID di Daftar Pertanyaan Fondas
 
 - **ONB-01** — Isi nama awal dari Doran jika tersedia dan izinkan koreksi nama tampilan. Wajibkan nama yang tidak kosong, divisi aktif dari katalog, dan WhatsApp yang valid. Pisahkan atribut profil dari ID karyawan Doran.
 - **ONB-02** — Akses terbatas hanya untuk formulir, status sendiri, dan logout. Ketika persetujuan serta role sudah tersimpan, perbarui sesi sebelum membuka Home. Lihat AUT-06.
-- **ONB-03** — Penolakan menghapus permohonan tanpa mencatat alasan. Status onboarding ditolak mengarahkan pengguna kembali ke formulir pada login berikutnya.
-- **ONB-04** — Tampilkan nama dan WhatsApp sebelumnya sebagai isian yang dapat dikoreksi, lalu minta pengguna memilih divisi lagi. Simpan nama, divisi, dan waktu pengajuan dalam histori. Simpan kontak pada snapshot hanya jika diperlukan.
-- **ONB-05** — Usulkan pemohon bisa menarik permohonan yang masih menunggu, memperbaiki divisi, dan mengajukan ulang. Simpan histori penarikan. Jika keputusan sudah tercatat, gunakan proses pengajuan ulang atau koreksi yang sesuai.
+- **ONB-03** — Penolakan onboarding pertama menghapus record pengguna di Creative Universe dan permohonannya tanpa mencatat alasan. Login Doran berikutnya membuat record baru.
+- **ONB-04** — Setelah onboarding pertama ditolak, buka formulir dari awal tanpa mengambil nama, divisi, atau WhatsApp dari pengajuan lama. Nama dapat terisi otomatis dari respons Doran terbaru jika tersedia. Hapus record pengguna, pengajuan, dan data isian yang pernah dikirim dari database Creative Universe.
+- **ONB-05** — Jika pemohon salah memilih Creative, permohonan tetap menunggu keputusan Leader. Pemohon tidak dapat membatalkan pengajuan atau mengubah pilihan divisi sendiri selama menunggu.
 - **ONB-06** — Beri kabar kepada Admin, Manajer, dan SPV yang berwenang saat permohonan masuk. Pemohon melihat hasil di halaman status atau jalur onboarding meski belum bisa membuka Main App.
 - **ONB-07** — Gunakan satu permohonan aktif per akun dan ID baru untuk pengajuan ulang. Admin mengalihkan slot secara tercatat. Permohonan menunggu tetap tersimpan dan ketersediaan slot diperiksa saat keputusan ditetapkan.
 
@@ -98,7 +101,7 @@ Implementasi awal menyediakan GET dan POST /api/auth/onboarding untuk sesi pemoh
 
 Sesi dari POST /api/auth/doran/login dapat membuka onboarding setelah verifikasi identitas berhasil. Pengujian memakai respons Doran simulasi. Aktivasi integrasi nyata menunggu konfirmasi field identitas stabil.
 
-## Isian otomatis Doran
+## Riwayat implementasi isian otomatis Doran
 
 Untuk onboarding Doran, hanya username dan email diisi otomatis dari respons login. Username mengikuti identitas Doran. Email valid tersedia sebagai prefill. Login juga mengisi users.email yang masih kosong jika alamat belum digunakan akun lain. Pengguna tetap mengisi nama lengkap, divisi, dan WhatsApp. Kode divisi dari API tidak digunakan untuk mengisi pilihan otomatis.
 
@@ -126,7 +129,11 @@ Terminal menyediakan pilihan Admin lokal dan Doran. Sesi Doran dapat membuka Ses
 
 Login Doran mengisi users.email yang kosong jika respons memuat email valid dan email belum digunakan akun lain. Email yang sudah tersimpan tetap dipertahankan. Benturan email tidak menghalangi login atau menggabungkan akun. Akun lama memperoleh email saat login Doran berikutnya.
 
-## Perpindahan divisi API awal
+## Perpindahan User aktif ke Creative
+
+Pihak yang berwenang memilih peran dan memindahkan User yang sudah aktif ke Creative melalui Pengelolaan Akun. Setelah perubahan tersimpan, keanggotaan dan akses Creative langsung aktif pada akun yang sama. Alur ini tidak membuat permohonan onboarding atau tahap Menunggu Persetujuan.
+
+## Riwayat implementasi awal API perpindahan divisi
 
 API awal perpindahan divisi tersedia untuk pengguna Doran sendiri dan Admin lokal. Pemilihan Creative membuat permohonan menunggu dan mengakhiri role aktif. Pemilihan divisi lain memberikan role User. Perubahan status akun dan pekerjaan aktif masih perlu penanganan lebih lanjut. Menu terminal sekarang tersedia.
 

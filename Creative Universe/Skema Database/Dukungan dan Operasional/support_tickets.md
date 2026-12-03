@@ -28,11 +28,11 @@ Rujukan alur · `Help and Support` · [[Tabel Dukungan dan Operasional]]
 - `assignee_user_id` → `users`
 - `conversation_id` → `conversations`
 
-## Aturan dan keputusan terbuka
+## Aturan blueprint
 
-Pengambilan tiket dan pembukaan chat perlu mencegah penugasan atau percakapan ganda.
+Pengambilan tiket dan pembukaan chat perlu mencegah penugasan atau percakapan ganda. Blueprint mencakup tiket khusus kendala login yang dibuat tanpa sesi aktif. Skema yang diterapkan saat ini mewajibkan reporter_user_id. Rancangan perlu mendukung laporan login ketika identitas pelapor belum terverifikasi. Tiket login masuk ke antrean Admin untuk penanganan awal. Admin dapat mengalihkan tiket yang sama ke Manajer atau SPV Design dan mencatat perubahan penanggung jawab pada histori. Tiket menyimpan alamat email dan nomor WhatsApp yang diisi pelapor untuk tindak lanjut oleh petugas berwenang. Data kontak yang diisi pada formulir bukan bukti kepemilikan akun. Login berikutnya tidak menautkan tiket ini secara otomatis ke akun pelapor. Histori tiket tetap dapat diakses petugas berwenang.
 
-Admin, Manajer, dan SPV melihat antrean yang sama. Proses kendala menetapkan satu penanggung jawab aktif. Orang lain tidak dapat mengambil tiket yang sama selama petugas aktif masih menangani. Kebijakan pemindahan dan pembukaan ulang masih usulan.
+Tiket biasa masuk antrean bersama Admin, Manajer, dan SPV. Proses kendala menetapkan satu penanggung jawab aktif. Admin mengalihkan atau membuka ulang tiket yang sama. Tiket login memiliki pembeda jenis, dapat dibuat tanpa reporter_user_id terverifikasi, dan tidak membuka percakapan portal. Terapkan batas akses berdasarkan jenis dan penugasan tiket. Pertahankan ID yang sama pada setiap perubahan. Arsip mengikuti patokan retensi pada Help and Support.
 
 ## Implementasi lokal
 

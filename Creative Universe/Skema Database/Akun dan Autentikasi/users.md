@@ -24,9 +24,13 @@ Rujukan alur · `Pengelolaan Akun` · [[Tabel Akun dan Autentikasi]]
 
 ## Aturan dan keputusan terbuka
 
-Nama, divisi, dan WhatsApp wajib saat onboarding selesai. Atribut yang kosong selama onboarding perlu didukung pada tahap pembuatan akun.
+Nama, divisi, dan WhatsApp wajib saat onboarding selesai. Nama diisi otomatis dari respons Doran jika tersedia. Simpan nama akhir yang dikirim pengguna saat onboarding, termasuk koreksi terhadap isian otomatis atau nama yang diisi sendiri. Pembaruan identitas dari respons login Doran berikutnya tidak menimpa nama profil ini. Setelah onboarding, aksi pengubahan nama sendiri hanya menerima User non-Creative. Nama anggota Creative dapat diubah oleh pengelola profil yang berwenang melalui jalur pengelolaan Creative. Perubahan nomor WhatsApp memerlukan format valid tanpa OTP. Atribut yang kosong selama onboarding perlu didukung pada tahap pembuatan akun.
 
-Gunakan ID pengguna yang stabil saat nama, username, email, atau divisi berubah. Username dan password hash berada pada auth_identities. Role, proses onboarding, dan masa keanggotaan Creative berada pada relasinya masing-masing. Kebijakan status akses seluruh akun belum ditetapkan dan tidak disamakan dengan status resign Creative.
+Gunakan ID pengguna yang stabil saat nama, username, email, atau divisi berubah. Username dan password hash berada pada auth_identities. Role, proses onboarding, dan masa keanggotaan Creative berada pada relasinya masing-masing. Status penangguhan akses akun terpisah dari status resign Creative. Data penangguhan perlu mendukung jadwal akhir opsional. Pengelola memasukkan tanggal saja dan sistem menentukan waktu berakhir pada pukul 08.00 WIB (Asia/Jakarta) untuk semua akun. Penangguhan juga dapat dibuka manual oleh pihak berwenang.
+
+Jika pengajuan Creative pada onboarding pertama ditolak, hapus record pengguna Doran dari tabel users bersama data terkait yang dibuat selama onboarding. Login Doran berikutnya membuat record baru.
+
+Pengaktifan kembali setelah resign memakai record pengguna yang sama jika identitas Doran sama. Pihak berwenang memilih ulang divisi dan peran saat mengaktifkan record yang sama. Otorisasi pengaktifan perlu dapat membaca peran sebelum resign dari histori. Jika peran terakhir adalah Manajer, pengaktifan hanya boleh dilakukan oleh Admin. Autentikasi Doran yang berhasil saja tidak mengubah status portal.
 
 ## Implementasi onboarding awal
 

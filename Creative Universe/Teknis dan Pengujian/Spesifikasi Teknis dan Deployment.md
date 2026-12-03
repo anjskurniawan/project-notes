@@ -15,6 +15,10 @@ Creative Universe menggunakan frontend dan backend terpisah. Target deployment a
 
 Rancangan tabel Main App tersedia di Katalog Skema Database melalui Creative Universe.
 
+### Status frontend lokal: 3 Desember 2026
+
+Folder `frontend/` diganti dengan starter Next.js 16.5.0 (App Router, TypeScript), Tailwind CSS 4.3.3, dan `@headlessui/react` 2.2.10. `npm run lint` dan `npm run build` lulus pada Node.js 24.16.0 di Windows. Starter belum memuat halaman dan komponen portal lama, rewrite API lokal, atau konfigurasi static export. Static export tetap menjadi target deployment, bukan konfigurasi aktif starter. Backend dan skema tidak diubah dalam pekerjaan ini.
+
 ## Pembagian frontend, backend, dan database
 
 1. **Frontend.** Build Next.js menghasilkan berkas statis untuk UI Struktur Portal dan Modul. Browser mengambil data privat dari API setelah autentikasi.
@@ -78,7 +82,7 @@ README aplikasi dan README Guidebook saling menautkan. Kolom Website di About re
 | --- | --- |
 | Versi PHP atau ekstensi tidak cocok | Cocokkan runtime web dan CLI dengan kebutuhan Laravel dan migrasi. |
 | URL Sub App menghasilkan 404 saat dibuka langsung | Uji path hasil static export dan konfigurasi routing cPanel. |
-| Login berhasil tetapi sesi tidak terbaca | Uji domain cookie, HTTPS, CSRF, dan pengaturan origin apabila API memakai origin berbeda. |
+| Login berhasil tetapi sesi tidak terbaca | Uji domain cookie, HTTPS, CSRF, dan pengaturan origin apabila API memakai origin berbeda. Cookie harus dapat bertahan saat browser ditutup selama sesi server masih berlaku. Mekanisme sesi persisten perlu menyesuaikan keputusan bahwa lama tidak aktif saja tidak meminta login ulang. Sesi Laravel lokal masih menghitung masa tidak aktif sesuai konfigurasi implementasinya. |
 | Akun dummy atau konfigurasi privat terbawa ke produksi | Periksa data awal database dan berkas build sebelum rilis. |
 | Hak akses berbeda antara UI dan API | Uji akses langsung ke endpoint dengan role yang diizinkan dan yang ditolak. |
 
@@ -103,6 +107,12 @@ Pada pemeriksaan Composer setelah penambahan SDK Pusher, enam advisory dilaporka
 ### API pelengkapan Messages lokal
 
 `GET /api/messages/conversations` menerima `search` dan `archived`; respons memuat `unread_count`, `is_archived`, dan `is_muted`. `PATCH /api/messages/conversations/{id}/preferences` mengubah arsip/senyap milik sendiri, `POST /api/messages/conversations/{id}/read` menerima `message_id`. Upload multipart `POST /api/messages/conversations/{id}/attachments` menerima `file`, `client_send_id`, dan `body` opsional. `GET /api/messages/conversations/{id}/media` menampilkan media dan `GET /api/messages/conversations/{id}/attachments/{attachment}` mengunduh file privat. Batas implementasi file 20 MiB masih harus dibandingkan dengan konfigurasi server deployment.
+
+## Pembaruan langsung hasil permohonan Creative
+
+Saat halaman Menunggu Persetujuan terbuka, portal otomatis membuka Home setelah backend mengonfirmasi persetujuan dan role aktif. Jika ditolak, panel yang masih terbuka langsung menampilkan pesan penolakan dan tombol **Home** menuju Login. Mekanisme pengiriman sinyal masih terbuka.
+
+Pusher dapat dipertimbangkan untuk memberi sinyal privat kepada pemohon setelah keputusan persetujuan atau penolakan tersimpan. Untuk persetujuan, sinyal dapat memicu pembacaan ulang status dari backend sebelum pengalihan. Untuk penolakan, mekanisme teknis harus bisa menyampaikan hasil ke halaman tunggu walaupun record pengguna dan sesi terkait sudah dihapus atau tidak bisa dipakai lagi. Rancangan penyerahan hasil serta penanganan koneksi terputus masih terbuka.
 
 ## API Pusat Notifikasi lokal
 
@@ -143,6 +153,14 @@ Pada pemeriksaan Composer setelah penambahan SDK Pusher, enam advisory dilaporka
 - Mode maintenance memakai fasilitas Laravel dan tanda kepemilikan dashboard. Jalur pemulihan HTTP terbatas pada seed CSRF, login/logout lokal, dan API maintenance dari loopback. Jalur Admin tetap memeriksa sesi, akses, dan role aktif. Tidak ada pengecualian untuk maintenance yang diaktifkan di luar dashboard. Fitur membatasi permintaan yang melewati Laravel, bukan aset statis yang langsung dilayani web server.
 - Dari folder backend, gunakan `php artisan creative:recover-operations maintenance` untuk menonaktifkan maintenance milik dashboard atau `php artisan creative:recover-operations local-login` untuk mengaktifkan kembali login Admin lokal. Butuh akses shell dan penyimpanan audit lokal. Jika database tidak tersedia, pemulihan native Laravel dilakukan operator sesuai prosedur insiden dan dicatat terpisah. Jangan menonaktifkan mode maintenance yang dibuat operator lain.
 - `cleanup_reset_tokens` hanya menghapus token broker akun yang timestamp pembuatannya telah lewat konfigurasi `expire`. Penghapusan dan audit sukses satu transaksi. Tidak menjalankan cleanup terjadwal, penghapusan audit, backup, restore, perintah Artisan bebas, atau pekerjaan antrean.
+
+## Kontrak blueprint tiket kendala login
+
+Form pada layar Login dapat membuat tiket kendala login sebelum sesi aktif. Endpoint pengajuan terbatas pada pembuatan tiket. Respons sukses memuat nomor referensi dan konfirmasi penerimaan tanpa data privat tiket. Permintaan memuat uraian kendala, email, WhatsApp, dan referensi pengiriman ulang. Batasi pengiriman berulang dan simpan satu tiket untuk upaya yang sama. Jangan menerima kata sandi sebagai isian form atau menautkan tiket ke akun dengan mencocokkan kontak yang belum terverifikasi.
+
+Tiket baru masuk ke antrean Admin. Baca, klaim, catat tindak lanjut, alihkan, dan selesaikan lewat jalur petugas terautentikasi dengan izin jenis tiket dan penugasan yang sesuai. Pengalihan dan pembukaan ulang memakai ID tiket yang sama. Kontak hanya tersedia bagi Admin dan pimpinan yang sedang ditugaskan. Tiket login tidak membuat percakapan atau notifikasi pelapor di portal. Jika layanan pengajuan tidak tersedia, form menyampaikan bahwa tiket belum dibuat dan layar Login tetap menyediakan petunjuk bantuan.
+
+Tiket dari dalam portal tetap memakai API privat dan percakapan tertaut. Perubahan status dan penugasan harus konsisten saat permintaan berulang atau terjadi bersamaan. Saat menerapkan retensi, gunakan waktu penyelesaian terakhir dan periksa referensi berkas sebelum membersihkan paket tiket.
 
 ## API Help and Support lokal
 
@@ -199,6 +217,10 @@ creative:backup-local-database membangun paket privat dengan database.sqlite, ma
 
 creative:probe-queue-worker mengirim job unik ke antrean default database, Redis, SQS, atau Beanstalkd. Worker dan aplikasi harus berbagi cache. Bukti habis setelah 15 menit, dan probe dijadwalkan tiap lima menit. Pengujian aktif memakai SQLite database queue. Lingkungan lokal tetap sync. Simulasi creative:preview-cleanup --days=90 adalah hitungan baca-saja terhadap paket tiket selesai, notifikasi lama yang sudah dibaca, jejak audit, job gagal, sinyal selesai atau exhausted, dan berkas privat lama yang belum dirujuk. Simulasi bukan kebijakan penghapusan.
 
+## Pengalihan Home saat peran utama berubah
+
+Setelah perubahan peran tersimpan, browser pada sesi yang masih berlaku harus langsung membuka Home berdasarkan peran terbaru. Sinyal pembaruan dapat mengikuti mekanisme yang dipilih untuk status onboarding. Sinyal memicu pembacaan ulang status dari backend. Backend memeriksa izin terkini meskipun browser belum menerima sinyal.
+
 ## Katalog dan kelanjutan tujuan Home API
 
 GET /api/home menambah modules berupa code, name, kind, status dan actions, serta resume bila target_type dan target_id dikirim. Jenis target awal conversation, support_ticket, creative_approval, notification. Pasangan direkonstruksi klien setelah login. Hanya path relatif yang ditetapkan backend dikembalikan. Resolusi notifikasi baca-saja, tetapi aksi buka tetap POST ber-CSRF. Integrasi Sub App menunggu API pemilik dan tidak mengaktifkan akses berdasarkan katalog.
@@ -230,6 +252,10 @@ Build Next.js menghasilkan ekspor statis di out/. Web server deployment perlu me
 ### Ekspor beberapa halaman
 
 Next.js membuat out/index.html untuk Home dan index.html dalam folder masing-masing untuk rute utama lainnya. Daftarnya ada di [[Tampilan Main App#Rute frontend Main App]]. Konfigurasi ekspor menggunakan trailing slash. Hosting perlu menyajikan index.html per direktori dan meneruskan URL API serta CSRF ke Laravel. Aplikasi memeriksa sesi dari browser saat membuka URL privat langsung.
+
+### Gangguan API Doran
+
+Saat API Doran tidak dapat memverifikasi login, portal menahan login Doran baru dan menampilkan status gangguan. Sesi portal yang sudah berlaku tetap dapat dipakai sesuai status akun dan izin yang berlaku di Creative Universe. Gangguan Doran tidak menjadi alasan mencabut sesi portal.
 
 ### Endpoint login web
 

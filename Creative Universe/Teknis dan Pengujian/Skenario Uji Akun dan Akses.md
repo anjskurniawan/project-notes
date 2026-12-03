@@ -20,12 +20,59 @@ Bagian dari Creative Universe. Catatan ini merangkum pemeriksaan yang melibatkan
 
 | Skenario | Hasil yang diharapkan |
 | --- | --- |
-| Pengguna luar Creative selesai onboarding | Akses umum diberikan otomatis dan Home tampil sesuai perannya. Permintaan kerja dimulai dari Sub App yang dapat diakses. |
-| Pengguna memilih Creative dan belum disetujui | Pengguna dapat melihat status onboarding. Akses khusus Creative belum diberikan. Admin, Manajer, dan SPV dapat meninjau semua permohonan. Lihat Onboarding dan Persetujuan Creative. |
-| Pemeriksa menyetujui permohonan Creative | Persetujuan hanya berhasil setelah role dipilih. Setelah disetujui, pengguna masuk ke Home sesuai role. |
+| API Doran terganggu saat satu pengguna sudah login dan pengguna lain mencoba masuk | Sesi portal yang sudah berlaku tetap dapat bekerja sesuai izin. Login Doran baru tidak menerbitkan sesi sebelum kredensial berhasil diverifikasi. |
+| Pengguna gagal login lalu mengirim tiket melalui Laporkan Kendala Login | Form khusus kendala login dapat dibuka dan dikirim tanpa sesi aktif. Form meminta alamat email dan nomor WhatsApp, tanpa meminta kata sandi. Kontak tersimpan untuk petugas yang berwenang. Setelah tiket diterima, tiket masuk ke antrean Admin untuk penanganan awal dan akses privat pelapor tetap tertahan. |
+| Petugas menindaklanjuti tiket kendala login | Petugas menghubungi pelapor secara manual lewat email atau WhatsApp yang diisi. Histori tiket menyimpan kanal, waktu, dan ringkasan tindak lanjut. |
+| Admin mengalihkan tiket kendala login ke Manajer atau SPV Design | Tiket tetap memakai ID dan histori yang sama. Penerima menjadi petugas aktif dan dapat memakai kontak tindak lanjut yang diisi pelapor. |
+| Pelapor tiket kendala login kemudian berhasil masuk | Tiket tetap tersedia dalam histori petugas berwenang dan tidak muncul di Tiket Saya. Portal tidak menautkan tiket ke akun hanya berdasarkan email atau WhatsApp yang diisi. |
+| Pengguna perusahaan atau Admin membuka form Login | Form yang sama menerima username dan kata sandi tanpa pemilih metode. Backend memilih Doran untuk pengguna perusahaan dan jalur lokal untuk identitas Admin lokal. |
+| Pengguna menutup semua jendela browser setelah login lalu membuka portal lagi dari profil browser yang sama | Portal tetap mengenali sesi yang masih berlaku. Ulangi dengan sesi yang sudah kedaluwarsa atau dicabut dan pastikan pengguna diarahkan ke Login. |
+| Pengguna login di hingga empat perangkat pada akun yang sama | Keempat perangkat dapat membuka portal secara bersamaan. Login sampai perangkat keempat tidak mencabut sesi perangkat lain. |
+| Pengguna login dari perangkat kelima saat empat perangkat masih aktif | Setelah kredensial valid, daftar sesi menampilkan nama perangkat dan waktu terakhir aktif. Pengguna memilih sesi miliknya untuk diakhiri. Sesi terpilih berakhir, tiga sesi lain tetap aktif, dan perangkat baru masuk. Jika batal, keempat sesi lama tetap aktif. |
+| Pengguna mengakhiri satu sesi perangkat lain dari Pengaturan Akun | Permintaan berikutnya dari perangkat terpilih ditolak. Sesi pada perangkat yang sedang dipakai dan perangkat lain tetap aktif. Pengguna tidak dapat mengakhiri sesi akun lain. |
+| Pengguna mengonfirmasi Keluar dari Semua Perangkat di Pengaturan Akun | Seluruh sesi Creative Universe milik pengguna, termasuk perangkat saat ini, dicabut. Perangkat saat ini membuka Login. Permintaan privat berikutnya dari perangkat lain ditolak. |
+| Pengguna kembali setelah portal lama tidak dipakai | Pengguna tetap login jika sesi belum dicabut dan batas usia total, jika ditetapkan, belum tercapai. Tidak ada pengalihan ke Login semata-mata karena lama tidak aktif. |
+| Doran mengembalikan nama lengkap yang valid saat login untuk onboarding | Form otomatis menampilkan nama dari Doran. Pengguna dapat mengoreksinya dan nama yang dikirim menjadi nama profil. |
+| Pengguna mengoreksi nama saat onboarding lalu login lagi dengan nama berbeda dari Doran | Portal tetap menampilkan nama profil yang dikirim pada onboarding. Respons login berikutnya tidak menimpa nama itu. |
+| Pengguna yang sudah selesai onboarding mencoba mengubah nama sendiri | User non-Creative dapat menyimpan nama setelah validasi. Anggota Creative hanya melihat nama dan backend menolak perubahan nama sendiri. |
+| Pengguna memasukkan nama yang jauh berbeda dari acuan saat onboarding atau edit profil mandiri | Form menampilkan kesalahan pada kolom nama. Backend menolak perubahan. Nama yang sudah tersimpan tetap berlaku, dan pengguna dapat memperbaiki isian. |
+| Pengelola berwenang mengoreksi profil User non-Creative setelah perubahan nama resmi | Nama resmi baru dapat disimpan melalui jalur pengelolaan akun meskipun berbeda jauh. Jalur perubahan nama sendiri tetap menolak perubahan dengan perbedaan yang sama. |
+| Leader meninjau onboarding lalu mengoreksi profil anggota Creative yang sudah aktif | Persetujuan tidak membutuhkan verifikasi nama. Setelah akun aktif, Leader yang berwenang dapat menyimpan koreksi nama melalui pengelolaan profil Creative tanpa mengisi alasan. Perubahan nama dari Pengaturan Akun sendiri ditolak. |
+| Anggota Creative yang sudah aktif mengubah nomor WhatsApp sendiri | Nomor dengan format valid langsung tersimpan tanpa OTP. Nomor berformat salah ditolak dan nomor lama tetap tersimpan. Aksi ini tidak memberi akses edit nama sendiri. |
+| Pemilik, pengelola berwenang, dan anggota Creative lain membuka profil anggota | Pemilik dan pengelola yang berwenang dapat melihat nomor WhatsApp. Untuk anggota lain, nomor tidak muncul pada tampilan dan tidak tersedia melalui API profil. |
+| Pengguna Creative, non-Creative, atau Admin mengganti foto profil sendiri | Semua pengguna aktif dapat mengganti foto miliknya. Unggahan gagal mempertahankan foto lama. Jalur edit foto sendiri tidak mengizinkan penggantian foto akun lain. |
+| Pengguna membuka konteks yang menampilkan avatar pengguna lain | Foto tampil pada konteks yang diizinkan. Pengguna yang tidak berhak membuka konteks tersebut tidak bisa mengambil foto melalui jalur itu. |
+| Akun belum memiliki foto profil atau pemilik menghapus fotonya | Avatar menampilkan inisial dari nama profil yang tersimpan. Setelah penghapusan berhasil, avatar tidak lagi menggunakan foto lama. |
+| Doran tidak mengembalikan nama lengkap saat login untuk onboarding | Layar awal hanya menampilkan kolom nama lengkap kosong. Setelah nama valid, langkah berikutnya menampilkan pilihan divisi dan kolom nomor WhatsApp. |
+| Respons Doran berisi kode divisi yang berbeda dari katalog Creative Universe | Pilihan onboarding tetap berasal dari katalog Creative Universe. Login tidak menambah divisi, mengubah katalog, atau mengganti divisi pengguna berdasarkan kode tersebut. |
+| Pengguna Doran mengirim onboarding lengkap dengan divisi di luar Creative | Onboarding selesai, peran User aktif, Home terbuka pada sesi yang sama, dan Pengaturan Akun sendiri dapat dibuka. Tidak ada permohonan persetujuan Creative yang dibuat. |
+| User aktif mengganti divisinya sendiri dari satu divisi non-Creative ke divisi non-Creative lain yang aktif | Divisi baru langsung tersimpan tanpa persetujuan. Akun tetap memakai peran User dan tidak memiliki pengajuan onboarding baru. |
+| User non-Creative yang sudah aktif membuka pengaturan divisi atau mengirim perubahan ke Creative langsung ke API | Pilihan Creative tidak muncul. Backend menolak perubahan dari jalur sendiri dan mempertahankan divisi serta role yang aktif. |
+| Manajer, SPV Design, atau Admin memindahkan User aktif ke Creative dengan role yang diizinkan | Akun yang sama mendapat divisi, keanggotaan, dan peran Creative aktif ketika perubahan tersimpan. Permintaan berikutnya melihat akses baru tanpa pengajuan atau persetujuan kedua. |
+| Anggota Creative mencoba pindah sendiri ke divisi lain melalui pengaturan atau API | Perubahan divisi sendiri tidak dapat dilakukan. Divisi, keanggotaan dan peran Creative tetap aktif. |
+| Peran utama pengguna diubah saat pengguna masih membuka portal pada sesi terpisah | Pengguna langsung masuk ke Home sesuai peran baru tanpa klik, refresh, atau login ulang selama sesinya masih berlaku. Backend segera memeriksa izin baru, termasuk jika tautan halaman peran lama dibuka ulang. |
+| Pihak yang berwenang sesuai hierarki memindahkan anggota Creative ke divisi lain saat anggota masih aktif di Doran | Divisi baru tersimpan, keanggotaan dan peran Creative berakhir, dan peran User langsung aktif pada akun yang sama. Permintaan berikutnya memakai akses User. Histori keanggotaan tetap tersimpan. |
+| SPV mencoba memindahkan Manajer atau Admin memindahkan Manajer | SPV ditolak oleh UI dan API. Admin dapat menyimpan perpindahan Manajer dan menetapkan hasil sesuai aturan pindah keluar Creative. |
+| Admin, Manajer, atau SPV mencoba menangguhkan akun atau membuka penangguhannya | Untuk User biasa, kedua aksi hanya tersedia bagi Admin. Pada akun Creative, hierarki yang sama berlaku untuk kedua aksi. Admin dapat menangani Manajer, Manajer dapat menangani SPV, dan SPV dapat menangani Creative Agent. API menolak tindakan Manajer atau SPV terhadap User biasa serta peran Creative setara atau lebih tinggi. |
+| Pihak berwenang mencoba menangguhkan akun tanpa alasan | UI dan API meminta alasan. Status akun tetap sama sampai alasan valid dikirim. Setelah penangguhan berhasil, alasan tersimpan dalam histori. |
+| Pengelola menangguhkan akun dengan atau tanpa jadwal akhir | Jika ada jadwal, form menerima tanggal tanpa isian jam. Penangguhan masih berlaku sebelum pukul 08.00 WIB pada tanggal tersebut dan terbuka otomatis mulai pukul 08.00 WIB, termasuk ketika perangkat pengelola atau pengguna memakai zona waktu lain. Tanpa jadwal, penangguhan tetap berlaku sampai dibuka manual. Pembukaan manual juga tersedia sebelum jadwal berakhir. |
+| Pemilik akun yang ditangguhkan mencoba login | Kredensial valid menampilkan alasan penangguhan tanpa membuka akses portal. Jika terjadwal, tampilkan tanggal berakhir dan pukul 08.00 WIB. Jika tanpa jadwal, jangan tampilkan waktu berakhir. Kredensial salah tidak menampilkan status, alasan, atau jadwal penangguhan. |
+| Doran tidak lagi menerima login pengguna yang resign | Portal menolak login baru lewat Doran tanpa perlu penangguhan manual. Verifikasi respons akun resign pada kontrak Doran. |
+| Pihak berwenang mengelola resign anggota Creative | Kelola Resign mengikuti hierarki peran anggota. Untuk Manajer, hanya Admin yang dapat menetapkan status Resign. UI dan API membatasi aksi sesuai wewenang. Histori anggota tetap tersimpan. |
+| Pihak berwenang menyimpan status Resign untuk anggota dengan sesi aktif | Status langsung berlaku setelah penyimpanan berhasil. Masa keanggotaan berakhir pada waktu itu dan semua sesi serta akses portal dicabut otomatis. Permintaan privat berikutnya dari setiap sesi ditolak. |
+| Mantan karyawan login dengan identitas Doran yang sama sebelum dan sesudah pengaktifan kembali | Sebelum diaktifkan oleh pihak berwenang, login tidak membuka sesi portal walau autentikasi Doran berhasil. Setelah pihak berwenang memilih ulang divisi dan peran lalu mengaktifkan akun, login ulang memakai akun yang sama dengan akses dari pengaturan baru. Histori tetap tersimpan dan sesi lama yang dicabut tidak berlaku. Jika penetapan baru ke Creative, periode aktif baru dibuat tanpa menimpa periode lama. |
+| Manajer atau SPV mencoba mengaktifkan mantan Manajer sebagai User | Backend menolak meskipun peran tujuan adalah User. Admin dapat mengaktifkan akun dengan pilihan divisi dan peran yang valid. |
+| SPV, Manajer, atau Admin mencoba mengaktifkan kembali mantan SPV sebagai Creative Agent atau User | Backend menolak aksi SPV. Manajer atau Admin dapat mengaktifkan akun yang sama dengan divisi dan peran tujuan yang diizinkan. |
+| SPV mengaktifkan kembali mantan Creative Agent | Uji dua pilihan peran, Creative Agent dan User. Keduanya dapat disimpan dengan divisi yang sesuai. Pilihan peran di luar wewenang SPV ditolak. |
+| Anggota mencoba menandai resign pada akunnya sendiri | Pengaturan sendiri tidak menampilkan aksi Kelola Resign. Backend menolak aksi terhadap akun sendiri dan permintaan tanpa wewenang. |
+| Pengguna memilih Creative dan belum disetujui | Halaman Menunggu Persetujuan menampilkan status dan arahan untuk memberi tahu Leader tanpa menampilkan nama, jabatan, atau kontak personal. Akses khusus Creative belum diberikan. Pengajuan rutin dapat diproses oleh Manajer atau SPV Design tanpa tindakan Admin. Wewenang sistem Admin tetap tersedia. Lihat Onboarding dan Persetujuan Creative. |
+| Pengajuan onboarding Creative baru masuk | Manajer dan SPV Design yang aktif menerima notifikasi di portal. Admin tetap dapat membuka antrean. Pengajuan tidak mengirim pemberitahuan melalui kanal di luar portal. |
+| Pemohon salah memilih Creative dan pengajuannya masih menunggu | Halaman menampilkan arahan untuk memberi tahu Leader. Pemohon tidak dapat membatalkan permohonan atau mengganti divisi dari halaman tunggu maupun melalui API. Login ulang selama menunggu membuka permohonan yang sama. |
+| Pemeriksa menyetujui permohonan Creative saat halaman tunggu terbuka pada sesi pemohon terpisah | Setelah keputusan dan role tersimpan, halaman pemohon otomatis membuka Home sesuai role baru tanpa refresh atau klik. Halaman tetap menunggu apabila penyimpanan keputusan gagal. |
+| Pemeriksa menolak permohonan saat halaman tunggu terbuka pada sesi pemohon | Pesan penolakan muncul tanpa refresh. Klik **Home** membuka formulir Login. Setelah masuk lagi dengan akun yang sama, pemohon kembali ke onboarding. |
 | Manajer atau SPV mencoba menetapkan role Manajer atau SPV | Backend menolak penetapan dan permohonan tetap menunggu tindakan Admin. |
 | Dua permintaan Admin menetapkan role Manajer atau SPV yang sama saat slot masih kosong | Hanya satu penetapan berhasil. Permohonan lain tetap menunggu karena slot sudah terisi. |
-| Pemohon Creative ditolak karena salah memilih divisi atau posisi | Pada login berikutnya, pemohon mengulang onboarding dengan identitas Doran yang sama. Permohonan yang ditolak dihapus. |
+| Pengajuan Creative dari onboarding pertama ditolak | Periksa bahwa record pengguna di Creative Universe, identitas Doran yang tersimpan di portal, status onboarding, pengajuan, dan data isian sudah dihapus. Login Doran berikutnya membuat record pengguna baru dan membuka formulir tanpa data pengajuan lama. Jika nama tersedia dari respons login terbaru, formulir dapat mengisinya otomatis. |
 | Dua petugas mengambil tiket yang sama | Satu penanggung jawab tercatat. Percobaan kedua tidak membuat penugasan atau percakapan ganda. |
 | Pelapor membuka pemberitahuan bahwa tiket mulai diproses | Tujuan mengarah ke tiket atau percakapan terkait sesuai izin. Akun lain tidak mendapat akses hanya dengan mengetahui URL. |
 | Pusher gagal saat pesan atau perubahan tiket dibuat | Tindakan utama tetap tersimpan. Pemberitahuan tersedia saat daftar dimuat ulang dan percobaan ulang tidak membuat duplikat. |
@@ -127,6 +174,18 @@ Menu Pengaturan akun menyediakan Perangkat aktif dan Riwayat login. Pengguna dap
 - ConPTY Windows pada salinan backend tanpa konfigurasi privat, SQLite dan storage terisolasi: pembatalan tidak mengubah sistem, maintenance aktif, Admin dapat login kembali ke panel pemulihan, maintenance dinonaktifkan, login baru dinonaktifkan, lalu dipulihkan via CLI. Empat entri audit berhasil diverifikasi.
 - Probe awal dengan pengalihan storage melalui variabel lingkungan sempat menulis marker maintenance ke workspace aktif. Marker buatan uji dipulihkan, lalu pengujian diulang pada salinan backend terpisah. Pemeriksaan akhir SQLite aktif: migrasi operasional diterapkan, maintenance nonaktif, login lokal aktif, dan audit uji tidak masuk ke database aktif. Tidak ada pengujian penulisan pada hosting.
 
+## Skenario blueprint Help and Support
+
+| Skenario | Hasil yang diharapkan |
+| --- | --- |
+| Laporan login dikirim dua kali dari upaya yang sama | Satu ID tiket dikembalikan. Respons tanpa sesi berisi konfirmasi dan nomor tiket. Tidak ada akses detail, kontak, atau daftar tiket bagi publik. |
+| Tiket login masuk lalu dialihkan | Hanya Admin melihat tiket baru. Setelah pengalihan, pimpinan yang ditunjuk menjadi satu penanggung jawab aktif dan dapat memakai kontak pelapor. Kontak tidak terlihat bagi pimpinan lain. Nomor dan histori tetap sama. |
+| Petugas menghubungi pelapor tiket login | Petugas dapat mencatat kanal, waktu, dan ringkasan kontak serta balasan manual. Tidak ada percakapan portal yang dibuka. Setelah pelapor berhasil login, tiket tetap di histori petugas. |
+| Dua petugas mengambil tiket biasa bersamaan atau pembukaan chat gagal | Jika berhasil, tepat satu penanggung jawab dan satu chat tersimpan. Jika pembukaan chat gagal, tiket tetap Masuk. |
+| Tiket biasa dialihkan, diselesaikan, lalu dibuka ulang | ID tiket dan ID chat konsisten. Petugas lama kehilangan akses chat saat pengalihan. Chat menjadi baca-saja saat selesai dan aktif kembali setelah Admin membuka ulang. Pelapor tidak melihat alasan internal. |
+| Retensi arsip diperiksa | Patokan awal adalah 12 bulan dari penyelesaian terakhir. Tiket aktif atau arsip dengan pengecualian tetap tersimpan. Berkas yang masih dirujuk tidak dihapus. |
+| Pengajuan tiket login sedang tidak bisa diproses | Layar menampilkan bahwa tiket belum tersimpan, mempertahankan isian yang aman, dan menyediakan petunjuk bantuan. Tidak ada nomor tiket sebelum penyimpanan berhasil. |
+
 ## Skenario Help and Support lokal
 
 | Kondisi | Hasil |
@@ -189,6 +248,34 @@ Suite SQLite lulus 74 tes dan 850 assertion. Fixture mencakup foto profil, bukti
 ## Bukti worker dan simulasi retensi terperinci
 
 Suite lulus 76 tes dan 885 assertion. Worker queue:work --once pada SQLite memproses probe dan mengubah bukti dari unobserved ke observed. Bukti lama menjadi stale. Driver sync menjadi not_applicable. Simulasi retensi membedakan berkas lama yang masih dirujuk dari berkas yatim dan tidak menghapus keduanya.
+
+## Skenario blueprint Home User
+
+| Skenario | Hasil yang diharapkan |
+| --- | --- |
+| User membuka Home tanpa tindakan yang menunggu | Sapaan dan pintasan yang diizinkan tersedia. Panel Perlu Ditindaklanjuti tidak muncul setelah sumber berhasil dimuat. |
+| Tiket bantuan milik User membutuhkan balasan | Home menampilkan tindakan yang jelas. Tautannya membuka detail tiket setelah izin diperiksa. |
+| Sumber tindakan pada Home gagal dimuat | Home tetap bisa dipakai. Kegagalan dibedakan dari kondisi tanpa tindakan. |
+
+## Skenario blueprint Home Creative Agent
+
+| Skenario | Hasil yang diharapkan |
+| --- | --- |
+| Creative Agent punya pekerjaan aktif | Home menampilkan pekerjaan dalam cakupan peran dan penugasan, dengan judul, status, dan tindakan berikutnya jika ada. Tautan membuka pekerjaan setelah izin diperiksa. |
+| Pekerjaan aktif juga memerlukan aksi yang sama | Home tidak menggandakan item dengan tindakan yang sama pada kedua panel. |
+| Creative Agent ingin melihat performa pribadi | Home tetap berfokus pada pekerjaan. Informasi performa tersedia pada halaman detail sesuai izin. |
+
+## Skenario blueprint Home pimpinan Creative
+
+| Skenario | Hasil yang diharapkan |
+| --- | --- |
+| Manajer dan SPV membuka Home | Keduanya melihat susunan Home ringkas dengan pintasan Dashboard Pimpinan. Jika ada pengajuan Creative yang menunggu, tampilkan indikator singkat. Rincian antrean dan kerja tim dibuka dari dashboard sesuai izin peran. |
+
+## Skenario blueprint Home Admin
+
+| Skenario | Hasil yang diharapkan |
+| --- | --- |
+| Admin membuka Home saat salah satu layanan sedang terganggu | Home memberi pintasan ke Dashboard Admin. Status gangguan tersedia di dashboard sesuai izin operasional. |
 
 ## Katalog dan kelanjutan tujuan Home API
 

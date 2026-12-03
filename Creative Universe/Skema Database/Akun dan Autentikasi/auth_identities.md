@@ -21,9 +21,11 @@ Rujukan alur · `Autentikasi dan Sesi` · [[Tabel Akun dan Autentikasi]]
 
 ## Aturan dan keputusan terbuka
 
-Unik pada pasangan provider dan provider_subject. Password hash hanya untuk login lokal. Username Doran mengikuti sumber.
+Unik pada pasangan provider dan provider_subject. Password hash hanya untuk identitas login lokal Admin yang dikelola pemilik aplikasi. Identitas dengan provider Doran memakai username dari Doran dan tidak memiliki kredensial login lokal.
 
-Gunakan provider dan provider_subject untuk pencocokan identitas. Perubahan username atau email tidak mengganti user_id. Jangan gabungkan akun lintas provider hanya berdasarkan kecocokan username atau email.
+Pada penolakan onboarding pertama, hapus record identitas provider Doran yang tersimpan di Creative Universe bersama record pengguna. Kredensial dan akun di sistem Doran tetap dikelola oleh Doran.
+
+Gunakan provider dan provider_subject untuk pencocokan identitas. Perubahan username atau email tidak mengganti user_id selama provider_subject tetap sama. Blueprint mengasumsikan ID Doran stabil per karyawan dan tidak menyediakan alur rutin untuk menggantinya. Jangan gabungkan akun lintas provider hanya berdasarkan kecocokan username atau email.
 
 ## Implementasi awal akun lokal
 

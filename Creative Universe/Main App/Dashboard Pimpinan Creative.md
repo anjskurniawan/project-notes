@@ -1,5 +1,7 @@
 # Dashboard Pimpinan Creative
 
+Home Manajer dan SPV menyediakan pintasan menuju dashboard ini. Detail antrean, pekerjaan, dan performa yang boleh dilihat tetap tersedia di Dashboard Pimpinan sesuai cakupan masing-masing.
+
 [[Main App]]
 
 Dashboard Pimpinan Creative memberi Manajer yang mencakup seluruh pekerjaan dan SPV yang berfokus pada Design satu tempat untuk memantau kegiatan tim Creative, meninjau laporan kendala aplikasi, dan melihat rekam jejak Creative Agent sesuai cakupan akses. Jika penanganan kendala membutuhkan pemeliharaan teknis, usulkan penerusan ke Dashboard Admin dan Operasional.
@@ -8,16 +10,16 @@ Dashboard Pimpinan Creative memberi Manajer yang mencakup seluruh pekerjaan dan 
 
 | Bagian | Isi awal | Ketergantungan |
 | --- | --- | --- |
-| Laporan kendala | Daftar laporan, status, penanggung jawab, dan tindak lanjut. Contohnya, pengguna tidak bisa mengganti foto profil di Pengaturan Akun. | Tiket berasal dari Help and Support. Antrean bersama Admin, Manajer, dan SPV. Satu tiket memiliki satu petugas aktif. |
+| Laporan kendala | Daftar laporan, status, penanggung jawab, dan tindak lanjut. Contohnya, pengguna tidak bisa mengganti foto profil di Pengaturan Akun. | Tiket biasa berasal dari antrean bersama Admin, Manajer, dan SPV. Tiket login muncul untuk Manajer atau SPV setelah dialihkan oleh Admin. Satu tiket mempunyai satu petugas aktif. |
 | Rekam jejak Creative Agent | Daftar anggota dan aktivitas kerja yang sumbernya sudah tersedia. | Profil berasal dari Profil Anggota Divisi Creative. Aktivitas diambil dari Sub App setelah definisi peristiwanya disepakati. |
 | Ringkasan kegiatan Sub App | Ringkasan per modul ketika sumber dan indikatornya sudah jelas. | Retail Store sudah memiliki usulan indikator KV. Tetapkan indikator dan izin sebelum menampilkannya di dashboard. ODCS dan Creative Space mengikuti rancangan masing-masing. |
 
-Manajer dan SPV dapat memproses semua permohonan Creative dan wajib memilih role sebelum menyetujui. Pilihan yang dapat mereka tetapkan adalah role Creative Agent. Penetapan role Manajer atau SPV diteruskan ke Admin. Penempatan daftar permohonan di dashboard pimpinan masih berupa usulan. Onboarding dan Persetujuan Creative
+Manajer dan SPV Design menangani pengajuan Creative sehari-hari. Saat pengajuan baru masuk, keduanya menerima notifikasi di dalam portal. Keduanya dapat memproses semua permohonan dan wajib memilih role sebelum menyetujui. Pilihan yang dapat mereka tetapkan adalah role Creative Agent. Penetapan role Manajer atau SPV diteruskan ke Admin. Penempatan daftar permohonan di dashboard pimpinan masih berupa usulan. Onboarding dan Persetujuan Creative
 
 ## Alur laporan kendala yang diusulkan
 
 1. Pengguna mengirim laporan berisi fitur yang terdampak, kendala yang dialami, dan langkah yang memunculkannya. Bukti dapat ditambahkan jika fitur mendukungnya.
-2. Pimpinan yang berwenang melihat tiket masuk. Aksi Proses kendala menetapkan penanggung jawab dan membuka percakapan sesuai aturan Help and Support.
+2. Pimpinan yang berwenang melihat tiket masuk. Aksi Proses kendala mengambil tiket biasa dan membuka percakapan sesuai aturan Help and Support. Tiket login yang dialihkan ditindaklanjuti secara manual melalui kontak pelapor.
 3. Jika butuh tindak lanjut teknis, teruskan laporan ke operator yang berwenang dengan referensi laporan yang sama.
 4. Catat hasil penanganan. Tentukan perubahan status mana yang perlu disampaikan kepada pelapor melalui Pusat Notifikasi.
 
@@ -41,7 +43,7 @@ Pengaturan spesialisasi dan penilaian batch direncanakan di dashboard ini. Penil
 
 ## Skenario gagal dan kriteria penerimaan
 
-- Pimpinan melihat tiket melalui antrean Help and Support yang berlaku sama bagi Admin, Manajer, dan SPV. Akses rekam jejak dan tautan langsung ke pekerjaan mengikuti cakupan Manajer atau SPV Design.
+- Pimpinan melihat antrean tiket biasa dan tiket login yang ditugaskan oleh Admin. Akses rekam jejak dan tautan langsung ke pekerjaan mengikuti cakupan Manajer atau SPV Design.
 - Jika laporan diteruskan, status dan riwayat tetap dapat ditelusuri dari referensi yang sama.
 - Jika Sub App belum menyediakan data, tampilkan bahwa data belum tersedia. Bedakan kondisi itu dari periode yang memang tidak memiliki aktivitas.
 - Jika anggota pindah tim atau objek sumber diarsipkan, periksa ulang izin saat membuka detail.

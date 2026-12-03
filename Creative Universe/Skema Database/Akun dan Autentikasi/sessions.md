@@ -23,7 +23,7 @@ Rujukan alur · `Autentikasi dan Sesi` · [[Tabel Akun dan Autentikasi]]
 
 Sesuaikan bentuk fisik dengan mekanisme sesi Laravel yang dipilih. Indeks usulan pada user_id dan expires_at.
 
-Sesi yang kedaluwarsa atau dicabut tidak dapat digunakan. Pengaturan Akun memerlukan daftar sesi per pengguna dan penanda sesi saat ini. Logout satu perangkat mencabut sesi yang dipakai. Logout semua perangkat mencabut seluruh sesi aplikasi milik akun. Tentukan apakah akses onboarding terbatas disimpan sebagai atribut sesi atau diperiksa dari status proses.
+Sesi tetap dapat digunakan setelah browser ditutup dan dibuka kembali pada profil browser yang sama selama cookie masih tersedia dan sesi belum kedaluwarsa atau dicabut. Satu akun dapat login di maksimal empat perangkat aktif bersamaan. Selama masih di bawah batas, login perangkat baru tidak mencabut sesi perangkat lain. Saat batas penuh, pengguna yang telah memverifikasi kredensial memilih satu sesi miliknya untuk dicabut sebelum sesi perangkat baru diterbitkan. Pilih sesi berdasarkan nama perangkat dan waktu terakhir aktif yang ditampilkan. Backend memeriksa ulang batas dan kepemilikan sesi saat pilihan diterapkan. Pengaturan Akun memerlukan daftar sesi per pengguna dan penanda sesi saat ini. Lama tidak aktif saja tidak mengakhiri sesi pada rancangan awal. Keluar dari perangkat saat ini mencabut sesi yang sedang dipakai. Pengguna juga dapat mencabut satu sesi perangkat lain miliknya dari Pengaturan Akun tanpa mencabut sesi yang sedang dipakai. Logout semua perangkat mencabut seluruh sesi aplikasi milik akun. Tentukan apakah akses onboarding terbatas disimpan sebagai atribut sesi atau diperiksa dari status proses.
 
 ## Profil dan sesi pengguna
 

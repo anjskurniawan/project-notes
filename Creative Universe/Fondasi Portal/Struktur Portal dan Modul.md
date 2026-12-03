@@ -17,11 +17,12 @@ Creative Universe adalah portal internal PT Doran Sukses Indonesia. **Main App**
 | Kondisi pengguna | Halaman tujuan | Perilaku |
 | --- | --- | --- |
 | Belum login atau sesi kedaluwarsa | Login | Pengguna memulai sesi sesuai sumber akunnya. |
-| Login Doran pertama dan profil belum lengkap | Onboarding | Isi nama lengkap, divisi, dan nomor WhatsApp. |
-| Onboarding selesai dan pengguna di luar Creative | Home | Akses umum diberikan otomatis. Modul yang terlihat mengikuti izin. |
-| Memilih Creative dan masih menunggu | Menunggu Persetujuan | Pengguna melihat status permohonan. Akses khusus Creative menunggu persetujuan. |
-| Permohonan Creative ditolak | Onboarding pada login berikutnya | Pengguna mengulang pengisian. Permohonan yang ditolak dihapus. |
-| Permohonan Creative disetujui atau pengguna sudah memiliki akses | Home sesuai peran | Tampilkan fitur dan Sub App yang diizinkan. Detail prioritas Home per peran masih perlu dirancang. |
+| Login Doran pertama dan profil belum lengkap | Onboarding | Nama lengkap terisi otomatis jika tersedia dari Doran atau diisi sendiri jika tidak tersedia. Pengguna memilih divisi dan mengisi nomor WhatsApp. |
+| Onboarding lengkap dengan pilihan divisi di luar Creative | Home | Pengguna langsung masuk pada sesi yang sama sebagai User dan bisa membuka Pengaturan Akun sendiri. Modul yang terlihat mengikuti izin. |
+| Memilih Creative dan masih menunggu | Menunggu Persetujuan | Pengguna melihat status permohonan dan arahan untuk memberi tahu Leader. Akses khusus Creative menunggu persetujuan. Pemohon tidak dapat membatalkan pengajuan atau mengganti divisinya sendiri pada tahap ini. |
+| Permohonan Creative ditolak | Pesan penolakan lalu Login | Jika halaman tunggu terbuka, langsung tampilkan pesan penolakan. Tombol **Home** membuka Login. Setelah login Doran lagi, pemohon yang ditolak pada onboarding pertama membuka formulir baru tanpa membawa data pengajuan lama. |
+| Permohonan Creative disetujui saat halaman tunggu terbuka | Home sesuai peran | Alihkan otomatis ke Home setelah persetujuan tersimpan, tanpa refresh manual. |
+| Pengguna sudah memiliki akses | Home sesuai peran | Tampilkan fitur dan Sub App yang diizinkan. Detail prioritas Home per peran masih perlu dirancang. |
 
 Sumber aturan masuk adalah Autentikasi dan Sesi serta Onboarding dan Persetujuan Creative.
 
@@ -53,7 +54,7 @@ Permintaan pekerjaan Creative dimulai di Sub App yang menangani pekerjaan terseb
 1. **Dari Home.** Portal menampilkan fitur dan modul sesuai izin. Rincian konten Home mengikuti peran. Usulan navigasi adalah menyediakan cara kembali ke Home dan berpindah modul tanpa mengulang login selama sesi masih sah.
 2. **Dari notifikasi atau tautan langsung.** Identifikasi modul dan objek tujuan. Periksa sesi, akses modul, izin aksi, dan cakupan objek. Usulan awal adalah kembali ke tujuan setelah login jika objek dan izinnya masih berlaku. Jika onboarding belum selesai, dahulukan jalur onboarding.
 3. **Dari satu modul ke modul lain.** Tautkan ke objek sumber jika pengguna memiliki izin. Contoh: notifikasi ODCS membuka task, atau percakapan task membuka halaman detail yang sama. Usulan awal adalah memakai referensi ke data sumber agar status dan histori tetap konsisten.
-4. **Saat izin berubah.** Permintaan berikutnya memakai izin terbaru. Jika pengguna kehilangan akses saat berada di modul, hentikan aksi yang dibatasi dan sediakan jalan kembali ke Home atau bantuan.
+4. **Saat peran utama atau izin berubah.** Jika peran utama berubah saat pengguna masih login, layar yang terbuka langsung beralih ke Home sesuai peran baru tanpa refresh manual. Permintaan berikutnya tetap diperiksa dengan izin terbaru. Jika hanya izin tertentu yang berubah, hentikan aksi yang sudah tidak diizinkan dan sediakan jalan kembali ke Home atau bantuan bila halaman tidak bisa dibuka.
 5. **Saat modul belum tersedia.** Bedakan modul yang belum dirilis, modul yang dimatikan sementara, dan modul yang tidak dapat diakses oleh pengguna. Perlakuan tampil atau sembunyi per kondisi masih berupa keputusan navigasi.
 
 ## Data yang diperlukan portal
@@ -77,7 +78,7 @@ Rujukan data katalog ada di tabel `modules` dan `role_permissions`. Saat menentu
 | Sesi habis saat membuka notifikasi atau saat mengisi formulir | Pengguna diarahkan masuk kembali. Jika tujuan masih sah, ia dapat melanjutkan sesuai aturan modul. Aksi tulis tidak dikirim ulang otomatis. |
 | Tautan mengarah ke objek yang sudah dihapus, diarsipkan, atau tidak dapat diakses | Jika tersedia arsip yang diizinkan, buka arsip. Jika tidak, tampilkan bahwa tujuan tidak tersedia. |
 | Pengguna memiliki akses umum tetapi belum memiliki Sub App | Home tetap dapat dibuka. Jelaskan bahwa belum ada aplikasi yang tersedia dan tampilkan jalur Help and Support jika pengguna berhak. |
-| Role atau izin berubah ketika modul terbuka | Permintaan berikutnya membaca izin terbaru. Data atau aksi yang sudah tidak diizinkan tidak diteruskan. |
+| Peran utama berubah ketika pengguna masih membuka portal | Halaman langsung beralih ke Home sesuai peran baru tanpa klik atau refresh. Backend menolak data dan tindakan yang sudah tidak diizinkan. |
 | Modul sedang dinonaktifkan tetapi Home masih tersedia | Pengguna menerima status yang sesuai dan dapat kembali menggunakan fitur lain yang diizinkan. |
 
 ## Keputusan terbuka

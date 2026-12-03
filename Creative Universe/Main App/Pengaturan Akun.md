@@ -2,19 +2,19 @@
 
 [[Main App]]
 
-Pengguna membuka Pengaturan Akun untuk mengelola profilnya sendiri, melihat aktivitas keamanan, serta memilih bahasa dan tema. Definisi dan sumber atribut ada di Pengelolaan Akun. Pengelolaan akun orang lain dilakukan melalui Dashboard Admin dan Operasional sesuai izin.
+Pengguna membuka Pengaturan Akun untuk mengelola profilnya sendiri, melihat aktivitas keamanan, serta memilih bahasa dan tema. User yang memilih divisi di luar Creative dapat langsung membuka Pengaturan Akun setelah onboarding lengkap. Definisi dan sumber atribut ada di Pengelolaan Akun. Pengelolaan akun orang lain dilakukan melalui Dashboard Admin dan Operasional sesuai izin.
 
 ## Profil
 
-Tampilkan nama lengkap, email, nomor WhatsApp, username, divisi, dan foto profil. Username Doran mengikuti API dan hanya dapat dilihat di halaman ini. Untuk atribut lain, server menentukan kolom yang boleh diubah menurut sumber akun. Usulan alurnya adalah pengguna mengajukan koreksi divisi atau username lokal kepada Admin. Username Doran tetap mengikuti sumber.
+Tampilkan nama lengkap, email, nomor WhatsApp, username, divisi, dan foto profil. Username Doran mengikuti API dan hanya dapat dilihat di halaman ini. Untuk atribut lain, server menentukan kolom yang boleh diubah menurut sumber akun. User non-Creative dapat langsung memilih dan menyimpan divisi non-Creative lain dari katalog di Pengaturan Akun. Perannya tetap User. Pilihan Creative tidak tersedia di pemilih ini. Perpindahan ke Creative dilakukan oleh Manajer Creative Production, SPV Creative Designer, atau Admin. Akses Creative langsung aktif saat perpindahan dan peran yang dipilih tersimpan. Koreksi username lokal mengikuti pengelolaan akun Admin. Username Doran tetap mengikuti sumber.
 
 ## Keamanan
 
 | Fitur | Alur yang diusulkan |
 | --- | --- |
-| Sesi perangkat | Tampilkan sesi aktif milik pengguna, sesi saat ini, dan waktu aktivitas terakhir jika tersedia. |
+| Sesi perangkat | Pengguna boleh tetap login di maksimal empat perangkat sekaligus. Saat login dari perangkat kelima, pengguna memilih sesi yang akan diakhiri pada alur Login. Tampilkan sesi aktif milik pengguna, sesi saat ini, dan waktu aktivitas terakhir jika tersedia. |
 | Riwayat login | Tampilkan waktu dan hasil login sesuai data yang disimpan. Retensi dan informasi perangkat yang ditampilkan masih perlu ditetapkan. |
-| Keluar dari semua perangkat | Setelah konfirmasi, cabut seluruh sesi aplikasi milik pengguna, termasuk sesi saat ini, lalu arahkan pengguna kembali ke login. Cakupan sesi Doran di luar aplikasi perlu dikonfirmasi ke IT. |
+| Keluar dari semua perangkat | Pertahankan tombol ini di bagian Sesi perangkat. Setelah konfirmasi, cabut seluruh sesi Creative Universe milik pengguna, termasuk sesi saat ini, lalu arahkan pengguna kembali ke Login. |
 | Ganti password | Tersedia untuk akun lokal. Verifikasi password saat ini, simpan hash baru, dan terapkan kebijakan sesi setelah perubahan. Akun Doran tidak dapat mengganti password lewat halaman ini. |
 
 Detail sumber login, sesi dan audit mengacu ke Autentikasi dan Sesi.
@@ -47,7 +47,7 @@ Pengguna dapat memilih bahasa dan tema **Gelap**, **Terang**, atau **Auto**. Usu
 
 | Bagian | Data dan perilaku |
 | --- | --- |
-| Perangkat aktif | Tampilkan sesi saat ini, waktu aktivitas, dan label perangkat yang tersedia. Pertimbangkan aksi keluar dari satu perangkat lain sebagai usulan. |
+| Perangkat aktif | Tampilkan sesi saat ini, waktu aktivitas, dan label perangkat yang tersedia. Pengguna dapat mengakhiri satu sesi perangkat lain tanpa keluar dari perangkat yang sedang dipakai. |
 | Riwayat login | Tampilkan waktu, provider, dan hasil yang aman untuk pengguna. Rincian audit internal mengikuti Autentikasi dan Sesi. |
 | Keluar dari semua perangkat | Konfirmasi cakupan, lalu cabut seluruh sesi Creative Universe. Tampilkan halaman login setelah berhasil. Jika gagal, status sesi tidak boleh diklaim berubah. |
 | Password lokal | Verifikasi password saat ini, validasi password baru, dan terapkan kebijakan sesi setelah perubahan. Akun Doran mengikuti jalur IT. |
@@ -61,13 +61,13 @@ Uji penyimpanan dari sesi yang telah dicabut, percobaan mengubah atribut read-on
 
 Dasar keputusan berlaku sesuai jawaban pengguna. Bagian berlabel usulan dan detail yang masih menunggu desain belum ditetapkan sebagai aturan final.
 
-- **SET-01** — Dasar keputusan: username Doran mengikuti sumber. Usulan dari Fondasi Portal: pengguna dapat mengubah nama tampilan, WhatsApp, dan foto sesuai validasi. Email akun Doran mengikuti sumber. Koreksi divisi dan username lokal diproses Admin sesuai izin.
+- **SET-01** — Dasar keputusan: username Doran mengikuti sumber. Setelah onboarding, hanya User non-Creative yang dapat mengubah nama sendiri. Nama anggota Creative tampil sebagai informasi di Pengaturan Akun. Leader dapat mengubahnya melalui pengelolaan profil Creative. Anggota Creative dapat mengubah nomor WhatsApp sendiri. Nomor hanya terlihat oleh pemilik akun dan pengelola yang berwenang atas akun tersebut. Saat menyimpan perubahan nomor, portal memeriksa format tanpa meminta OTP. Semua pengguna aktif boleh mengganti foto profil sendiri dari Pengaturan Akun. Email akun Doran mengikuti sumber. Perubahan divisi mengikuti SET-07. Koreksi username lokal diproses Admin sesuai izin.
 - **SET-02** — **Usulan.** Usulan dari Fondasi Portal: email opsional dan WhatsApp dinormalisasi ke format internasional. Mulai dengan validasi format. Pertimbangkan verifikasi jika kontak dipakai untuk pemulihan. Kontak terlihat oleh pemilik dan petugas yang memerlukannya.
-- **SET-03** — **Usulan.** terima JPEG, PNG, dan WebP hingga 5 MB sebagai kandidat awal. Pengguna bisa meninjau crop dan menghapus foto untuk kembali ke inisial. Hapus file lama setelah penggantian berhasil dan saat tidak lagi diperlukan. Visibilitas foto mengikuti profil.
+- **SET-03** — **Usulan.** terima JPEG, PNG, dan WebP hingga 5 MB sebagai kandidat awal. Avatar bawaan memakai inisial nama profil jika pengguna belum memasang foto. Pengguna dapat menghapus foto sendiri dan kembali memakai avatar inisial. Pratinjau crop masih berupa usulan. Hapus file lama setelah penggantian berhasil dan saat tidak lagi diperlukan. Foto dapat terlihat pengguna lain di tempat yang relevan sesuai izin konteks. Penempatan avatar mengikuti spesifikasi masing-masing fitur.
 - **SET-04** — **Usulan.** Usulan dari Fondasi Portal: tampilkan waktu, provider, hasil login, dan label browser atau perangkat jika tersedia. Gunakan label Perangkat tidak diketahui ketika data hilang. Retensi 90 hari masih kandidat yang perlu diperiksa.
 - **SET-05** — **Usulan.** pengguna dapat mencabut sesi lain miliknya setelah konfirmasi. Ganti password lokal memerlukan password saat ini. Setelah berhasil, cabut sesi lain dan perbarui sesi yang digunakan, atau minta login ulang jika kebijakan keamanan mengharuskannya.
 - **SET-06** — **Usulan.** Bahasa Indonesia sebagai default. Tambahkan bahasa lain jika antarmuka sudah diterjemahkan lengkap. Tema bawaan Auto mengikuti perangkat. Bahasa dan pilihan tema tersimpan lintas perangkat untuk akun yang sama.
-- **SET-07** — **Usulan.** Usulan dari Fondasi Portal: pengguna dapat mengajukan koreksi divisi dari Pengaturan Akun. Admin memverifikasi dan memprosesnya. Perubahan yang memengaruhi Creative memicu tinjauan role dan penugasan.
+- **SET-07** — Setelah onboarding non-Creative, pilihan Creative tidak tersedia di pengaturan divisi sendiri. Manajer Creative Production dan SPV Creative Designer menangani perpindahan ke Creative. Admin tetap berwenang. Perpindahan keluar dari Creative mengikuti hierarki peran anggota. Khusus Manajer, hanya Admin yang dapat memindahkannya. Anggota Creative tidak dapat mengubah sendiri divisinya ke divisi lain. User dapat langsung menyimpan perpindahan antar-divisi non-Creative tanpa persetujuan.
 
 ## Atribut yang mengikuti Doran
 

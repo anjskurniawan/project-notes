@@ -2,61 +2,48 @@
 
 [[Main App]]
 
-Pengguna dapat membaca panduan penggunaan atau membuka tiket untuk pertanyaan dan kendala aplikasi. Permintaan pekerjaan Creative dimulai di Sub App yang sesuai.
+Help and Support menampung pertanyaan dan kendala aplikasi. Pengguna dapat mencari panduan berdasarkan fitur atau topik sebelum membuat laporan. Permintaan pekerjaan Creative tetap dimulai dari fitur pemilik alurnya.
 
-## Alur tiket
+## Jalur laporan
 
-1. Pengguna membaca panduan atau mengisi formulir tiket dengan fitur terkait, ringkasan, dan detail kendala.
-2. Admin, Manajer, dan SPV dapat melihat antrean tiket dalam cakupan penanganan yang sama.
-3. Admin atau pimpinan yang berwenang memilih **Proses kendala**. Tindakan menetapkan satu penanggung jawab dan membuka satu percakapan tertaut. Begitu tiket diambil, petugas lain tidak dapat ikut menangani tiket tersebut.
-4. Penanggung jawab dan pelapor membahas kendala lewat Messages. Status dan hasil penanganan tetap tercatat pada tiket.
-5. Setelah kendala selesai, petugas mencatat hasilnya. Pembaruan yang perlu diketahui pelapor mengikuti Pusat Notifikasi.
-
-## Data dan skenario gagal yang diusulkan
-
-- Simpan ID tiket, ID pelapor, fitur terkait, ringkasan, detail, status, ID penanggung jawab, ID percakapan jika sudah dibuka, serta waktu dibuat dan diselesaikan.
-- Jika dua petugas menekan **Proses kendala** untuk tiket yang sama, satu penugasan berhasil dan petugas lain melihat penanggung jawab yang sudah tercatat.
-- Jika percakapan gagal dibuka, tampilkan keadaan tiket yang sebenarnya dan sediakan percobaan ulang yang menggunakan tiket yang sama.
-- Usulan status awal adalah **Masuk**, **Diproses**, dan **Selesai**. Admin, Manajer, dan SPV memiliki cakupan penanganan yang sama. Aturan pengalihan, penutupan, pembukaan ulang, dan akses arsip masih perlu dirinci. Peran dan Hak Akses
-
-## Hubungan antarfitur
-
-Dashboard Admin dan Operasional · Dashboard Pimpinan Creative · Percakapan Langsung dan Grup Task
-
-## Panduan dan perjalanan tiket
-
-1. Pengguna membuka daftar panduan berdasarkan modul atau topik. Usulkan pencarian judul dan artikel bantuan singkat. Jika belum terjawab, pengguna membuat tiket dari halaman bantuan atau dari fitur terdampak.
-2. Form tiket mengisi modul terdampak, ringkasan, deskripsi, dan langkah kejadian. Bukti opsional bila lampiran disediakan. Setelah tersimpan, sistem menampilkan nomor tiket dan status kepada pelapor.
-3. Tiket masuk ke antrean yang bisa diakses Admin, Manajer, dan SPV. Aksi **Proses kendala** mengambil satu penanggung jawab secara manual dan membuka satu percakapan tertaut. Jika keduanya disimpan terpisah dan salah satu gagal, tampilkan status nyata dan ulangi tanpa menggandakan tiket atau chat.
-4. Petugas meminta informasi tambahan, memberi tindak lanjut, atau meneruskan penanganan teknis ke operator. Gunakan ID tiket yang sama ketika berganti dashboard atau penanggung jawab.
-5. Petugas mencatat hasil penanganan. Pusat Notifikasi memberi kabar pada perubahan yang perlu diketahui pelapor.
-
-## Status dan akses yang diusulkan
-
-| Status | Pemicu | Yang dilihat pelapor |
+| Jalur | Isian dan hasil pengajuan | Antrean dan cara menghubungi pelapor |
 | --- | --- | --- |
-| Masuk | Tiket berhasil dibuat. | Nomor tiket dan status awal. |
-| Diproses | Petugas mengambil penugasan. | Progres dan tautan percakapan jika tersedia. |
-| Menunggu Informasi | Usulan ketika petugas perlu data tambahan. | Permintaan informasi dan cara menjawab. |
-| Selesai | Petugas yang berwenang mencatat hasil akhir. | Ringkasan hasil dan riwayat yang boleh diakses. |
+| Tiket bantuan dari dalam portal | Pengguna yang sudah menyelesaikan onboarding memilih fitur terdampak, mengisi ringkasan dan deskripsi, serta boleh menambahkan langkah kejadian dan satu bukti privat maksimal 20 MiB. Jika dimulai dari halaman fitur, isi konteks yang boleh dibaca pelapor. Setelah tersimpan, tampilkan nomor tiket dan buka detail di **Tiket Saya**. | Admin, Manajer, dan SPV Design melihat antrean bersama. Petugas yang mengambil tiket berkomunikasi dengan pelapor lewat satu percakapan privat di Messages. |
+| Tiket kendala login | Aksi **Laporkan Kendala Login** membuka formulir tanpa sesi portal. Isi ringkasan atau uraian kendala, alamat email, dan nomor WhatsApp. Setelah tersimpan, tampilkan nomor referensi dan konfirmasi bahwa petugas akan menghubungi pelapor. | Tiket baru masuk ke antrean Admin. Admin dapat menangani sendiri atau mengalihkan ke Manajer atau SPV Design. Penanggung jawab menghubungi pelapor secara manual lewat email atau WhatsApp. |
 
-Pelapor melihat tiket sendiri. Admin, Manajer, dan SPV memiliki cakupan antrean yang sama. Selama tiket ditangani, hanya satu penanggung jawab yang dapat menjalankan tindakan penanganan. Catatan internal petugas dan pesan untuk pelapor dibedakan jika dibutuhkan. Tentukan kapan tiket bisa dibuka ulang, ditutup otomatis, atau dialihkan.
+Form kendala login tidak meminta kata sandi atau lampiran. Detail tiket, kontak yang diisi, dan catatan tindak lanjut hanya tersedia bagi Admin dan pimpinan yang sedang ditugaskan. Tiket tetap berada di histori petugas, termasuk setelah pelapor berhasil login. Portal tidak menautkannya ke **Tiket Saya** berdasarkan kontak yang belum terverifikasi. Email dapat dipakai untuk langkah pemulihan tertulis dan WhatsApp untuk klarifikasi cepat. Catat kanal, waktu, petugas, dan ringkasan pada tiket.
 
-## Data dan skenario tambahan
+Form yang gagal dikirim mempertahankan isian yang aman. Pengiriman ulang dari upaya yang sama memakai nomor tiket yang sama. Untuk formulir sebelum login, batasi pengiriman berulang. Jika layanan tiket sendiri sedang tidak tersedia, layar Login tetap menampilkan jalur bantuan yang dapat diakses.
 
-Gunakan support_tickets dan support_ticket_events untuk status saat ini serta urutan tindak lanjut. Tautkan percakapan yang sama ke tiket. Uji dua petugas mengambil tiket, pelapor membuka tiket orang lain, lampiran gagal, tiket dialihkan ketika chat aktif, dan notifikasi yang gagal setelah status tersimpan.
+## Status dan tindakan
 
-## Hasil review Main App
+| Status | Kapan berlaku | Tindakan berikutnya |
+| --- | --- | --- |
+| **Masuk** | Tiket sudah tersimpan dan belum diambil atau ditugaskan. | Petugas yang berhak memilih **Proses kendala**. Untuk tiket login, Admin dapat langsung menunjuk Manajer atau SPV. |
+| **Diproses** | Tiket mempunyai satu penanggung jawab aktif. | Petugas dapat mencatat tindak lanjut, meminta informasi, meminta pengalihan, atau menyelesaikan tiket dengan ringkasan hasil. |
+| **Menunggu Informasi** | Penanggung jawab meminta data tambahan. | Balasan pelapor ditandai pada antrean. Petugas melanjutkan penanganan. Untuk tiket login, petugas mencatat balasan dari email atau WhatsApp secara manual. |
+| **Selesai** | Penanggung jawab mencatat hasil penanganan. | Tiket masuk arsip. Percakapan tiket biasa menjadi baca-saja bagi peserta yang masih berhak. Admin dapat membuka kembali tiket yang sama jika kendala yang sama belum tuntas. |
 
-Dasar keputusan berlaku sesuai jawaban pengguna. Bagian berlabel usulan dan detail yang masih menunggu desain belum ditetapkan sebagai aturan final.
+Pada tiket biasa, pengambilan tiket, pembukaan chat privat, dan pencatatan histori terjadi dalam satu transaksi. Saat dua petugas mengambil bersamaan, hanya satu yang berhasil. Jika pembukaan chat gagal, tiket tetap **Masuk** dan petugas dapat mencoba lagi. Tiket login tidak membuat chat portal.
 
-- **SUP-01** — **Usulan.** mulai dari panduan login, onboarding, pengaturan profil, notifikasi, dan cara membuat tiket. Pemilik modul menulis isi dan Admin atau pimpinan yang ditunjuk meninjau sebelum tayang. Tetapkan tanggal pembaruan dan kontak pemilik panduan.
-- **SUP-02** — **Usulan.** wajibkan modul terdampak, ringkasan, dan deskripsi. Langkah reproduksi serta bukti opsional bila tersedia. Dari halaman fitur, isi otomatis nama modul dan referensi objek yang aman. Petugas dapat menetapkan urgensi setelah melihat dampaknya.
-- **SUP-03** — Dasar keputusan: Admin, Manajer, dan SPV memakai antrean dengan cakupan sama. Penugasan awal manual lewat Proses kendala. Petugas pertama yang berhasil mengambil menjadi penanggung jawab.
-- **SUP-04** — Dasar keputusan: satu petugas aktif. Usulan: petugas aktif menutup atau meminta pengalihan, dan Admin dapat mengalihkan bila petugas tidak tersedia. Simpan alasan dan histori. Pembukaan ulang mengikuti tiket yang sama dengan aturan siapa yang mengambil kembali.
-- **SUP-05** — **Usulan.** Masuk, Diproses, Menunggu Informasi, dan Selesai. Tetapkan target respons setelah beban dan jam kerja jelas. Kirim pengingat sebelum penutupan otomatis dipertimbangkan. Pada awalnya, petugas menutup secara manual.
-- **SUP-06** — **Usulan.** pelapor melihat status, percakapan, dan hasil penanganan. Catatan internal serta audit sensitif hanya untuk petugas berwenang. Pertahankan tiket, bukti, dan chat selama masa retensi yang sama atau lebih lama jika diperlukan audit. Kandidat awal satu tahun setelah penutupan.
-- **SUP-07** — **Usulan.** beri kabar saat tiket diambil, petugas meminta informasi, tiket dialihkan bila berpengaruh ke pelapor, atau tiket selesai. Rating bantuan opsional. Saat maintenance, tampilkan jalur bantuan jika API tiket tidak tersedia.
+Penanggung jawab aktif dapat meminta pengalihan. Admin menentukan penerima dari petugas yang masih berwenang. Pengalihan menyimpan alasan dan ringkasan serta mempertahankan nomor tiket dan histori. Pada tiket biasa, akses chat petugas lama berakhir dan penerima masuk ke chat yang sama. Pada tiket login, penerima mendapat akses ke kontak dan histori tindak lanjut. Bila penanggung jawab kehilangan izin ketika tiket masih aktif, Admin dapat mengalihkan tiket lewat antrean. Pengulangan tindakan yang sama tidak membuat perubahan atau peristiwa ganda.
+
+Tutup tiket secara manual setelah petugas menuliskan hasilnya. Jika kendala yang sama muncul lagi, Admin membuka tiket lama dan menetapkan penanggung jawab aktif. Alasan pembukaan ulang masuk histori internal. Tiket biasa memakai chat yang sama. Untuk kendala yang berbeda, buat laporan baru.
+
+## Tampilan dan pemberitahuan
+
+- **Pelapor yang sudah login** melihat nomor, status, nama penanggung jawab ketika ada, ringkasan hasil, dan percakapan jika berhak. Tampilan membedakan sedang menunggu balasan pelapor dan pelapor sudah membalas.
+- **Petugas** melihat antrean sesuai izin, penugasan sendiri, filter status, pencarian nomor atau ringkasan, dan histori tindakan yang boleh dibaca. Catatan internal dan alasan pengalihan hanya muncul bagi petugas yang berwenang. Kontak tiket login hanya tampil pada detail yang berhak dibuka.
+- **Notifikasi portal** memberi tahu pelapor tiket biasa saat mulai diproses, informasi diminta, penanganan dilanjutkan, atau tiket selesai. Petugas yang ditunjuk mendapat pemberitahuan penugasan atau pengalihan. Judul notifikasi cukup menyebut jenis pembaruan. Isi tiket dan kontak hanya dibaca dari detail setelah izin diperiksa ulang. Kegagalan mengirim sinyal notifikasi tidak mengubah keputusan tiket yang sudah tersimpan.
+- **Tiket login** menampilkan konfirmasi pengajuan di layar Login. Tindak lanjut ke pelapor dilakukan manual lewat kontak yang diisi. Pemberitahuan penugasan untuk petugas tetap di portal.
+
+Untuk rancangan awal, ukuran antrean, waktu laporan, penanggung jawab, dan umur tiket dipakai untuk memantau pekerjaan. Tiket tidak ditutup otomatis dan belum memakai SLA atau rating. Arsipkan tiket dengan histori, bukti, dan chat terkait. Patokan retensi awal adalah 12 bulan sejak penyelesaian terakhir. Pembersihan diproses sebagai satu paket dan mengikuti pengecualian retensi portal jika arsip masih perlu dipertahankan. Tiket aktif dan berkas yang masih dipakai di tempat lain tidak ikut dibersihkan.
+
+## Acuan terkait
+
+[[Dashboard Admin dan Operasional]] · [[Dashboard Pimpinan Creative]] · [[Percakapan Langsung dan Grup Task]] · [[Pusat Notifikasi]] · [[Tabel Dukungan dan Operasional]] · [[Skenario Uji Akun dan Akses]]
+
+Catatan di bawah ini mendokumentasikan perilaku yang pernah dijalankan. Gunakan bagian di atas untuk aturan blueprint.
 
 ## Implementasi API dan terminal · 30 November 2026
 

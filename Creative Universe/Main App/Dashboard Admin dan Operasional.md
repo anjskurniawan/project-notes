@@ -1,5 +1,7 @@
 # Dashboard Admin dan Operasional
 
+Status layanan dan gangguan dilihat dari Dashboard Admin. Home Admin menyediakan pintasan menuju dashboard ini.
+
 [[Main App]]
 
 Dashboard ini adalah ruang Main App untuk development, pemantauan, pengelolaan akun dan akses, serta maintenance. Hanya Admin boleh membuka dashboard ini. Hak per tindakan mengikuti Peran dan Hak Akses. Hak admin operasional perlu dipetakan secara eksplisit, termasuk perbedaannya dengan akses pimpinan ke Dashboard Pimpinan Creative.
@@ -13,10 +15,12 @@ Cakupan yang diusulkan meliputi Overview, Activity Log, dan User Management. Tik
 | Overview | Status layanan sesi, koneksi Doran, basis data, dan waktu pemeriksaan terakhir, sesuai pemeriksaan yang tersedia. |
 | Activity Log | Lihat hasil tindakan penting. Filter waktu, jenis, dan pelaku. Untuk persetujuan, akses, dan tiket, catat pelaku, target, waktu, dan hasil. |
 | User Management | Lihat akun umum dan lokal, serta daftar profil Creative yang menunggu pemeriksaan atau memiliki status keanggotaan. Tampilkan tindakan sesuai izin per aksi. |
-| Tiket dukungan | Lihat tiket yang masuk dalam cakupan petugas. **Proses kendala** mengambil penugasan dan menghubungkan pelapor ke percakapan tiket. Help and Support |
+| Tiket dukungan | Lihat tiket yang masuk dalam cakupan petugas. **Proses kendala** mengambil penugasan. Tiket biasa membuka percakapan privat. Tiket login ditindaklanjuti melalui kontak pelapor. Help and Support |
 | Status operasional | Tampilkan status login lokal, maintenance mode, dan antrean bila tersedia. Penambahan tombol perubahan mengikuti prosedur pemulihan dan kemampuan hosting. |
 
-Admin, Manajer, dan SPV dapat memproses semua permohonan Creative. Form persetujuan mewajibkan pemilihan role. Penetapan role Manajer Creative Production dan SPV Creative Designer hanya dapat dilakukan oleh Admin. Penolakan mengarahkan pemohon untuk mengulang onboarding pada login berikutnya. Persetujuan, penugasan tiket, perubahan izin, dan maintenance memakai izin per aksi. Onboarding dan Persetujuan Creative · Peran dan Hak Akses
+Admin memiliki wewenang untuk memproses permohonan Creative. Pengajuan rutin ditangani Manajer Creative Production atau SPV Creative Designer. Form persetujuan mewajibkan pemilihan role. Penetapan role Manajer Creative Production dan SPV Creative Designer hanya dapat dilakukan oleh Admin. Penolakan mengarahkan pemohon untuk mengulang onboarding pada login berikutnya. Persetujuan, penugasan tiket, perubahan izin, dan maintenance memakai izin per aksi. Onboarding dan Persetujuan Creative · Peran dan Hak Akses
+
+Tiket khusus kendala login yang dikirim dari layar Login masuk ke antrean Admin terlebih dahulu. Admin dapat menindaklanjuti laporan memakai email atau WhatsApp yang diisi pelapor. Jika perlu, Admin mengalihkan tiket ke Manajer Creative Production atau SPV Creative Designer.
 
 ## Inventaris operasi maintenance
 
@@ -80,7 +84,7 @@ Uji operator tanpa izin tindakan, prasyarat gagal, dua tindakan bersamaan, maint
 
 Dasar keputusan berlaku sesuai jawaban pengguna. Bagian berlabel usulan dan detail yang masih menunggu desain belum ditetapkan sebagai aturan final.
 
-- **ADM-01** — Dasar keputusan: hanya Admin membuka Dashboard Admin. Pisahkan izin baca status, audit, kelola akun, izin, cabut sesi, tiket, dan maintenance per tindakan. Admin berbagi cakupan tiket dengan Manajer dan SPV, tetapi satu tiket hanya ditangani satu petugas aktif.
+- **ADM-01** — Dasar keputusan: hanya Admin membuka Dashboard Admin. Pisahkan izin baca status, audit, kelola akun, izin, cabut sesi, tiket, dan maintenance per tindakan. Antrean tiket biasa dibagi dengan Manajer dan SPV. Antrean awal tiket login berada di Admin. Setiap tiket hanya ditangani satu petugas aktif.
 - **ADM-02** — **Usulan.** Usulan cakupan, tanpa menetapkan urutan rilis: Overview, Activity Log, User Management, dan akses tiket. Health checks bisa manual atau terjadwal sesuai hosting. Ringkasan antrean serta alert menyusul ketika sumber dan ambangnya jelas.
 - **ADM-03** — **Usulan.** Usulan tafsir: PastiSukses adalah referensi akun uji Doran. Batasi pemakaian akun uji pada lingkungan development atau pengujian yang disetujui. Monitoring produksi memakai pemeriksaan layanan yang tidak bergantung pada login akun uji jika IT menyediakan jalurnya.
 - **ADM-04** — **Usulan.** Admin dapat menangguhkan dan mengaktifkan ulang akses aplikasi dengan alasan yang diaudit. Status onboarding dan keanggotaan tetap terpisah. Cegah tindakan yang menghilangkan satu-satunya akses Admin tanpa jalur pemulihan yang tersedia.
@@ -97,6 +101,8 @@ Menu utama terminal dibuka dengan php artisan creative:terminal. Login satu kali
 Menu Detail akun membuka profil berdasarkan ID melalui GET /api/auth/local/accounts/{id}. Hanya sesi Admin lokal aktif yang dapat membacanya. Detail berisi nama, username dan sumber login, email tersimpan, WhatsApp, divisi, onboarding, role aktif, dan tanggal pembuatan. Login Doran mengisi users.email yang kosong jika respons memuat email valid dan email belum digunakan akun lain. Email yang sudah tersimpan diperbarui dari Doran jika valid dan tidak bentrok. Benturan email tidak menghalangi login atau menggabungkan akun. Akun lama memperoleh email saat login Doran berikutnya.
 
 ## Status akses akun
+
+Admin menangani penangguhan sementara dan pembukaannya untuk akun User biasa serta memiliki wewenang sistem pada akun Creative. Manajer dan SPV menangani kedua aksi pada akun Creative sesuai hierarki. Admin tetap dapat menangani aksi yang sama. Alasan penangguhan wajib diisi dan tercatat dalam histori. Pengelola dapat memilih tanggal berakhir otomatis tanpa mengisi jam. Sistem membuka penangguhan pukul 08.00 WIB pada tanggal tersebut untuk semua akun. Pembukaan manual tetap tersedia. Bagian implementasi berikut mencatat cakupan API lama.
 
 Admin lokal dapat menangguhkan atau mengaktifkan kembali akun lain dari Detail akun melalui PATCH /api/auth/local/accounts/{id}/access. Kirim access_status dan reason. Aksi memerlukan konfirmasi di terminal. Perubahan dicatat secara atomik dan status onboarding serta role dipertahankan. Sesi lama ditolak pada permintaan berikutnya dan pengguna perlu login kembali setelah pengaktifan.
 

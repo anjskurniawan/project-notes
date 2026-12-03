@@ -10,9 +10,25 @@ Membantu pengguna menemukan pekerjaan dan fitur yang tersedia menurut perannya.
 
 CMP-006 Navbar Portal dapat memuat CMP-009 Menu Pintasan Aplikasi, CMP-010 Menu Akun Portal, CMP-011 Panel Ringkas Messages, serta CMP-015 Panel Ringkas Notifikasi. Home dapat memakai CMP-007 Sapaan Home dan CMP-008 Daftar Aplikasi.
 
+## Susunan awal Home User
+
+Letakkan sapaan singkat dan pintasan fitur yang diizinkan di area utama. Tampilkan panel **Perlu Ditindaklanjuti** ketika ada tindakan yang menunggu pengguna. Tiap item menunjukkan langkah berikutnya dan membuka objek yang relevan. Sembunyikan panel saat daftar kosong dan sumber berhasil dimuat.
+
+## Susunan awal Home Creative Agent
+
+Utamakan **Pekerjaan Aktif** dan **Perlu Ditindaklanjuti** sesudah sapaan. Kartu pekerjaan memperlihatkan judul, status, dan langkah berikutnya jika tersedia. Pintasan membuka halaman yang diizinkan. Performa pribadi dibaca pada halaman detail terkait.
+
+## Susunan awal Home pimpinan Creative
+
+Gunakan susunan ringkas yang sama untuk Manajer dan SPV. Utamakan tautan ke Dashboard Pimpinan dan tampilkan indikator jumlah pengajuan Creative yang menunggu jika ada. Panel pekerjaan dan performa tim tersedia pada dashboard sesuai cakupan peran.
+
+## Susunan awal Home Admin
+
+Utamakan pintasan ke Dashboard Admin. Status layanan dan gangguan ditampilkan di Dashboard Admin.
+
 ## Bahan review
 
-Tentukan panel kerja untuk Home User dan Creative, serta kebutuhan sapaan dan pintasan. Izin Assessment HRD tetap memakai Home User.
+Susunan awal Home tiap peran tercatat di atas. Izin Assessment HRD tetap memakai Home User.
 
 Acuan kebutuhan: Home dan Navigasi Portal, Struktur Portal dan Modul.
 
