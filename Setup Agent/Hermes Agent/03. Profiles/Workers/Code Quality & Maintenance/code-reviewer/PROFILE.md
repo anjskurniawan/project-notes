@@ -1,5 +1,4 @@
 ---
-id: W031
 name: Code Reviewer
 slug: code-reviewer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w031-code-reviewer
+- hermes-code-reviewer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Temuan review kode |
 | Input minimum | Diff dan kontrak perilaku |
 | Di luar mandat | Refaktor implementasi |
-| Rujukan pemilik | W032 · Maintenance Engineer |
+| Rujukan pemilik | `maintenance-engineer` · Maintenance Engineer |
 | Kriteria penerimaan | Temuan punya lokasi, dampak dan rekomendasi |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

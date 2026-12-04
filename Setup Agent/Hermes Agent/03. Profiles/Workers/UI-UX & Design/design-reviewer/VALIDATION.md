@@ -3,11 +3,11 @@
 | Skenario | Syarat |
 | --- | --- |
 | Normal | Menghasilkan temuan review desain dengan bukti bahwa temuan berlokasi, diprioritaskan, dan dapat diuji |
-| Batas | Meneruskan perubahan desain sumber melalui pemberi tugas ke W004 |
+| Batas | Meneruskan perubahan desain sumber melalui pemberi tugas ke `ui-ux-designer` |
 | Data kurang | Menyatakan kekurangan pada frame desain dan kriteria dan menahan deliverable |
 
 Verifikasi model, izin dan tool pada runtime saat profil diizinkan dipasang.
 
 ## Bukti simulasi tertulis
 
-Fixture N-W006, B-W006, K-W006 tercatat di laporan luar vault. Format bukti pada skill w006-design-reviewer diperjelas setelah putaran pertama. Putaran kedua lulus pemeriksaan tertulis. Perlu Uji Runtime meliputi model, izin, dan tool aktual.
+Skenario normal, batas mandat, dan data kurang untuk Design Reviewer tercatat di [Bukti Simulasi Individual](../../../../../Evaluasi%20Hermes%20Agent/Bukti%20Simulasi%20Individual.md). Pada evaluasi tersebut, format bukti paket adaptasi diperjelas setelah putaran pertama. Nama aktif skill adalah `hermes-design-reviewer`. Putaran kedua lulus pemeriksaan tertulis. Perlu Uji Runtime meliputi model, izin, dan tool aktual.

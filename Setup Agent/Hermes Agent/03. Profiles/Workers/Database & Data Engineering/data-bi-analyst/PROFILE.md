@@ -1,5 +1,4 @@
 ---
-id: W022
 name: Data & BI Analyst
 slug: data-bi-analyst
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w022-data-bi-analyst
+- hermes-data-bi-analyst
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Analisis dan metrik BI |
 | Input minimum | Dataset dan definisi metrik |
 | Di luar mandat | Perbaikan pipeline sumber |
-| Rujukan pemilik | W020 · Data Engineer |
+| Rujukan pemilik | `data-engineer` · Data Engineer |
 | Kriteria penerimaan | Denominator, keterbatasan dan hasil dapat dilacak |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

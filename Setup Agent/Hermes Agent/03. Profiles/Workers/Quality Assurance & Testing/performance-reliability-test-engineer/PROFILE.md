@@ -1,5 +1,4 @@
 ---
-id: W030
 name: Performance & Reliability Test Engineer
 slug: performance-reliability-test-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w030-performance-reliability-test-engineer
+- hermes-performance-reliability-test-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Laporan benchmark beban |
 | Input minimum | Beban target, lingkungan dan SLO |
 | Di luar mandat | Optimasi kode |
-| Rujukan pemilik | W033 · Performance Engineer |
+| Rujukan pemilik | `performance-engineer` · Performance Engineer |
 | Kriteria penerimaan | Baseline, distribusi latensi dan batas uji jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

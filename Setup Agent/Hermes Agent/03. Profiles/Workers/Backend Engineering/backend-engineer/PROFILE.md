@@ -1,5 +1,4 @@
 ---
-id: W009
 name: Backend Engineer
 slug: backend-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w009-backend-engineer
+- hermes-backend-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Kontrak logika domain dan API |
 | Input minimum | Spesifikasi fitur dan aturan domain |
 | Di luar mandat | Matriks otorisasi |
-| Rujukan pemilik | W010 · Identity & Access Engineer |
+| Rujukan pemilik | `identity-access-engineer` · Identity & Access Engineer |
 | Kriteria penerimaan | Kontrak data dan kasus gagal dapat diuji |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

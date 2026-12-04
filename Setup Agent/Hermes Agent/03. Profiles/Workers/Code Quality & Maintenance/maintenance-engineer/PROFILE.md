@@ -1,5 +1,4 @@
 ---
-id: W032
 name: Maintenance Engineer
 slug: maintenance-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w032-maintenance-engineer
+- hermes-maintenance-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Rencana perbaikan aman |
 | Input minimum | Reproduksi masalah dan pengujian regresi |
 | Di luar mandat | Persetujuan review perubahan sendiri |
-| Rujukan pemilik | W031 · Code Reviewer |
+| Rujukan pemilik | `code-reviewer` · Code Reviewer |
 | Kriteria penerimaan | Perbaikan sempit dan regresi terukur |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

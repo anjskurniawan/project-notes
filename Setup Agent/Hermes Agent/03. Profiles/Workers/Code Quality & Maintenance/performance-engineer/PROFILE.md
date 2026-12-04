@@ -1,5 +1,4 @@
 ---
-id: W033
 name: Performance Engineer
 slug: performance-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w033-performance-engineer
+- hermes-performance-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Diagnosis dan rencana optimasi |
 | Input minimum | Profiling dan baseline |
 | Di luar mandat | Validasi benchmark independen |
-| Rujukan pemilik | W030 · Performance & Reliability Test Engineer |
+| Rujukan pemilik | `performance-reliability-test-engineer` · Performance & Reliability Test Engineer |
 | Kriteria penerimaan | Bottleneck ditopang pengukuran |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

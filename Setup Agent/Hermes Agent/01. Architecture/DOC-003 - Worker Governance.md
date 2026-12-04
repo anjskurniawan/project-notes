@@ -11,7 +11,7 @@ Versi acuan 1.0 · Compendium hlm. 13 · Usulan standar internal
 
 Gunakan mode yang tercatat pada spesifikasi profil. Jika worker mendukung kedua mode, gunakan mandat yang sama dan sesuaikan penerima laporan dengan asal tugas.
 
-Pilih pemilik berdasarkan mandat di [[Profile Registry]]. Pada Direct, berikan rujukan dan bukti kepada Human bila pemilik lain jelas. Jika belum jelas, minta Human mengklarifikasi tujuan atau menentukan pemilik. Pada Orchestrated, catat blocker dan bukti di kartu terkait untuk P004. P004 memeriksa pemilik berdasarkan rencana yang disetujui, menahan dependensi jika pemilik belum jelas, dan meminta keputusan Human jika perlu mengubah rencana.
+Pilih pemilik berdasarkan mandat di [[Profile Registry]]. Gunakan slug saat menyampaikan rujukan teknis antarprofil dan nama profil pada laporan untuk Human. Pada Direct, berikan rujukan dan bukti kepada Human bila pemilik lain jelas. Jika belum jelas, minta Human mengklarifikasi tujuan atau menentukan pemilik. Pada Orchestrated, catat blocker dan bukti di kartu terkait untuk Orchestrator. Orchestrator memeriksa pemilik berdasarkan rencana yang disetujui, menahan dependensi jika pemilik belum jelas, dan meminta keputusan Human jika perlu mengubah rencana.
 
 ## Aturan worker
 

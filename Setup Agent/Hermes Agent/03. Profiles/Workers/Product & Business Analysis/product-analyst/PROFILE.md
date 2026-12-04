@@ -1,5 +1,4 @@
 ---
-id: W002
 name: Product Analyst
 slug: product-analyst
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w002-product-analyst
+- hermes-product-analyst
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Spesifikasi fitur |
 | Input minimum | Peta proses dan tujuan produk |
 | Di luar mandat | Standar arsitektur |
-| Rujukan pemilik | W008 · Engineering Standards Specialist |
+| Rujukan pemilik | `engineering-standards-specialist` · Engineering Standards Specialist |
 | Kriteria penerimaan | Kebutuhan terlacak ke kriteria penerimaan |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

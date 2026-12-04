@@ -1,5 +1,4 @@
 ---
-id: W021
 name: Data Governance Specialist
 slug: data-governance-specialist
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w021-data-governance-specialist
+- hermes-data-governance-specialist
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Kebijakan tata kelola data |
 | Input minimum | Inventaris data dan kepemilikan |
 | Di luar mandat | Kesimpulan kepatuhan privasi |
-| Rujukan pemilik | W037 · Privacy & Compliance Specialist |
+| Rujukan pemilik | `privacy-compliance-specialist` · Privacy & Compliance Specialist |
 | Kriteria penerimaan | Klasifikasi, retensi dan pemilik tercatat |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

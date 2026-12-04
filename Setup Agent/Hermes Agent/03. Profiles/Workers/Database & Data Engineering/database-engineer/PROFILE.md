@@ -1,5 +1,4 @@
 ---
-id: W018
 name: Database Engineer
 slug: database-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w018-database-engineer
+- hermes-database-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Rancangan schema dan migrasi |
 | Input minimum | Model data dan batas integritas |
 | Di luar mandat | Eksekusi restore operasional |
-| Rujukan pemilik | W019 · Database Administrator |
+| Rujukan pemilik | `database-administrator` · Database Administrator |
 | Kriteria penerimaan | Kunci, rollback dan rekonsiliasi tercatat |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

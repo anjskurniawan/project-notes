@@ -6,10 +6,10 @@ Provisioning berlaku untuk profil bernama yang diturunkan dari spesifikasi aktif
 
 ## Preflight dan persetujuan
 
-1. Human memilih ID aktif serta menyatakan versi Hermes, slug profil bernama, lokasi tujuan, dan workspace. Untuk template Standalone, tentukan domain dan slug instans yang disetujui.
-2. Tolak permintaan untuk `default`, ID yang sudah dipensiunkan, tujuan kosong, atau alias yang merujuk ke profil bawaan. Jika runtime memakai profil aktif saat target kosong, hentikan. Pastikan versi target mendukung pemilihan profil bernama secara eksplisit pada setiap operasi.
+1. Human memilih slug spesifikasi dari [[Profile Registry]] serta menyatakan versi Hermes, lokasi tujuan, dan workspace. Untuk profil bernama gunakan slug spesifikasinya. Untuk instans Standalone, catat juga domain dan slug instans yang unik, berformat lowercase kebab-case, dan disetujui.
+2. Tolak slug spesifikasi yang tidak terdaftar, target `default`, tujuan kosong, atau alias yang merujuk ke profil bawaan. Jika runtime memakai profil aktif saat target kosong, hentikan. Pastikan versi target mendukung pemilihan profil bernama secara eksplisit pada setiap operasi.
 3. Resolusikan path tujuan, workspace dan lokasi tulis resource sampai lokasi aktual, termasuk symlink. Periksa juga konfigurasi global, lokasi bersama, backup dan rollback. Hentikan jika operasi dapat menulis ke profil bawaan, mengubah resource yang dipakai profil bawaan, atau jika isolasinya belum bisa dibuktikan.
-4. Baca PROFILE.md, SOUL.md, config.yaml, SKILL_REGISTRY.md, VALIDATION.md, dan kebutuhan environment. Periksa YAML, model/provider, toolset, akses, resolusi skill, bukti validasi, dan benturan pada profil bernama yang dipilih.
+4. Baca PROFILE.md, SOUL.md, config.yaml, SKILL_REGISTRY.md, VALIDATION.md, dan kebutuhan environment. Periksa YAML, model/provider, toolset, akses, bukti validasi, dan benturan pada profil bernama yang dipilih. Cocokkan `shared_skills` dengan registry lokal dan global, folder tujuan, serta `name` di SKILL.md. Hentikan jika path belum teresolusi atau nama skill berbenturan pada direktori yang dibaca Hermes.
 5. Ajukan daftar tujuan tulis, rencana pemasangan, hasil preflight, dan rencana rollback pada profil yang sama untuk persetujuan Human. Hentikan jika ada konflik atau prasyarat belum ditentukan.
 
 ## Tahap deployment terpisah

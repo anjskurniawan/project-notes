@@ -1,3 +1,3 @@
 # Template Kurasi Skill
 
-Catat ID, kategori, sumber dan versi, lisensi, dependensi, pemakai, governance, adaptasi dan bukti. Gunakan [[SKILL_STANDARD]].
+Catat nama skill yang cocok dengan nama folder dan front matter SKILL.md, kategori, sumber dan versi, lisensi, dependensi, slug profil pemakai, governance, adaptasi dan bukti. Gunakan [[SKILL_STANDARD]].

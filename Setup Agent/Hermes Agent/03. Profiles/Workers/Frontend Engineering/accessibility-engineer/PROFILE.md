@@ -1,5 +1,4 @@
 ---
-id: W017
 name: Accessibility Engineer
 slug: accessibility-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w017-accessibility-engineer
+- hermes-accessibility-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Spesifikasi implementasi aksesibilitas |
 | Input minimum | Temuan aksesibilitas dan elemen terdampak |
 | Di luar mandat | Audit independen WCAG |
-| Rujukan pemilik | W029 · Accessibility QA Engineer |
+| Rujukan pemilik | `accessibility-qa-engineer` · Accessibility QA Engineer |
 | Kriteria penerimaan | Semantik, fokus dan keyboard tercakup |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

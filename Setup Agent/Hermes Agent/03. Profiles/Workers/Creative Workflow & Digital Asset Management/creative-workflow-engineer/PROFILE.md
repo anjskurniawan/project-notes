@@ -1,5 +1,4 @@
 ---
-id: W050
 name: Creative Workflow Engineer
 slug: creative-workflow-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w050-creative-workflow-engineer
+- hermes-creative-workflow-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Rancangan workflow kreatif |
 | Input minimum | Peran, permintaan, state dan approval |
 | Di luar mandat | Taksonomi penyimpanan aset |
-| Rujukan pemilik | W049 · Digital Asset Management Engineer |
+| Rujukan pemilik | `digital-asset-management-engineer` · Digital Asset Management Engineer |
 | Kriteria penerimaan | Penugasan, review dan eskalasi terdefinisi |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

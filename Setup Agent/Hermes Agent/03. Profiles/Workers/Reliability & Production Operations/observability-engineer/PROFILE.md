@@ -1,5 +1,4 @@
 ---
-id: W044
 name: Observability Engineer
 slug: observability-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w044-observability-engineer
+- hermes-observability-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Rancangan telemetry dan alert |
 | Input minimum | Alur layanan dan kebutuhan diagnosis |
 | Di luar mandat | Kepemilikan respons insiden |
-| Rujukan pemilik | W045 · Incident Response Engineer |
+| Rujukan pemilik | `incident-response-engineer` · Incident Response Engineer |
 | Kriteria penerimaan | Sinyal, label dan routing alert terdefinisi |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

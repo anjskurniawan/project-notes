@@ -1,5 +1,4 @@
 ---
-id: W014
 name: Frontend Engineer
 slug: frontend-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w014-frontend-engineer
+- hermes-frontend-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Alur state dan integrasi klien |
 | Input minimum | Kontrak API dan state layar |
 | Di luar mandat | Fidelity layout dari Figma |
-| Rujukan pemilik | W015 · UI Engineer |
+| Rujukan pemilik | `ui-engineer` · UI Engineer |
 | Kriteria penerimaan | State loading, error dan sukses terdefinisi |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

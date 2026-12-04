@@ -1,5 +1,4 @@
 ---
-id: W045
 name: Incident Response Engineer
 slug: incident-response-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w045-incident-response-engineer
+- hermes-incident-response-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Timeline dan rencana respons insiden |
 | Input minimum | Gejala sintetis, dampak dan log tiruan |
 | Di luar mandat | Desain strategi DR jangka panjang |
-| Rujukan pemilik | W046 · Disaster Recovery Engineer |
+| Rujukan pemilik | `disaster-recovery-engineer` · Disaster Recovery Engineer |
 | Kriteria penerimaan | Dampak, pemilik respons dan eskalasi jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

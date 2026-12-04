@@ -4,7 +4,11 @@ Versi acuan 0.8 · Compendium hlm. 2–5 · Rancangan internal
 
 ## Batas ekosistem
 
-Profil default bawaan Hermes Desktop adalah General Personal Assistant yang independen dan dikonfigurasi terpisah. Keputusan ini mengeluarkan spesifikasi lama P001 dari ekosistem. ID tersebut dipensiunkan. Profil bawaan berada di luar routing, standardisasi, provisioning, deployment, dan pengelolaan lifecycle vault.
+Profil default bawaan Hermes Desktop adalah General Personal Assistant yang independen dan dikonfigurasi terpisah. Profil bawaan berada di luar routing, standardisasi, provisioning, deployment, dan pengelolaan lifecycle vault.
+
+## Identitas profil
+
+Gunakan nama profil saat menjelaskan peran kepada Human dan slug kanonis dari [[Profile Registry]] untuk routing, handoff, dan rujukan teknis antarprofil. Nama tampilan dapat diperbarui dengan tetap memakai slug yang sama. Pertahankan ID task, kartu Kanban, sesi, serta identifier native Hermes pada konteks operasionalnya. Lihat [[PROFILE_STANDARD]].
 
 ## Pembagian tanggung jawab
 
@@ -25,14 +29,14 @@ Rancangan awal memakai satu Task Architect dan satu Orchestrator lintas proyek, 
 4. Orchestrator mengevaluasi hasil terhadap kriteria penerimaan. Human memberi penerimaan akhir.
 5. Keputusan strategis kembali ke Human dan Standalone. Perubahan pembagian tugas kembali ke Task Architect.
 
-Pada jalur Direct, Human menugaskan profil terdaftar sesuai mandat dan menerima hasil atau rujukan langsung. Permintaan umum di luar mandat kembali ke Human untuk klarifikasi. Pada jalur Orchestrated, P004 mengatur ulang routing melalui Kanban jika pemilik yang berwenang dapat ditentukan dalam rencana yang disetujui. Jika pemilik belum jelas atau rencana perlu diubah, P004 menahan task dan dependensinya lalu meminta keputusan Human. Lihat [[DOC-003 - Worker Governance]] dan [[TASK_STANDARD]].
+Pada jalur Direct, Human menugaskan profil terdaftar sesuai mandat dan menerima hasil atau rujukan langsung. Permintaan umum di luar mandat kembali ke Human untuk klarifikasi. Pada jalur Orchestrated, Orchestrator mengatur ulang routing melalui Kanban jika pemilik yang berwenang dapat ditentukan dalam rencana yang disetujui. Jika pemilik belum jelas atau rencana perlu diubah, Orchestrator menahan task dan dependensinya lalu meminta keputusan Human. Lihat [[DOC-003 - Worker Governance]] dan [[TASK_STANDARD]].
 
 | Sumber | Informasi yang dikelola |
 | --- | --- |
 | Dokumen proyek | Spesifikasi dan keputusan proyek |
 | Dokumen task | Tujuan, scope, batasan, deliverable, acceptance criteria, dependensi rencana |
 | YAML front matter | ID, judul, proyek, domain, kompleksitas, dependensi, skill, referensi konteks, versi |
-| Kanban | Status, assignee, dependensi operasional, hasil, dan handoff |
+| Kanban | Status, assignee native, dependensi operasional, hasil, dan handoff |
 | Workspace proyek | Deliverable dan artefak kerja |
 
 Contoh susunan workspace adalah `specifications/`, `planning/GOAL.md`, dan `tasks/TASK-001.md`. Simpan status serta assignee di Kanban agar perubahan operasional memiliki satu sumber.

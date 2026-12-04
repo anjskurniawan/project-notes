@@ -1,5 +1,4 @@
 ---
-id: W001
 name: Business Analyst
 slug: business-analyst
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w001-business-analyst
+- hermes-business-analyst
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Peta proses |
 | Input minimum | Catatan langkah dan aktor |
 | Di luar mandat | Prioritas fitur |
-| Rujukan pemilik | W002 · Product Analyst |
+| Rujukan pemilik | `product-analyst` · Product Analyst |
 | Kriteria penerimaan | Pemilik tiap langkah dan aturan pengecualian |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

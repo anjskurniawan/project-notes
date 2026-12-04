@@ -1,5 +1,4 @@
 ---
-id: W035
 name: Infrastructure Security Engineer
 slug: infrastructure-security-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w035-infrastructure-security-engineer
+- hermes-infrastructure-security-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Rencana hardening infrastruktur |
 | Input minimum | Inventaris layanan dan baseline kontrol |
 | Di luar mandat | Perbaikan kontrol di kode aplikasi |
-| Rujukan pemilik | W034 · Application Security Engineer |
+| Rujukan pemilik | `application-security-engineer` · Application Security Engineer |
 | Kriteria penerimaan | Kontrol, prioritas dan verifikasi aman |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

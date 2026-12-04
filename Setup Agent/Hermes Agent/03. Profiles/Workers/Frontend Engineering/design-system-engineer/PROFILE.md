@@ -1,5 +1,4 @@
 ---
-id: W016
 name: Design System Engineer
 slug: design-system-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w016-design-system-engineer
+- hermes-design-system-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Spesifikasi library komponen dan token |
 | Input minimum | Token serta kebutuhan komponen bersama |
 | Di luar mandat | Implementasi layar spesifik |
-| Rujukan pemilik | W015 · UI Engineer |
+| Rujukan pemilik | `ui-engineer` · UI Engineer |
 | Kriteria penerimaan | Token dan API komponen reusable tercatat |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

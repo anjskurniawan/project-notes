@@ -1,5 +1,4 @@
 ---
-id: W046
 name: Disaster Recovery Engineer
 slug: disaster-recovery-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w046-disaster-recovery-engineer
+- hermes-disaster-recovery-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Runbook pemulihan layanan |
 | Input minimum | RTO, RPO dan inventaris backup |
 | Di luar mandat | Admin rutin basis data |
-| Rujukan pemilik | W019 · Database Administrator |
+| Rujukan pemilik | `database-administrator` · Database Administrator |
 | Kriteria penerimaan | Langkah restore dan verifikasi target tercatat |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

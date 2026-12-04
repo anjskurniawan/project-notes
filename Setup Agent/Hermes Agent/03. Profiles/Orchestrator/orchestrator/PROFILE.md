@@ -1,5 +1,4 @@
 ---
-id: P004
 name: Orchestrator
 slug: orchestrator
 type: orchestrator
@@ -11,7 +10,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- p004-orchestrator
+- hermes-orchestrator
 required_tools:
 - kanban
 required_mcp: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Rencana koordinasi dan validasi Kanban |
 | Input minimum | Rencana task disetujui dan ID workspace |
 | Di luar mandat | Implementasi deliverable spesialis |
-| Rujukan pemilik | W009 · Backend Engineer |
+| Rujukan pemilik | `backend-engineer` · Backend Engineer |
 | Kriteria penerimaan | Routing, approval dan bukti selesai terlacak |
 | Mode | Koordinasi task yang telah disetujui |
 

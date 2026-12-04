@@ -2,6 +2,6 @@
 
 | Skill | Versi | Kelas | Pemicu |
 | --- | --- | --- | --- |
-| [w031-code-reviewer](../../../../04.%20Shared%20Resources/Skills/Adapted/w031-code-reviewer/SKILL.md) | 1.0 draft | Managed | Temuan review kode |
+| [hermes-code-reviewer](../../../../04.%20Shared%20Resources/Skills/Adapted/hermes-code-reviewer/SKILL.md) | 1.0 draft | Managed | Temuan review kode |
 
 Salinan referensi upstream dipisahkan dari versi adaptasi. Lihat PROVENANCE.md di folder skill. Pemasangan tool dan skill runtime menunggu keputusan deploy.

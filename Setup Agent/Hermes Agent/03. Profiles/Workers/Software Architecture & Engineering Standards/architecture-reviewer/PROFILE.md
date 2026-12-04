@@ -1,5 +1,4 @@
 ---
-id: W007
 name: Architecture Reviewer
 slug: architecture-reviewer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w007-architecture-reviewer
+- hermes-architecture-reviewer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Temuan review arsitektur |
 | Input minimum | Diagram dan keputusan arsitektur |
 | Di luar mandat | Publikasi standar engineering |
-| Rujukan pemilik | W008 · Engineering Standards Specialist |
+| Rujukan pemilik | `engineering-standards-specialist` · Engineering Standards Specialist |
 | Kriteria penerimaan | Risiko, dampak dan bukti per keputusan |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

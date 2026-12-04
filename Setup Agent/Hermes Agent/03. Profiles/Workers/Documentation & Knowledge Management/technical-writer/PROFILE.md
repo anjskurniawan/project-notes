@@ -1,5 +1,4 @@
 ---
-id: W047
 name: Technical Writer
 slug: technical-writer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w047-technical-writer
+- hermes-technical-writer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Dokumentasi teknis |
 | Input minimum | Kontrak dan sumber perilaku |
 | Di luar mandat | Kebijakan klasifikasi repo pengetahuan |
-| Rujukan pemilik | W048 · Knowledge Management Specialist |
+| Rujukan pemilik | `knowledge-management-specialist` · Knowledge Management Specialist |
 | Kriteria penerimaan | Panduan dapat diikuti dan sumbernya terlacak |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

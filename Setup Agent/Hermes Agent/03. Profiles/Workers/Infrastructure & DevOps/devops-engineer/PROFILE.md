@@ -1,5 +1,4 @@
 ---
-id: W038
 name: DevOps Engineer
 slug: devops-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w038-devops-engineer
+- hermes-devops-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Rancangan pipeline CI/CD |
 | Input minimum | Repo, target build dan gate |
 | Di luar mandat | Keputusan rilis |
-| Rujukan pemilik | W040 · Release Engineer |
+| Rujukan pemilik | `release-engineer` · Release Engineer |
 | Kriteria penerimaan | Build, gate dan rollback pipeline jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 
