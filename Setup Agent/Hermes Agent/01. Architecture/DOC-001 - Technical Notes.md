@@ -2,11 +2,14 @@
 
 Versi acuan 0.8 · Compendium hlm. 2–5 · Rancangan internal
 
+## Batas ekosistem
+
+Profil default bawaan Hermes Desktop adalah General Personal Assistant yang independen dan dikonfigurasi terpisah. Keputusan ini mengeluarkan spesifikasi lama P001 dari ekosistem. ID tersebut dipensiunkan. Profil bawaan berada di luar routing, standardisasi, provisioning, deployment, dan pengelolaan lifecycle vault.
+
 ## Pembagian tanggung jawab
 
 | Profil | Mandat | Hasil utama |
 | --- | --- | --- |
-| Default | Bantuan umum | Respons langsung sesuai permintaan |
 | Standalone | Konsultasi dan perancangan pada domain tertentu | Spesifikasi proyek bersama manusia |
 | Task Architect | Memecah goal menjadi tugas yang dapat diperiksa | Dokumen task, dependensi, dan kriteria penerimaan |
 | Orchestrator | Memvalidasi rencana, mendaftarkan tugas, mengoordinasikan, dan mengevaluasi hasil | Task Kanban dan hasil tervalidasi |
@@ -20,7 +23,9 @@ Rancangan awal memakai satu Task Architect dan satu Orchestrator lintas proyek, 
 2. Human menyetujui rencana tugas. Orchestrator mendaftarkan task dan dependensinya langsung melalui toolset Kanban.
 3. Dispatcher menjadwalkan worker. Worker mengerjakan task sesuai batas dan melaporkan hasil serta kendala melalui Kanban.
 4. Orchestrator mengevaluasi hasil terhadap kriteria penerimaan. Human memberi penerimaan akhir.
-5. Keputusan strategis kembali ke Human dan Standalone. Perubahan pembagian tugas kembali ke Task Architect. Pekerjaan sederhana dapat memakai alur langsung.
+5. Keputusan strategis kembali ke Human dan Standalone. Perubahan pembagian tugas kembali ke Task Architect.
+
+Pada jalur Direct, Human menugaskan profil terdaftar sesuai mandat dan menerima hasil atau rujukan langsung. Permintaan umum di luar mandat kembali ke Human untuk klarifikasi. Pada jalur Orchestrated, P004 mengatur ulang routing melalui Kanban jika pemilik yang berwenang dapat ditentukan dalam rencana yang disetujui. Jika pemilik belum jelas atau rencana perlu diubah, P004 menahan task dan dependensinya lalu meminta keputusan Human. Lihat [[DOC-003 - Worker Governance]] dan [[TASK_STANDARD]].
 
 | Sumber | Informasi yang dikelola |
 | --- | --- |

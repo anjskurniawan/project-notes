@@ -1,5 +1,7 @@
 # Ringkasan Evaluasi
 
+> **Catatan historis.** Angka 54 dan status P001 menggambarkan cakupan evaluasi lama. Cakupan aktif berisi 53 spesifikasi dan 53 skill adaptasi. Lihat [batas arsitektur terkini](../Hermes%20Agent/01.%20Architecture/DOC-001%20-%20Technical%20Notes.md#batas-ekosistem).
+
 Hermes v0.23.4 adalah acuan pra-deploy. Semua hasil pengujian adalah simulasi tertulis atas spesifikasi dengan fixture. Kesiapan memasuki uji runtime dan keputusan pra-deploy dinilai terpisah.
 
 | Tahap | Cakupan | Lulus atau selesai | Perlu perbaikan atau penetapan | Belum dinilai | Bukti |

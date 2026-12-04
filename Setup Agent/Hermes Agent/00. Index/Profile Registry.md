@@ -1,5 +1,7 @@
 # Profile Registry
 
+Cakupan aktif mencakup 53 spesifikasi, yaitu 2 profil inti, 1 template Standalone, dan 50 calon worker. ID P001 dipensiunkan dan tidak digunakan kembali. Lihat [[DOC-001 - Technical Notes]].
+
 | ID | Profil | Jenis | Deliverable utama |
 | --- | --- | --- | --- |
 | W001 | [Business Analyst](../03.%20Profiles/Workers/Product%20%26%20Business%20Analysis/business-analyst/PROFILE.md) | Calon worker | Peta proses |
@@ -52,7 +54,6 @@
 | W048 | [Knowledge Management Specialist](../03.%20Profiles/Workers/Documentation%20%26%20Knowledge%20Management/knowledge-management-specialist/PROFILE.md) | Calon worker | Skema basis pengetahuan |
 | W049 | [Digital Asset Management Engineer](../03.%20Profiles/Workers/Creative%20Workflow%20%26%20Digital%20Asset%20Management/digital-asset-management-engineer/PROFILE.md) | Calon worker | Spesifikasi siklus aset digital |
 | W050 | [Creative Workflow Engineer](../03.%20Profiles/Workers/Creative%20Workflow%20%26%20Digital%20Asset%20Management/creative-workflow-engineer/PROFILE.md) | Calon worker | Rancangan workflow kreatif |
-| P001 | [Default](../03.%20Profiles/Default/default/PROFILE.md) | Inti | Jawaban atau rujukan tugas |
 | P002 | [Standalone Domain](../03.%20Profiles/Standalone/%5Bprofile-name%5D/PROFILE.md) | Template | Spesifikasi solusi domain |
 | P003 | [Task Architect](../03.%20Profiles/Task%20Architect/task-architect/PROFILE.md) | Inti | Dokumen task dan dependensi |
 | P004 | [Orchestrator](../03.%20Profiles/Orchestrator/orchestrator/PROFILE.md) | Inti | Rencana koordinasi dan validasi Kanban |

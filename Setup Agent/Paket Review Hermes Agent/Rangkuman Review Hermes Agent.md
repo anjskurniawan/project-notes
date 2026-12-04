@@ -1,5 +1,7 @@
 # Paket Review Hermes Agent
 
+> **Catatan historis.** Rangkuman ini dan [PDF pasangannya](Paket%20Review%20Hermes%20Agent.pdf) adalah snapshot sebelum perubahan scope. Angka 54, hasil P001, status Tahan P001, dan pembahasan pemasangan pada profil bawaan tidak berlaku untuk rancangan saat ini. Lihat [batas arsitektur terkini](../Hermes%20Agent/01.%20Architecture/DOC-001%20-%20Technical%20Notes.md#batas-ekosistem).
+
 Rancangan vault, hasil simulasi, dan kesiapan pra-deploy
 
 Acuan Hermes v0.23.4 · 54 spesifikasi · 54 skill adaptasi · Tahap pra-deploy

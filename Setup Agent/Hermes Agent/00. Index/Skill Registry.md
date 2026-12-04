@@ -1,10 +1,9 @@
 # Skill Registry
 
-[[Verifikasi Skill Figma & UI-UX]] memuat 123 kandidat eksternal. Paket yang disusun untuk mandat lokal ada di bawah.
+[[Verifikasi Skill Figma & UI-UX]] memuat 123 kandidat eksternal. Tabel berikut memuat 53 skill adaptasi untuk spesifikasi yang terdaftar di [[Profile Registry]].
 
 | Skill | Profil | Spesifikasi | Versi dan kelas |
 | --- | --- | --- | --- |
-| p001-default | P001 | [SKILL.md](../04.%20Shared%20Resources/Skills/Adapted/p001-default/SKILL.md) | 1.0 draft · Managed |
 | p004-orchestrator | P004 | [SKILL.md](../04.%20Shared%20Resources/Skills/Adapted/p004-orchestrator/SKILL.md) | 1.0 draft · Managed |
 | p002-standalone-domain | P002 | [SKILL.md](../04.%20Shared%20Resources/Skills/Adapted/p002-standalone-domain/SKILL.md) | 1.0 draft · Managed |
 | p003-task-architect | P003 | [SKILL.md](../04.%20Shared%20Resources/Skills/Adapted/p003-task-architect/SKILL.md) | 1.0 draft · Managed |

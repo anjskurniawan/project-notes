@@ -1,5 +1,7 @@
 # Evaluasi Skill
 
+> **Catatan historis.** Entri p001-default dan atribusi P001 pada referensi produk merupakan bukti kurasi lama. Skill tersebut telah dikeluarkan dari katalog aktif. Lihat [batas arsitektur terkini](../Hermes%20Agent/01.%20Architecture/DOC-001%20-%20Technical%20Notes.md#batas-ekosistem).
+
 Pustaka kandidat Figma/UI/UX yang telah diaudit menjadi titik awal untuk mandat desain. Referensi resmi lintas domain di bawah menjadi rujukan metode. Prosedur adaptasi ditulis untuk deliverable dan kewenangan tiap profil.
 
 | Profil | Skill dan versi | Sumber | Adaptasi | Lisensi dan kelas | Validasi |

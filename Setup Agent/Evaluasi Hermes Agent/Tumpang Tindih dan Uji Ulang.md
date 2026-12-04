@@ -1,5 +1,7 @@
 # Tumpang Tindih dan Uji Ulang
 
+> **Catatan historis.** Baris Kebutuhan dan rancangan serta fixture yang memasukkan P001 merekam putaran lama. Handoff aktif memakai pemilik terdaftar atau eskalasi ke Human melalui jalur penugasan. Lihat [batas arsitektur terkini](../Hermes%20Agent/01.%20Architecture/DOC-001%20-%20Technical%20Notes.md#batas-ekosistem).
+
 Kriteria ditetapkan sebelum penelusuran kasus. Urutan nilai adalah kepemilikan, mandat, handoff, review independen, dan penggunaan skill. L berarti lulus dan G berarti gagal. Untuk tahap pertama, mandat memberi pemilik artefak tetapi tidak punya kontrak lintas profil yang eksplisit. Putaran kedua memakai kasus yang sama setelah SOUL.md setiap profil dan changelog diperbarui. Simulasi bersifat tertulis.
 
 | Kelompok | Profil | Celah putaran 1 | Pembenahan dan pemilik | Awal → ulang | Tindak lanjut |

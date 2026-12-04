@@ -1,5 +1,7 @@
 # Relasi Antarprofil
 
+> **Catatan historis.** Rujukan konsultasi umum dan skenario Direct untuk P001 sudah tidak berlaku. Pada rancangan aktif, Human menerima permintaan Direct yang perlu klarifikasi dan P004 menangani eskalasi Orchestrated. Lihat [batas arsitektur terkini](../Hermes%20Agent/01.%20Architecture/DOC-001%20-%20Technical%20Notes.md#batas-ekosistem).
+
 Simulasi tertulis dengan data fiktif. Untuk skenario Orchestrated, P002 membantu spesifikasi jika dibutuhkan, P003 menyusun task, Human menyetujui rencana, P004 mendaftarkan dan mengoordinasikan, dan Dispatcher menjadwalkan. P001 digunakan untuk konsultasi umum di jalur Direct. Profil kondisional di tabel hanya dilibatkan bila artefaknya dibutuhkan dan dapat bekerja paralel jika dependensinya terpenuhi. Serah terima langsung dibolehkan pada tugas Direct dengan konteks dan bukti yang sama.
 
 Harapan sebelum simulasi adalah satu pemilik per tahap, output bisa diterima sesuai jenis dan revisi, review independen, serta blocker menghentikan tahap yang bergantung padanya. Respons Kanban dan hasil berikut adalah fixture. Registrasi, review dan penerimaan operasional masih Perlu Uji Runtime.

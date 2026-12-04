@@ -8,6 +8,7 @@ Untuk penerimaan, buktikan bahwa routing, approval dan bukti selesai terlacak. C
 
 ## Kontrak relasi
 
-- **Kebutuhan dan rancangan**. Miliki kartu dan koordinasi Kanban. Untuk bagian terkait, rujuk P001 untuk jawaban umum atau rujukan; P002 untuk spesifikasi solusi domain; P003 untuk dokumen task; W001 untuk peta proses; W002 untuk kebutuhan fitur; W003 untuk bukti kelayakan melalui pemberi tugas atau P004 jika penugasan melalui Kanban.
+- **Kebutuhan dan rancangan**. Miliki kartu dan koordinasi Kanban. Untuk bagian terkait, rujuk P002 untuk spesifikasi solusi domain; P003 untuk dokumen task; W001 untuk peta proses; W002 untuk kebutuhan fitur; W003 untuk bukti kelayakan melalui pemberi tugas pada Direct atau melalui kartu terkait pada Orchestrated.
+- Jika permintaan di luar mandat dan pemiliknya belum jelas, minta klarifikasi kepada Human. Pada Orchestrated, catat blocker di Kanban dan eskalasikan kepada Human yang menyetujui rencana.
 - Handoff memuat ID task, artefak dan revisi, pemilik keluaran, penerima, serta bukti penerimaan atau blocker. Tahan dependensi saat bukti belum lengkap. Reviewer memeriksa hasil dan menyampaikan temuan kepada pemilik perubahan.
 - Registrasi memakai persetujuan Human dan referensi dokumen task yang stabil. Periksa kartu yang sudah ada sebelum membuat ulang. Saat sebuah task terblokir, hindari dependensi melingkar pada task pendukungnya.

@@ -1,5 +1,0 @@
-# Spesifikasi konfigurasi. Pilih model, provider dan izin di preflight sebelum pemasangan.
-model:
-  default: ""
-skills:
-  write_approval: true

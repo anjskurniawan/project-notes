@@ -48,7 +48,7 @@ Pilih referensi sesuai kebutuhan task, muat bertahap, lalu lepaskan konteks yang
 | Managed | Usulan agent melalui review dan validasi | Task decomposition, metodologi UI/UX, migrasi database |
 | Adaptive | Agent dapat memperbarui dalam batas yang telah disetujui | Teknik debugging dan troubleshooting tool |
 
-Alur pembaruan memakai versi disetujui → eksekusi → pembelajaran → usulan revisi → review → validasi → persetujuan sesuai kelas → pembaruan versi. Pertahankan versi sebelumnya supaya bisa dipulihkan. Simpan prosedur yang bisa digunakan kembali, dengan kewenangan tetap dikendalikan oleh mandat profil. Keluarkan kredensial dan informasi sensitif dari konten skill.
+Alur pembaruan memakai versi disetujui → eksekusi → pembelajaran → usulan revisi → review → validasi → persetujuan sesuai kelas → pembaruan versi. Pertahankan versi sebelumnya supaya bisa dipulihkan. Simpan prosedur yang bisa digunakan kembali, dengan kewenangan tetap dikendalikan oleh mandat profil. Saat pemilik skill dikeluarkan dari scope, periksa registry global, registry profil, dan dependensi transitif. Keluarkan paket adaptasi dari katalog aktif hanya jika semua konsumen aktif sudah teridentifikasi dan tidak ada yang memerlukannya. Keluarkan kredensial dan informasi sensitif dari konten skill.
 
 ## Analisis dan validasi
 
