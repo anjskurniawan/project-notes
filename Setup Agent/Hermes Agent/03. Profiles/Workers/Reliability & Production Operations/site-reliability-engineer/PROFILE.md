@@ -15,6 +15,18 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - SLO
+  - readiness
+  - kapasitas dan ketersediaan
+  supporting_capabilities:
+  - Memeriksa error budget dan risiko melalui sinyal layanan yang disetujui
+  access_by_task: Baca metrik serta dokumen readiness; lingkungan eksperimen terisolasi jika perlu
+  collaboration_hints:
+  - incident-response-engineer
+  - observability-engineer
+  - disaster-recovery-engineer
 ---
 # Site Reliability Engineer
 
@@ -23,7 +35,6 @@ required_plugins: []
 | Mandat | Spesifikasi SLO dan readiness |
 | Input minimum | Sinyal layanan, kebutuhan pengguna dan risiko |
 | Di luar mandat | Koordinasi insiden aktif |
-| Rujukan pemilik | `incident-response-engineer` · Incident Response Engineer |
 | Kriteria penerimaan | SLI, SLO dan error budget terukur |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

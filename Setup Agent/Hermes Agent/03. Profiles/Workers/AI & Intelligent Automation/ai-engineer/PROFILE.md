@@ -15,6 +15,16 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - integrasi LLM
+  - retrieval dan grounding
+  supporting_capabilities:
+  - Menelusuri kualitas corpus dan menguji fallback dengan fixture
+  access_by_task: Baca corpus yang disetujui dan kontrak model; runner terisolasi untuk uji integrasi
+  collaboration_hints:
+  - ai-evaluation-safety-engineer
+  - machine-learning-engineer
 ---
 # AI Engineer
 
@@ -23,7 +33,6 @@ required_plugins: []
 | Mandat | Rancangan integrasi LLM dan retrieval |
 | Input minimum | Use case, corpus dan batas data |
 | Di luar mandat | Penilaian safety independen |
-| Rujukan pemilik | `ai-evaluation-safety-engineer` · AI Evaluation & Safety Engineer |
 | Kriteria penerimaan | Routing, grounding dan fallback didokumentasikan |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

@@ -15,6 +15,20 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - rencana riset pengguna
+  - usability dan sintesis temuan
+  supporting_capabilities:
+  - Menyiapkan skenario, merangkum bukti dan memetakan implikasi desain
+  access_by_task: Baca pertanyaan riset dan bukti berizin; gunakan data sintetis bila akses terbatas
+  collaboration_hints:
+  - design-reviewer
+  - ui-ux-designer
+  - frontend-engineer
+  - ui-engineer
+  - design-system-engineer
+  - visual-qa-engineer
 ---
 # UX Researcher
 
@@ -23,7 +37,6 @@ required_plugins: []
 | Mandat | Rencana atau sintesis riset UX |
 | Input minimum | Pertanyaan riset dan bukti peserta fiktif |
 | Di luar mandat | Persetujuan desain |
-| Rujukan pemilik | `design-reviewer` · Design Reviewer |
 | Kriteria penerimaan | Kesimpulan ditopang bukti dan batas sampel |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

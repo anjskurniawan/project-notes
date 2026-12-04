@@ -22,8 +22,7 @@ required_plugins: []
 | Mandat | Spesifikasi solusi domain |
 | Input minimum | Tujuan, ruang lingkup dan batas domain |
 | Di luar mandat | Registrasi tugas dan penjadwalan |
-| Rujukan pemilik | `orchestrator` · Orchestrator |
 | Kriteria penerimaan | Pilihan, asumsi dan keputusan terbuka jelas |
-| Mode | Direct |
+| Mode | Direct atau kontribusi opsional untuk Orchestrator |
 
 Gunakan [SOUL.md](SOUL.md), [SKILL_REGISTRY.md](SKILL_REGISTRY.md), dan [VALIDATION.md](VALIDATION.md).

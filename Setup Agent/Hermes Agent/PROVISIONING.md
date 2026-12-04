@@ -1,19 +1,17 @@
 # Provisioning Hermes Agent
 
-## Batas target
+Provisioning adalah tahap terpisah yang memerlukan izin Human. Otorisasi pekerjaan rutin berlaku sesudah lingkungan pilot terbukti siap. Profil default bawaan Hermes Desktop dikelola terpisah dan dikecualikan sebagai target, sumber penyalinan state atau fallback.
 
-Provisioning berlaku untuk profil bernama yang diturunkan dari spesifikasi aktif di [[Profile Registry]]. Profil default bawaan Hermes Desktop adalah General Personal Assistant yang dikelola terpisah. Jangan menjadikannya target, profil sumber untuk penyalinan state aktif, atau fallback jika identitas tujuan belum ditentukan.
+## Preflight per lingkungan dan profil
 
-## Preflight dan persetujuan
+1. Pilih revisi Hermes, slug spesifikasi, profil bernama, board dan workspace yang eksplisit. Instans Standalone memerlukan domain dan slug instans yang disetujui. Resolusikan alias, symlink, tujuan tulis, lokasi bersama, backup dan rollback. Hentikan jika perubahan dapat menyentuh profil default atau resource yang dipakainya.
+2. Pastikan profil terpasang dan dapat menjadi assignee pada dispatcher yang dituju. Jalankan pemeriksaan status efektif model dan autentikasi melalui mekanisme status yang sah. Catat status, waktu dan bukti tersanitasi. Jangan baca atau merekam nilai kredensial.
+3. Buktikan toolset pada platform eksekusi nyata, skill terpilih, akses filesystem atau sandbox, kebutuhan MCP dan izin layanan. Cocokkan shared_skills dengan registry, folder dan front matter. Periksa workspace dan path dengan operasi non-destruktif yang mewakili jenis tugas sebelum mengandalkan izin. Pisahkan gagal, belum diuji, sedang sibuk dan siap. Periksa lagi data lama atau tidak diketahui sebelum assignment.
+4. Verifikasi kebijakan teknis operasi rutin yang diotorisasi. Tetapkan batas minimum per profil dan per task. Uji bahwa operasi yang diizinkan tidak memicu prompt berulang, sementara operasi di luar akses tetap ditolak. Jangan menonaktifkan kontrol teknis atau memberi akses global untuk menghindari prompt.
+5. Ajukan satu rencana pemasangan dan rollback untuk profil bernama yang dipilih. Siapkan allowlist assignee nonkosong, scope board, budget retry dan concurrency. Untuk pilot Orchestrator, siapkan akses baca minimum ke vault dan bukti readiness, serta akses tulis terbatas ke catatan goal dan artefak. Draf toolset CLI baru memuat Kanban. Verifikasi toolset file dan platform gateway melalui preflight. Buktikan dispatcher, channel wake, penanganan event berulang, kontrol mutasi, dan pemulihan setelah restart melalui [[Metode Simulasi]]. Periksa kembali path dan resource default melalui batas yang terdokumentasi.
 
-1. Human memilih slug spesifikasi dari [[Profile Registry]] serta menyatakan versi Hermes, lokasi tujuan, dan workspace. Untuk profil bernama gunakan slug spesifikasinya. Untuk instans Standalone, catat juga domain dan slug instans yang unik, berformat lowercase kebab-case, dan disetujui.
-2. Tolak slug spesifikasi yang tidak terdaftar, target `default`, tujuan kosong, atau alias yang merujuk ke profil bawaan. Jika runtime memakai profil aktif saat target kosong, hentikan. Pastikan versi target mendukung pemilihan profil bernama secara eksplisit pada setiap operasi.
-3. Resolusikan path tujuan, workspace dan lokasi tulis resource sampai lokasi aktual, termasuk symlink. Periksa juga konfigurasi global, lokasi bersama, backup dan rollback. Hentikan jika operasi dapat menulis ke profil bawaan, mengubah resource yang dipakai profil bawaan, atau jika isolasinya belum bisa dibuktikan.
-4. Baca PROFILE.md, SOUL.md, config.yaml, SKILL_REGISTRY.md, VALIDATION.md, dan kebutuhan environment. Periksa YAML, model/provider, toolset, akses, bukti validasi, dan benturan pada profil bernama yang dipilih. Cocokkan `shared_skills` dengan registry lokal dan global, folder tujuan, serta `name` di SKILL.md. Hentikan jika path belum teresolusi atau nama skill berbenturan pada direktori yang dibaca Hermes.
-5. Ajukan daftar tujuan tulis, rencana pemasangan, hasil preflight, dan rencana rollback pada profil yang sama untuk persetujuan Human. Hentikan jika ada konflik atau prasyarat belum ditentukan.
+## Bukti kesiapan
 
-## Tahap deployment terpisah
+Catat hasil pada [[Deployment Registry]], termasuk target native, lingkungan, versi, lingkup akses, pemeriksaan, timestamp dan bukti. Preflight native model saat spawn membantu mendeteksi konfigurasi model yang belum dapat diselesaikan. Ia tidak membuktikan autentikasi, tools, skills atau akses akhir. Baca temuan kompatibilitas di [[DOC-005 - Provisioning Standard]].
 
-Pada tahap yang diberi izin, terapkan artefak native hanya pada profil bernama yang disetujui. Batasi perubahan konfigurasi, SOUL.md, USER.md, MEMORY.md, skills, kredensial, dan sesi pada scope yang telah disetujui. Profil bawaan beserta file, resource, dan state-nya berada di luar scope persetujuan blueprint ini. Verifikasi konfigurasi pada target yang sama dan catat hasil di [[Deployment Registry]]. Ajukan usulan perubahan dari runtime ke master melalui review.
-
-Rujukan [[DOC-005 - Provisioning Standard]], [[PROFILE_STANDARD]], [[WORKER_STANDARD]], dan [[SKILL_STANDARD]].
+Pada deployment yang telah diberi izin, terapkan hanya artefak native pada profil bernama. Profil bawaan dan state-nya berada di luar scope. Promosikan pilot ketika acceptance criteria runtime terpenuhi dan rollback telah dibuktikan.

@@ -15,6 +15,17 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - pemetaan proses dan aturan bisnis
+  supporting_capabilities:
+  - Menelusuri aktor, masukan dan keluaran tiap langkah
+  access_by_task: Baca catatan proses dan artefak domain yang diizinkan
+  collaboration_hints:
+  - product-analyst
+  - standalone-domain
+  - task-architect
+  - technical-researcher
 ---
 # Business Analyst
 
@@ -23,7 +34,6 @@ required_plugins: []
 | Mandat | Peta proses |
 | Input minimum | Catatan langkah dan aktor |
 | Di luar mandat | Prioritas fitur |
-| Rujukan pemilik | `product-analyst` · Product Analyst |
 | Kriteria penerimaan | Pemilik tiap langkah dan aturan pengecualian |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

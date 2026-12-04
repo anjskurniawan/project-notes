@@ -1,7 +1,7 @@
 # Deployment Registry
 
-| Slug spesifikasi | Versi spesifikasi | Versi runtime | Lingkungan | Status | Bukti |
-| --- | --- | --- | --- | --- | --- |
-| — | — | — | — | Pra-deploy | Belum ada deployment dari 53 spesifikasi di [[Profile Registry]] |
+| Slug spesifikasi | Target native dan lingkungan | Versi | Kesiapan | Bukti |
+| --- | --- | --- | --- | --- |
+| Belum ditetapkan | Belum ditetapkan | Belum ditetapkan | Belum diuji | Belum ada deployment dari blueprint |
 
-Catat deployment aktual dengan slug spesifikasi dan bukti target yang lolos [[PROVISIONING]]. Untuk instans Standalone, cantumkan slug instans dan domain yang disetujui pada bukti target. Profil default bawaan Hermes Desktop dikelola di luar registry ini.
+Catat bukti runtime terpisah dari metadata [[Profile Registry]]. Untuk setiap target, simpan waktu, scope, batas kapasitas, model, status autentikasi tanpa nilai rahasia, toolset/platform, skill, workspace, izin, serta hasil verifikasi dispatcher dan wake bila relevan. Tandai siap, terbatas, sibuk, tidak siap atau belum diuji. Gunakan status paling mutakhir yang relevan dengan task dan periksa kembali saat konfigurasi, akses atau beban berubah. Instans Standalone menyertakan slug instans serta domain. Jangan mencatat profil default bawaan sebagai target.

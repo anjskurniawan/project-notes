@@ -15,6 +15,19 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - metrik BI
+  - agregasi dan analisis eksploratif
+  supporting_capabilities:
+  - Memeriksa kualitas sumber dan merekonsiliasi definisi metrik
+  access_by_task: Baca dataset disetujui; query read-only atau salinan data terisolasi bila perlu
+  collaboration_hints:
+  - data-engineer
+  - database-engineer
+  - database-administrator
+  - data-governance-specialist
+  - privacy-compliance-specialist
 ---
 # Data & BI Analyst
 
@@ -23,7 +36,6 @@ required_plugins: []
 | Mandat | Analisis dan metrik BI |
 | Input minimum | Dataset dan definisi metrik |
 | Di luar mandat | Perbaikan pipeline sumber |
-| Rujukan pemilik | `data-engineer` · Data Engineer |
 | Kriteria penerimaan | Denominator, keterbatasan dan hasil dapat dilacak |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

@@ -15,6 +15,15 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - dokumentasi teknis
+  - panduan dan runbook
+  supporting_capabilities:
+  - Memverifikasi contoh dengan sumber kontrak dan fixture
+  access_by_task: Baca kontrak, repo atau catatan perilaku; runner lokal bila contoh perlu diuji
+  collaboration_hints:
+  - knowledge-management-specialist
 ---
 # Technical Writer
 
@@ -23,7 +32,6 @@ required_plugins: []
 | Mandat | Dokumentasi teknis |
 | Input minimum | Kontrak dan sumber perilaku |
 | Di luar mandat | Kebijakan klasifikasi repo pengetahuan |
-| Rujukan pemilik | `knowledge-management-specialist` · Knowledge Management Specialist |
 | Kriteria penerimaan | Panduan dapat diikuti dan sumbernya terlacak |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

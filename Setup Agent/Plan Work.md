@@ -185,3 +185,9 @@ Keluarkan spesifikasi Default dan skill adaptasinya. Pertahankan laporan evaluas
 **Status** · Selesai pada blueprint, validasi runtime tetap terpisah
 
 Gunakan nama untuk komunikasi dan slug kanonis untuk rujukan teknis. Selaraskan 53 spesifikasi, 53 skill adaptasi, registry, kontrak handoff dan panduan provisioning. Pertahankan identifier operasional dan bukti lama. Lihat [standar profil](Hermes%20Agent/02.%20Standards/PROFILE_STANDARD.md) dan [pemeriksaan identitas](Hermes%20Agent/05.%20Validation/Benchmarks/Metode%20Simulasi.md#identitas-dan-resolusi-skill).
+
+### 13 · Orkestrasi otonom dalam scope yang diotorisasi
+
+**Status** · Blueprint dan pemeriksaan sumber selesai. Pilot runtime menunggu izin deployment.
+
+Catat keputusan otonomi, discovery kapabilitas, recovery, kompatibilitas native dan acceptance criteria runtime. Pertahankan 50 calon worker, tiga spesifikasi lain, profil default di luar scope, dan laporan historis sebagai arsip.

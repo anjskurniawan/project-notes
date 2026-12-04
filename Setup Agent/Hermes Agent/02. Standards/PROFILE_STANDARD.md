@@ -11,3 +11,9 @@ Setiap spesifikasi juga mencatat mandat, input minimum, kondisi routing, output,
 ## Kelengkapan spesifikasi
 
 File minimum adalah PROFILE.md, SOUL.md, config.yaml, .env.example, SKILL_REGISTRY.md, VALIDATION.md, CHANGELOG.md, memories/USER.md, dan memories/MEMORY.md. Blokir deployment jika model, provider, akses, dependensi, atau identitas profil target belum ditentukan. Arsip, dokumen evaluasi, dan metadata internal tetap menjadi referensi vault. Periksa [[PROVISIONING]].
+
+## Metadata routing worker
+
+Identitas, domain, skill dan kebutuhan tool berasal dari front matter PROFILE.md. Tabel spesifikasi menjadi sumber utama mandat dan deliverable, input, batas kepemilikan, dan kriteria penerimaan. Bagian routing menyimpan sinyal, kapabilitas pendukung, alat atau akses bersyarat, dan relasi kolaborasi yang mungkin relevan. Spesialisasi tetap mengizinkan pekerjaan pendukung dalam scope.
+
+Gunakan collaboration_hints untuk memperluas pencarian. Lewati profil yang sudah tidak tersedia dan periksa kecocokan hasil untuk kandidat lain. Profile Registry mengindeks sumber dan tidak menduplikasi metadata routing. Bukti kesiapan runtime dicatat terpisah.

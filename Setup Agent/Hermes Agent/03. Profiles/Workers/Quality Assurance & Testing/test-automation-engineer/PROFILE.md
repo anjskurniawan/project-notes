@@ -15,6 +15,17 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - suite otomatis
+  - fixture dan regresi berulang
+  supporting_capabilities:
+  - Memilih lapisan uji dan menyiapkan stub serta data uji
+  access_by_task: Baca kontrak dan repo tes; runner CI uji atau lokal sesuai target
+  collaboration_hints:
+  - qa-engineer
+  - performance-reliability-test-engineer
+  - performance-engineer
 ---
 # Test Automation Engineer
 
@@ -23,7 +34,6 @@ required_plugins: []
 | Mandat | Spesifikasi suite otomatis |
 | Input minimum | Kontrak dan fixture uji |
 | Di luar mandat | Penerimaan eksploratif manual |
-| Rujukan pemilik | `qa-engineer` · QA Engineer |
 | Kriteria penerimaan | Assertion deterministik dan cleanup jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

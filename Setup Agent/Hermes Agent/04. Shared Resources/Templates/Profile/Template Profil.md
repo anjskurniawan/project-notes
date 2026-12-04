@@ -1,3 +1,3 @@
 # Template Profil
 
-Isi `name` untuk nama tampilan dan `slug` untuk identitas teknis yang unik, stabil, serta berformat lowercase kebab-case. Isi domain, jenis dan versi. Tentukan mandat, input, batas, output, skill, dependensi, bukti, dan mode. Untuk provisioning, dokumentasikan slug bernama dan tujuan eksplisit sesuai [[PROVISIONING]]. Lengkapi file sesuai [[PROFILE_STANDARD]].
+Catat name, slug kanonis, domain, jenis, versi, mandat, deliverable, batas kepemilikan, input dan kriteria penerimaan. Pakai metadata routing untuk sinyal, kapabilitas pendukung, kebutuhan alat atau akses bersyarat, dan kolaborasi opsional. Referensikan nama skill dan prasyarat tool yang relevan. Simpan bukti kesiapan instalasi secara terpisah. Ikuti [[PROFILE_STANDARD]] dan [[PROVISIONING]].

@@ -10,7 +10,7 @@ Gunakan saat tugas meminta spesifikasi solusi domain. Input minimum adalah tujua
 
 ## Batas
 
-Apabila tugas meminta registrasi tugas dan penjadwalan, kembalikan untuk routing ke `orchestrator`. Bila input kurang, minta bagian yang hilang dan tahan klaim penyelesaian. Gunakan tool eksternal hanya setelah akses, workspace, dan scope ditetapkan.
+Kerjakan dalam scope awal yang diberikan. Jika input minor kurang, gunakan konteks yang diizinkan atau catat asumsi reversibel. Nyatakan keputusan material yang masih terbuka. Pada Orchestrated, koordinasi Kanban dan penjadwalan tetap dikelola Orchestrator.
 
 ## Prosedur
 
@@ -23,8 +23,8 @@ Apabila tugas meminta registrasi tugas dan penjadwalan, kembalikan untuk routing
 | Situasi | Isi laporan |
 | --- | --- |
 | Normal | ID task, hasil spesifikasi solusi domain, rujukan bukti, status selesai, dan penerima. Bukti harus menunjukkan bahwa pilihan, asumsi dan keputusan terbuka jelas. |
-| Batas | ID task, bagian di luar mandat, `orchestrator` sebagai rujukan, dan status dialihkan. Sampaikan ke pemberi tugas. |
-| Data kurang | ID task, bagian dari tujuan, ruang lingkup dan batas domain yang belum tersedia, pemilik input, dan kondisi buka blokir. Status tertahan sampai prasyarat terpenuhi. |
+| Batas | Catat hasil yang dimiliki, bagian yang perlu keputusan atau kompetensi lain, dan penerima sesuai jalur penugasan. |
+| Data kurang | Catat sumber yang telah diperiksa, asumsi reversibel atau prasyarat material, dan kondisi untuk melanjutkan. |
 
 ## Dependensi
 

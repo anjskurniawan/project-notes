@@ -15,6 +15,16 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - threat modeling defensif dan mitigasi aplikasi
+  supporting_capabilities:
+  - Memeriksa batas kepercayaan dan bukti penerapan kontrol defensif
+  access_by_task: Baca arsitektur, kebijakan dan kode yang diotorisasi; runner defensif terisolasi bila perlu
+  collaboration_hints:
+  - security-auditor
+  - identity-access-engineer
+  - infrastructure-security-engineer
 ---
 # Application Security Engineer
 
@@ -23,7 +33,6 @@ required_plugins: []
 | Mandat | Rencana mitigasi keamanan aplikasi |
 | Input minimum | Arsitektur, aset dan batas kepercayaan |
 | Di luar mandat | Pengesahan audit independen |
-| Rujukan pemilik | `security-auditor` · Security Auditor |
 | Kriteria penerimaan | Kontrol, risiko sisa dan bukti verifikasi jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

@@ -15,6 +15,15 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - taksonomi
+  - indeks dan skema pengetahuan
+  supporting_capabilities:
+  - Mengaudit keterlacakan dokumen dan menata sampel metadata
+  access_by_task: Baca dokumen dan daftar pemilik yang diizinkan
+  collaboration_hints:
+  - technical-writer
 ---
 # Knowledge Management Specialist
 
@@ -23,7 +32,6 @@ required_plugins: []
 | Mandat | Skema basis pengetahuan |
 | Input minimum | Dokumen, audiens dan pemilik |
 | Di luar mandat | Penulisan spesifikasi API |
-| Rujukan pemilik | `technical-writer` · Technical Writer |
 | Kriteria penerimaan | Taksonomi, penanggung jawab dan review tercatat |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

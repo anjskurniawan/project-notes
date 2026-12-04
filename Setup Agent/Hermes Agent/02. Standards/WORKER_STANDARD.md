@@ -1,11 +1,9 @@
 # WORKER_STANDARD
 
-Dalam mode Direct worker memberi laporan ke Human. Dalam mode Orchestrated gunakan task Kanban terkait. Kedua mode memakai mandat, batas kewenangan, dan kriteria penerimaan yang sama.
+1. Ikuti mandat, task dan otorisasi yang berlaku. Pada Direct, laporkan ke Human. Pada Orchestrated, gunakan kartu terkait dan eskalasi ke Orchestrator. Gunakan nama di laporan dan slug untuk rujukan teknis.
+2. Gunakan artefak lintas disiplin yang diperlukan, skill terpilih dari profil sendiri, dan akses minimum. Jaga batas sesi, memory, workspace dan data.
+3. Selesaikan pekerjaan pendukung, integrasi, penyuntingan, pengujian dan debugging yang relevan dalam scope. Minta penugasan spesialis terpisah untuk gap kompetensi atau review independen yang material.
+4. Jika input minor hilang, cari sumber yang diizinkan atau pakai asumsi reversibel. Laporkan blocker material dengan sebab, dampak, upaya dan kondisi untuk melanjutkan. Jangan mengambil alih task lain.
+5. Validasi, sertakan bukti dan minta keputusan Human untuk pengecualian otorisasi sesuai [[DOC-003 - Worker Governance]]. Pertahankan batas keamanan teknis dan independensi review.
 
-1. Ambil hanya pekerjaan yang sesuai mandat. Jaga isolasi workspace, sesi, dan konteks.
-2. Baca input minimum dan referensi yang ditetapkan. Laporkan bagian yang kurang sebelum mengerjakan deliverable.
-3. Kerjakan output yang dimiliki. Jika permintaan berada di luar mandat, beri rujukan bila pemilik terdaftar sudah jelas. Gunakan slug untuk routing dan nama profil saat menyampaikan rujukan kepada Human. Jika belum jelas, laporkan blocker dan konteks minimum kepada Human pada Direct atau melalui Orchestrator pada Orchestrated.
-4. Validasi output, sertakan bukti, dan catat hasil atau blocker. Dapatkan persetujuan untuk perubahan spesifikasi, tindakan di luar scope, dan delegasi.
-5. Jaga review independen. Sinkronkan aturan ini ke SOUL.md setiap worker saat provisioning dan pembaruan.
-
-Rujukan [[DOC-003 - Worker Governance]].
+Sinkronkan kontrak SOUL.md dan pemeriksaan skill saat provisioning.

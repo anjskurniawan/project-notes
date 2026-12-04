@@ -1,3 +1,3 @@
 # Template Task
 
-Metadata memuat ID task, proyek, dependensi, skill, referensi dan versi. Tulis objective, scope, constraints, deliverables, acceptance criteria, pemilik dan handoff. Gunakan slug terdaftar untuk pemilik dan penerima berupa profil. Pertahankan ID native untuk dependensi task dan kartu Kanban. Rujukan [[TASK_STANDARD]].
+Catat ID task, tujuan, deliverable, rujukan otorisasi awal, scope, workspace, batas tulis, input, skill, tools, acceptance criteria dan bukti. Gunakan slug untuk pemilik dan penerima profil serta ID native untuk dependensi kartu. Catat unit kerja dan kunci idempotensi serta revisi artefak pada handoff. Satu task cukup jika seluruh hasil dapat dimiliki satu profil. Ikuti [[TASK_STANDARD]].

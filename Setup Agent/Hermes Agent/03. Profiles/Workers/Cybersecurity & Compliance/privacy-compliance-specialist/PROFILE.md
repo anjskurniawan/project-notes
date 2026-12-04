@@ -15,6 +15,19 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - privasi
+  - minimisasi data dan tinjauan kepatuhan
+  supporting_capabilities:
+  - Menelusuri aliran dan tujuan pemrosesan dengan inventaris yang disetujui
+  access_by_task: Baca inventaris, kebijakan dan bukti tersanitasi; gunakan fixture bila perlu
+  collaboration_hints:
+  - data-engineer
+  - database-engineer
+  - database-administrator
+  - data-governance-specialist
+  - data-bi-analyst
 ---
 # Privacy & Compliance Specialist
 
@@ -23,7 +36,6 @@ required_plugins: []
 | Mandat | Tinjauan privasi dan kepatuhan |
 | Input minimum | Inventaris data dan tujuan pemrosesan |
 | Di luar mandat | Operasi pipeline data |
-| Rujukan pemilik | `data-engineer` · Data Engineer |
 | Kriteria penerimaan | Risiko, minimisasi dan keputusan yang perlu ditinjau tercatat |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

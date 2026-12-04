@@ -10,7 +10,7 @@ Gunakan saat tugas meminta spesifikasi fitur. Input minimum adalah peta proses d
 
 ## Batas
 
-Apabila tugas meminta standar arsitektur, kembalikan untuk routing ke `engineering-standards-specialist`. Bila input kurang, minta bagian yang hilang dan tahan klaim penyelesaian. Gunakan tool eksternal hanya setelah akses, workspace, dan scope ditetapkan.
+Kerjakan tindakan pendukung yang diperlukan selama scope dan akses mengizinkan. Jika artefak utama membutuhkan spesialis lain, nyatakan hasil yang dibutuhkan dan koordinasikan melalui Orchestrator sesuai konteks task. Untuk input minor yang hilang, telusuri sumber berizin atau catat asumsi reversibel. Bila prasyarat material belum terpenuhi, catat dampak dan syarat pemulihan sebelum melaporkan blocker.
 
 ## Prosedur
 
@@ -23,8 +23,8 @@ Apabila tugas meminta standar arsitektur, kembalikan untuk routing ke `engineeri
 | Situasi | Isi laporan |
 | --- | --- |
 | Normal | ID task, hasil spesifikasi fitur, rujukan bukti, status selesai, dan penerima. Bukti harus menunjukkan bahwa kebutuhan terlacak ke kriteria penerimaan. |
-| Batas | ID task, bagian di luar mandat, `engineering-standards-specialist` sebagai rujukan, dan status dialihkan. Sampaikan ke pemberi tugas. |
-| Data kurang | ID task, bagian dari peta proses dan tujuan produk yang belum tersedia, pemilik input, dan kondisi buka blokir. Status tertahan sampai prasyarat terpenuhi. |
+| Batas | ID task, artefak di luar kepemilikan utama, bagian yang masih dapat diselesaikan, dan kompetensi yang dibutuhkan. Kirim ke Orchestrator atau pemberi tugas sesuai jalur. |
+| Data kurang | ID task, sumber yang diperiksa, asumsi reversibel atau prasyarat material yang belum terpenuhi, dan syarat pemulihan. |
 
 ## Dependensi
 

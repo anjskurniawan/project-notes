@@ -15,6 +15,16 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - model prediktif
+  - baseline dan metrik prediksi
+  supporting_capabilities:
+  - Mengaudit kualitas fitur dan menyiapkan pembagian data evaluasi
+  access_by_task: Baca dataset yang diizinkan; lingkungan komputasi dan library ML bila diperlukan
+  collaboration_hints:
+  - ai-engineer
+  - ai-evaluation-safety-engineer
 ---
 # Machine Learning Engineer
 
@@ -23,7 +33,6 @@ required_plugins: []
 | Mandat | Rancangan evaluasi model prediktif |
 | Input minimum | Dataset dan target prediksi |
 | Di luar mandat | Rancangan retrieval agent |
-| Rujukan pemilik | `ai-engineer` · AI Engineer |
 | Kriteria penerimaan | Split data, baseline dan metrik jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

@@ -7,3 +7,5 @@ Lakukan pencarian, audit, adaptasi, validasi, registrasi, dan pemeliharaan. Prot
 Pastikan nama folder paket sama dengan `name` pada front matter SKILL.md. Gunakan nama itu dalam `shared_skills`, registry lokal, [[Skill Registry]], dan `required_skills` pada task yang memerlukannya. Periksa nama ganda pada direktori skill target sebelum deployment.
 
 Rujukan [[DOC-004 - Skill & Context Engineering]].
+
+Untuk discovery, baca nama skill dan metadata pemilik. Muat hanya skill yang diperlukan pada profil penerima. Berbagi artefak dan referensi selektif diperbolehkan dalam scope. Hindari menautkan seluruh direktori skill profil lain atau memindahkan memory antarprofil.

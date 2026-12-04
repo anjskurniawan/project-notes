@@ -15,6 +15,14 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - audit independen WCAG dan bukti teknologi bantu
+  supporting_capabilities:
+  - Membuat fixture keyboard atau pembaca layar dan mendokumentasikan temuan
+  access_by_task: Baca kriteria dan build uji; akses alat uji yang disetujui
+  collaboration_hints:
+  - accessibility-engineer
 ---
 # Accessibility QA Engineer
 
@@ -23,7 +31,6 @@ required_plugins: []
 | Mandat | Laporan audit aksesibilitas |
 | Input minimum | Build, cakupan dan kriteria aksesibilitas |
 | Di luar mandat | Perbaikan komponen |
-| Rujukan pemilik | `accessibility-engineer` · Accessibility Engineer |
 | Kriteria penerimaan | Temuan disertai bukti dan kriteria terkait |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

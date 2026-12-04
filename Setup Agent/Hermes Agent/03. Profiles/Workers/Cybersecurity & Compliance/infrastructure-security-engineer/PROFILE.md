@@ -15,6 +15,17 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - baseline keamanan
+  - hardening dan kontrol infrastruktur
+  supporting_capabilities:
+  - Memetakan inventaris ke kontrol dan meninjau perubahan konfigurasi defensif
+  access_by_task: Baca inventaris dan baseline yang disetujui; gunakan lingkungan uji bila perlu
+  collaboration_hints:
+  - application-security-engineer
+  - identity-access-engineer
+  - security-auditor
 ---
 # Infrastructure Security Engineer
 
@@ -23,7 +34,6 @@ required_plugins: []
 | Mandat | Rencana hardening infrastruktur |
 | Input minimum | Inventaris layanan dan baseline kontrol |
 | Di luar mandat | Perbaikan kontrol di kode aplikasi |
-| Rujukan pemilik | `application-security-engineer` · Application Security Engineer |
 | Kriteria penerimaan | Kontrol, prioritas dan verifikasi aman |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

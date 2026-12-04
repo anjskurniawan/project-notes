@@ -5,6 +5,7 @@ platform_toolsets:
   cli:
     - kanban
 kanban:
-  auto_decompose: false
+  auto_decompose: false  # Orchestrator membentuk rencana dari goal, tanpa auto-triage.
+  auto_subscribe_on_create: true  # Verifikasi wake pada platform gateway pilot.
 skills:
   write_approval: true

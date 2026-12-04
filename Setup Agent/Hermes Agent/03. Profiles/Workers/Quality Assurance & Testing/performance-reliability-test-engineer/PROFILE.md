@@ -15,6 +15,17 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - uji beban
+  - reliabilitas dan benchmark independen
+  supporting_capabilities:
+  - Menyiapkan skenario beban sintetis serta memeriksa baseline
+  access_by_task: Baca SLO dan baseline; runner beban pada lingkungan terisolasi yang diotorisasi
+  collaboration_hints:
+  - performance-engineer
+  - qa-engineer
+  - test-automation-engineer
 ---
 # Performance & Reliability Test Engineer
 
@@ -23,7 +34,6 @@ required_plugins: []
 | Mandat | Laporan benchmark beban |
 | Input minimum | Beban target, lingkungan dan SLO |
 | Di luar mandat | Optimasi kode |
-| Rujukan pemilik | `performance-engineer` · Performance Engineer |
 | Kriteria penerimaan | Baseline, distribusi latensi dan batas uji jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

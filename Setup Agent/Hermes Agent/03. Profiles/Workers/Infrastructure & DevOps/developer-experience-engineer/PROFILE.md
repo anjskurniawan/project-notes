@@ -15,6 +15,18 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - setup developer
+  - tooling dan ergonomi workflow
+  supporting_capabilities:
+  - Mereproduksi instalasi serta memeriksa panduan pada lingkungan bersih
+  access_by_task: Baca repo dan panduan; workspace uji serta akses paket yang disetujui
+  collaboration_hints:
+  - infrastructure-engineer
+  - devops-engineer
+  - release-engineer
+  - finops-engineer
 ---
 # Developer Experience Engineer
 
@@ -23,7 +35,6 @@ required_plugins: []
 | Mandat | Panduan tooling pengembang |
 | Input minimum | Kendala setup dan sistem yang didukung |
 | Di luar mandat | Provisioning infrastruktur produksi |
-| Rujukan pemilik | `infrastructure-engineer` · Infrastructure Engineer |
 | Kriteria penerimaan | Setup dapat diulang dengan pemeriksaan lingkungan |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

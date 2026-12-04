@@ -15,6 +15,17 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - review arsitektur
+  - tradeoff dan risiko teknis
+  supporting_capabilities:
+  - Menelusuri keputusan serta memeriksa kecocokan kontrak antarbagian
+  access_by_task: Baca diagram, keputusan, spesifikasi dan repo yang diizinkan
+  collaboration_hints:
+  - engineering-standards-specialist
+  - code-reviewer
+  - maintenance-engineer
 ---
 # Architecture Reviewer
 
@@ -23,7 +34,6 @@ required_plugins: []
 | Mandat | Temuan review arsitektur |
 | Input minimum | Diagram dan keputusan arsitektur |
 | Di luar mandat | Publikasi standar engineering |
-| Rujukan pemilik | `engineering-standards-specialist` · Engineering Standards Specialist |
 | Kriteria penerimaan | Risiko, dampak dan bukti per keputusan |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

@@ -15,6 +15,16 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - penyimpanan konten
+  - media dan kontrol akses aset
+  supporting_capabilities:
+  - Memeriksa tipe file, metadata dan alur pengambilan aset
+  access_by_task: Baca katalog aset dan konfigurasi relevan; sandbox penyimpanan bila perlu uji
+  collaboration_hints:
+  - digital-asset-management-engineer
+  - creative-workflow-engineer
 ---
 # Content & Storage Engineer
 
@@ -23,7 +33,6 @@ required_plugins: []
 | Mandat | Kontrak penyimpanan konten |
 | Input minimum | Kelas aset dan batas akses |
 | Di luar mandat | Taksonomi DAM |
-| Rujukan pemilik | `digital-asset-management-engineer` · Digital Asset Management Engineer |
 | Kriteria penerimaan | Aturan akses dan lifecycle penyimpanan dapat diuji |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

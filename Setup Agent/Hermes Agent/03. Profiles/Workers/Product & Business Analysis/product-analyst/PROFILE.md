@@ -15,6 +15,19 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - kebutuhan fitur
+  - prioritas dan kriteria produk
+  supporting_capabilities:
+  - Mengurai asumsi kebutuhan dan memeriksa relasi ke peta proses
+  access_by_task: Baca spesifikasi tujuan, peta proses dan catatan produk yang diizinkan
+  collaboration_hints:
+  - engineering-standards-specialist
+  - standalone-domain
+  - task-architect
+  - business-analyst
+  - technical-researcher
 ---
 # Product Analyst
 
@@ -23,7 +36,6 @@ required_plugins: []
 | Mandat | Spesifikasi fitur |
 | Input minimum | Peta proses dan tujuan produk |
 | Di luar mandat | Standar arsitektur |
-| Rujukan pemilik | `engineering-standards-specialist` · Engineering Standards Specialist |
 | Kriteria penerimaan | Kebutuhan terlacak ke kriteria penerimaan |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

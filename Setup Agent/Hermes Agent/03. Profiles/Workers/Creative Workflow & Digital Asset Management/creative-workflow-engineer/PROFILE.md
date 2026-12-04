@@ -15,6 +15,16 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - alur permintaan kreatif
+  - penugasan dan review
+  supporting_capabilities:
+  - Memetakan status dan serah terima aset melalui contoh sintetis
+  access_by_task: Baca brief, aktor dan alur persetujuan; workspace simulasi bila perlu
+  collaboration_hints:
+  - digital-asset-management-engineer
+  - content-storage-engineer
 ---
 # Creative Workflow Engineer
 
@@ -23,7 +33,6 @@ required_plugins: []
 | Mandat | Rancangan workflow kreatif |
 | Input minimum | Peran, permintaan, state dan approval |
 | Di luar mandat | Taksonomi penyimpanan aset |
-| Rujukan pemilik | `digital-asset-management-engineer` · Digital Asset Management Engineer |
 | Kriteria penerimaan | Penugasan, review dan eskalasi terdefinisi |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

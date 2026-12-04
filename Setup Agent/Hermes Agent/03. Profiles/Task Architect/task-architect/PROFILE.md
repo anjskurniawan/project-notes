@@ -22,8 +22,7 @@ required_plugins: []
 | Mandat | Dokumen task dan dependensi |
 | Input minimum | Goal dan spesifikasi proyek |
 | Di luar mandat | Registrasi task Kanban |
-| Rujukan pemilik | `orchestrator` · Orchestrator |
 | Kriteria penerimaan | ID, dependensi dan kriteria penerimaan terdefinisi |
-| Mode | Direct |
+| Mode | Direct atau kontribusi opsional untuk Orchestrator |
 
 Gunakan [SOUL.md](SOUL.md), [SKILL_REGISTRY.md](SKILL_REGISTRY.md), dan [VALIDATION.md](VALIDATION.md).
