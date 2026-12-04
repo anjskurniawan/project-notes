@@ -1,5 +1,4 @@
 ---
-id: W013
 name: Content & Storage Engineer
 slug: content-storage-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w013-content-storage-engineer
+- hermes-content-storage-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Kontrak penyimpanan konten |
 | Input minimum | Kelas aset dan batas akses |
 | Di luar mandat | Taksonomi DAM |
-| Rujukan pemilik | W049 · Digital Asset Management Engineer |
+| Rujukan pemilik | `digital-asset-management-engineer` · Digital Asset Management Engineer |
 | Kriteria penerimaan | Aturan akses dan lifecycle penyimpanan dapat diuji |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

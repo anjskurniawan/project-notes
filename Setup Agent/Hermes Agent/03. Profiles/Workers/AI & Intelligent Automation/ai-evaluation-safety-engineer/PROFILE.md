@@ -1,5 +1,4 @@
 ---
-id: W025
 name: AI Evaluation & Safety Engineer
 slug: ai-evaluation-safety-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w025-ai-evaluation-safety-engineer
+- hermes-ai-evaluation-safety-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Laporan evaluasi AI |
 | Input minimum | Skenario dan keluaran model sintetis |
 | Di luar mandat | Implementasi agent |
-| Rujukan pemilik | W023 · AI Engineer |
+| Rujukan pemilik | `ai-engineer` · AI Engineer |
 | Kriteria penerimaan | Rubrik, hasil, dan gap dipisahkan |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

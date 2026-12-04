@@ -1,5 +1,4 @@
 ---
-id: W010
 name: Identity & Access Engineer
 slug: identity-access-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w010-identity-access-engineer
+- hermes-identity-access-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Matriks identitas dan izin |
 | Input minimum | Role, objek dan aksi |
 | Di luar mandat | Logika bisnis umum |
-| Rujukan pemilik | W009 · Backend Engineer |
+| Rujukan pemilik | `backend-engineer` · Backend Engineer |
 | Kriteria penerimaan | Akses negatif dan kepemilikan tercakup |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

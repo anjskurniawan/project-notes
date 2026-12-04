@@ -1,5 +1,4 @@
 ---
-id: W027
 name: Test Automation Engineer
 slug: test-automation-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w027-test-automation-engineer
+- hermes-test-automation-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Spesifikasi suite otomatis |
 | Input minimum | Kontrak dan fixture uji |
 | Di luar mandat | Penerimaan eksploratif manual |
-| Rujukan pemilik | W026 · QA Engineer |
+| Rujukan pemilik | `qa-engineer` · QA Engineer |
 | Kriteria penerimaan | Assertion deterministik dan cleanup jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

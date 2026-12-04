@@ -1,5 +1,4 @@
 ---
-id: P002
 name: Standalone Domain
 slug: standalone-domain
 type: standalone
@@ -11,7 +10,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- p002-standalone-domain
+- hermes-standalone-domain
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -23,7 +22,7 @@ required_plugins: []
 | Mandat | Spesifikasi solusi domain |
 | Input minimum | Tujuan, ruang lingkup dan batas domain |
 | Di luar mandat | Registrasi tugas dan penjadwalan |
-| Rujukan pemilik | P004 · Orchestrator |
+| Rujukan pemilik | `orchestrator` · Orchestrator |
 | Kriteria penerimaan | Pilihan, asumsi dan keputusan terbuka jelas |
 | Mode | Direct |
 

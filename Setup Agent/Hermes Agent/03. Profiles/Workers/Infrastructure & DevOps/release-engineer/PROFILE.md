@@ -1,5 +1,4 @@
 ---
-id: W040
 name: Release Engineer
 slug: release-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w040-release-engineer
+- hermes-release-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Checklist rilis dan rollback |
 | Input minimum | Artefak build dan hasil QA |
 | Di luar mandat | Perubahan pipeline CI/CD |
-| Rujukan pemilik | W038 · DevOps Engineer |
+| Rujukan pemilik | `devops-engineer` · DevOps Engineer |
 | Kriteria penerimaan | Go/no-go dan bukti rollback diketahui |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

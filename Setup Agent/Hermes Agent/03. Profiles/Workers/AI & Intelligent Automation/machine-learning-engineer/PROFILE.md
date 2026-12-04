@@ -1,5 +1,4 @@
 ---
-id: W024
 name: Machine Learning Engineer
 slug: machine-learning-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w024-machine-learning-engineer
+- hermes-machine-learning-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Rancangan evaluasi model prediktif |
 | Input minimum | Dataset dan target prediksi |
 | Di luar mandat | Rancangan retrieval agent |
-| Rujukan pemilik | W023 · AI Engineer |
+| Rujukan pemilik | `ai-engineer` · AI Engineer |
 | Kriteria penerimaan | Split data, baseline dan metrik jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

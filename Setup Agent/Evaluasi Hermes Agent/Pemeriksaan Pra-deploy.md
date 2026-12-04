@@ -1,5 +1,7 @@
 # Pemeriksaan Pra-deploy
 
+> **Catatan historis.** Baris P001 dan pertimbangan memasang blueprint ke profil bawaan sudah tidak berlaku. Gunakan [preflight aktif](../Hermes%20Agent/PROVISIONING.md) untuk profil bernama. Lihat [batas arsitektur terkini](../Hermes%20Agent/01.%20Architecture/DOC-001%20-%20Technical%20Notes.md#batas-ekosistem).
+
 Acuan target adalah Hermes **v0.23.4**, commit checkout lokal \`8fc0374447313e276f6b9a2764bfc750190c966a\`. Ini pemeriksaan sumber dan file. Profil runtime tidak diluncurkan.
 
 | Komponen | Pemeriksaan terhadap sumber versi target | Keputusan |

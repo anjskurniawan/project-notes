@@ -1,5 +1,4 @@
 ---
-id: W015
 name: UI Engineer
 slug: ui-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w015-ui-engineer
+- hermes-ui-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Implementasi UI sesuai desain |
 | Input minimum | Frame sumber dan pemetaan komponen |
 | Di luar mandat | Perubahan library lintas produk |
-| Rujukan pemilik | W016 · Design System Engineer |
+| Rujukan pemilik | `design-system-engineer` · Design System Engineer |
 | Kriteria penerimaan | Implementasi sejalan dengan layout dan state desain |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

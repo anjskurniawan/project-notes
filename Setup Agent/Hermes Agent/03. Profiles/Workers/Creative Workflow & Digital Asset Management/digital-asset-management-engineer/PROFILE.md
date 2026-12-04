@@ -1,5 +1,4 @@
 ---
-id: W049
 name: Digital Asset Management Engineer
 slug: digital-asset-management-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w049-digital-asset-management-engineer
+- hermes-digital-asset-management-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Spesifikasi siklus aset digital |
 | Input minimum | Kelas aset dan kebutuhan metadata |
 | Di luar mandat | Workflow permintaan kreatif |
-| Rujukan pemilik | W050 · Creative Workflow Engineer |
+| Rujukan pemilik | `creative-workflow-engineer` · Creative Workflow Engineer |
 | Kriteria penerimaan | Versi, metadata dan distribusi didefinisikan |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

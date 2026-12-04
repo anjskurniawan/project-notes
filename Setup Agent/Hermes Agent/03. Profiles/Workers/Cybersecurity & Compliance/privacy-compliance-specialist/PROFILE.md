@@ -1,5 +1,4 @@
 ---
-id: W037
 name: Privacy & Compliance Specialist
 slug: privacy-compliance-specialist
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w037-privacy-compliance-specialist
+- hermes-privacy-compliance-specialist
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Tinjauan privasi dan kepatuhan |
 | Input minimum | Inventaris data dan tujuan pemrosesan |
 | Di luar mandat | Operasi pipeline data |
-| Rujukan pemilik | W020 · Data Engineer |
+| Rujukan pemilik | `data-engineer` · Data Engineer |
 | Kriteria penerimaan | Risiko, minimisasi dan keputusan yang perlu ditinjau tercatat |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

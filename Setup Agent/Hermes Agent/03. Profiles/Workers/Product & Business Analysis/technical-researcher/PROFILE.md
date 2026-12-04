@@ -1,5 +1,4 @@
 ---
-id: W003
 name: Technical Researcher
 slug: technical-researcher
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w003-technical-researcher
+- hermes-technical-researcher
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Matriks kelayakan |
 | Input minimum | Pertanyaan dan batas evaluasi |
 | Di luar mandat | Keputusan strategi produk |
-| Rujukan pemilik | W002 · Product Analyst |
+| Rujukan pemilik | `product-analyst` · Product Analyst |
 | Kriteria penerimaan | Asumsi, bukti, dan keterbatasan terpisah |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

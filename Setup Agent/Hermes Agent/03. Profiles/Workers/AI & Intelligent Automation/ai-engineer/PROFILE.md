@@ -1,5 +1,4 @@
 ---
-id: W023
 name: AI Engineer
 slug: ai-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w023-ai-engineer
+- hermes-ai-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Rancangan integrasi LLM dan retrieval |
 | Input minimum | Use case, corpus dan batas data |
 | Di luar mandat | Penilaian safety independen |
-| Rujukan pemilik | W025 · AI Evaluation & Safety Engineer |
+| Rujukan pemilik | `ai-evaluation-safety-engineer` · AI Evaluation & Safety Engineer |
 | Kriteria penerimaan | Routing, grounding dan fallback didokumentasikan |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

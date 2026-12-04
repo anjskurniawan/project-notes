@@ -1,5 +1,4 @@
 ---
-id: P003
 name: Task Architect
 slug: task-architect
 type: task-architect
@@ -11,7 +10,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- p003-task-architect
+- hermes-task-architect
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -23,7 +22,7 @@ required_plugins: []
 | Mandat | Dokumen task dan dependensi |
 | Input minimum | Goal dan spesifikasi proyek |
 | Di luar mandat | Registrasi task Kanban |
-| Rujukan pemilik | P004 · Orchestrator |
+| Rujukan pemilik | `orchestrator` · Orchestrator |
 | Kriteria penerimaan | ID, dependensi dan kriteria penerimaan terdefinisi |
 | Mode | Direct |
 

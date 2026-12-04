@@ -2,6 +2,6 @@
 
 | Skill | Versi | Kelas | Pemicu |
 | --- | --- | --- | --- |
-| [w023-ai-engineer](../../../../04.%20Shared%20Resources/Skills/Adapted/w023-ai-engineer/SKILL.md) | 1.0 draft | Managed | Rancangan integrasi LLM dan retrieval |
+| [hermes-ai-engineer](../../../../04.%20Shared%20Resources/Skills/Adapted/hermes-ai-engineer/SKILL.md) | 1.0 draft | Managed | Rancangan integrasi LLM dan retrieval |
 
 Salinan referensi upstream dipisahkan dari versi adaptasi. Lihat PROVENANCE.md di folder skill. Pemasangan tool dan skill runtime menunggu keputusan deploy.

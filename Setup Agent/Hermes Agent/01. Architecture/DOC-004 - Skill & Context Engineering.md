@@ -15,7 +15,7 @@ Versi acuan 2.0 · Compendium hlm. 14–20 · Usulan standar internal
 
 Urutan pencarian yang diusulkan adalah fitur native Hermes, sumber vendor resmi, proyek open source, komunitas, lalu pengembangan internal. Proses kurasi mengikuti penemuan → audit kualitas, keamanan, lisensi, dan kompatibilitas → adaptasi → validasi → registrasi → pemeliharaan.
 
-Katalog skill menyimpan ID, nama, kategori, deskripsi, sumber, versi, lisensi, dependensi, profil yang kompatibel, kelas governance, dan status validasi. Gunakan `SKILL.md` sebagai instruksi utama. `references/`, `scripts/`, dan `assets/` menyimpan komponen pendukung sesuai kebutuhan.
+Katalog skill menyimpan nama skill, kategori, deskripsi, sumber, versi, lisensi, dependensi, slug profil yang kompatibel, kelas governance, dan status validasi. Paket adaptasi yang sekarang terdaftar memakai nama `hermes-<slug-profil>`. Gunakan `SKILL.md` sebagai instruksi utama. `references/`, `scripts/`, dan `assets/` menyimpan komponen pendukung sesuai kebutuhan.
 
 ## Kanal penemuan resource
 
@@ -48,7 +48,7 @@ Pilih referensi sesuai kebutuhan task, muat bertahap, lalu lepaskan konteks yang
 | Managed | Usulan agent melalui review dan validasi | Task decomposition, metodologi UI/UX, migrasi database |
 | Adaptive | Agent dapat memperbarui dalam batas yang telah disetujui | Teknik debugging dan troubleshooting tool |
 
-Alur pembaruan memakai versi disetujui → eksekusi → pembelajaran → usulan revisi → review → validasi → persetujuan sesuai kelas → pembaruan versi. Pertahankan versi sebelumnya supaya bisa dipulihkan. Simpan prosedur yang bisa digunakan kembali, dengan kewenangan tetap dikendalikan oleh mandat profil. Keluarkan kredensial dan informasi sensitif dari konten skill.
+Alur pembaruan memakai versi disetujui → eksekusi → pembelajaran → usulan revisi → review → validasi → persetujuan sesuai kelas → pembaruan versi. Pertahankan versi sebelumnya supaya bisa dipulihkan. Simpan prosedur yang bisa digunakan kembali, dengan kewenangan tetap dikendalikan oleh mandat profil. Saat pemilik skill dikeluarkan dari scope, periksa registry global, registry profil, dan dependensi transitif. Keluarkan paket adaptasi dari katalog aktif hanya jika semua konsumen aktif sudah teridentifikasi dan tidak ada yang memerlukannya. Keluarkan kredensial dan informasi sensitif dari konten skill.
 
 ## Analisis dan validasi
 

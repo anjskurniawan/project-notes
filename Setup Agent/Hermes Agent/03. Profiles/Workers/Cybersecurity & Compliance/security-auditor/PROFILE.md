@@ -1,5 +1,4 @@
 ---
-id: W036
 name: Security Auditor
 slug: security-auditor
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w036-security-auditor
+- hermes-security-auditor
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Laporan audit keamanan defensif |
 | Input minimum | Scope tertulis dan bukti kontrol |
 | Di luar mandat | Perubahan kontrol atau eksploitasi |
-| Rujukan pemilik | W034 · Application Security Engineer |
+| Rujukan pemilik | `application-security-engineer` · Application Security Engineer |
 | Kriteria penerimaan | Temuan berbasis bukti dan batas pengujian jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

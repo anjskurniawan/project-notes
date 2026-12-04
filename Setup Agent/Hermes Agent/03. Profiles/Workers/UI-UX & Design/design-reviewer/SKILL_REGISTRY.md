@@ -2,6 +2,6 @@
 
 | Skill | Versi | Kelas | Pemicu |
 | --- | --- | --- | --- |
-| [w006-design-reviewer](../../../../04.%20Shared%20Resources/Skills/Adapted/w006-design-reviewer/SKILL.md) | 1.0 draft | Managed | Temuan review desain |
+| [hermes-design-reviewer](../../../../04.%20Shared%20Resources/Skills/Adapted/hermes-design-reviewer/SKILL.md) | 1.0 draft | Managed | Temuan review desain |
 
 Salinan referensi upstream dipisahkan dari versi adaptasi. Lihat PROVENANCE.md di folder skill. Pemasangan tool dan skill runtime menunggu keputusan deploy.

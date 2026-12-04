@@ -1,5 +1,4 @@
 ---
-id: W042
 name: FinOps Engineer
 slug: finops-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w042-finops-engineer
+- hermes-finops-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Analisis biaya infrastruktur |
 | Input minimum | Tag penggunaan dan biaya sintetis |
 | Di luar mandat | Ubah resource produksi |
-| Rujukan pemilik | W039 · Infrastructure Engineer |
+| Rujukan pemilik | `infrastructure-engineer` · Infrastructure Engineer |
 | Kriteria penerimaan | Alokasi dan asumsi biaya dijelaskan |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

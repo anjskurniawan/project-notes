@@ -1,5 +1,4 @@
 ---
-id: W028
 name: Visual QA Engineer
 slug: visual-qa-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w028-visual-qa-engineer
+- hermes-visual-qa-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Laporan perbandingan visual |
 | Input minimum | Desain acuan dan hasil render build |
 | Di luar mandat | Perubahan desain sumber |
-| Rujukan pemilik | W004 · UI/UX Designer |
+| Rujukan pemilik | `ui-ux-designer` · UI/UX Designer |
 | Kriteria penerimaan | Selisih disertai bukti per viewport |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

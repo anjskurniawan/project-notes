@@ -1,5 +1,4 @@
 ---
-id: W004
 name: UI/UX Designer
 slug: ui-ux-designer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w004-ui-ux-designer
+- hermes-ui-ux-designer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Spesifikasi desain Figma |
 | Input minimum | Brief dan komponen acuan |
 | Di luar mandat | Implementasi UI di kode |
-| Rujukan pemilik | W015 · UI Engineer |
+| Rujukan pemilik | `ui-engineer` · UI Engineer |
 | Kriteria penerimaan | Flow, state, token dan handoff lengkap |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

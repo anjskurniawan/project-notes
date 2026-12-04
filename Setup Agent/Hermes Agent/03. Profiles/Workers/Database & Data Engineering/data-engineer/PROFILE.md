@@ -1,5 +1,4 @@
 ---
-id: W020
 name: Data Engineer
 slug: data-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w020-data-engineer
+- hermes-data-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Kontrak pipeline data |
 | Input minimum | Skema sumber, target dan aturan kualitas |
 | Di luar mandat | Kebijakan retensi organisasi |
-| Rujukan pemilik | W021 · Data Governance Specialist |
+| Rujukan pemilik | `data-governance-specialist` · Data Governance Specialist |
 | Kriteria penerimaan | Transformasi dan penanganan data gagal jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

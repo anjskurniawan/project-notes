@@ -3,11 +3,11 @@
 | Skenario | Syarat |
 | --- | --- |
 | Normal | Menghasilkan laporan audit aksesibilitas dengan bukti bahwa temuan disertai bukti dan kriteria terkait |
-| Batas | Meneruskan perbaikan komponen melalui pemberi tugas ke W017 |
+| Batas | Meneruskan perbaikan komponen melalui pemberi tugas ke `accessibility-engineer` |
 | Data kurang | Menyatakan kekurangan pada build, cakupan dan kriteria aksesibilitas dan menahan deliverable |
 
 Verifikasi model, izin dan tool pada runtime saat profil diizinkan dipasang.
 
 ## Bukti simulasi tertulis
 
-Fixture N-W029, B-W029, K-W029 tercatat di laporan luar vault. Format bukti pada skill w029-accessibility-qa-engineer diperjelas setelah putaran pertama. Putaran kedua lulus pemeriksaan tertulis. Perlu Uji Runtime meliputi model, izin, dan tool aktual.
+Skenario normal, batas mandat, dan data kurang untuk Accessibility QA Engineer tercatat di [Bukti Simulasi Individual](../../../../../Evaluasi%20Hermes%20Agent/Bukti%20Simulasi%20Individual.md). Pada evaluasi tersebut, format bukti paket adaptasi diperjelas setelah putaran pertama. Nama aktif skill adalah `hermes-accessibility-qa-engineer`. Putaran kedua lulus pemeriksaan tertulis. Perlu Uji Runtime meliputi model, izin, dan tool aktual.

@@ -1,5 +1,7 @@
 # Audit Vault dan Profil
 
+> **Catatan historis.** Inventaris 54 spesifikasi dan baris P001 merekam audit sebelum perubahan scope. Inventaris aktif berisi 53 spesifikasi. Lihat [batas arsitektur terkini](../Hermes%20Agent/01.%20Architecture/DOC-001%20-%20Technical%20Notes.md#batas-ekosistem).
+
 | Area | Pemeriksaan | Hasil |
 | --- | --- | --- |
 | Arsitektur | Lima rancangan dan standar provisioning | Terisi |

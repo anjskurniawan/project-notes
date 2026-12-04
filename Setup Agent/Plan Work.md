@@ -173,3 +173,15 @@ Buat folder baru `Setup Agent/Paket Review Hermes Agent/`, sejajar dengan `Herme
 - Simpan rangkuman dalam Markdown agar dapat diperbarui. Hasilkan satu PDF bernama `Paket Review Hermes Agent.pdf` dari rangkuman tersebut.
 - Buat PDF dapat dipahami tanpa membuka vault. Sertakan tujuan review, kriteria penilaian, rujukan sumber yang dapat ditelusuri, dan pertanyaan terbuka untuk reviewer.
 - Periksa isi, keterbacaan tabel, dan halaman PDF. Keluarkan kredensial dan data sensitif dari paket yang akan dibagikan.
+
+### 11 · Keluarkan profil default bawaan dari scope blueprint
+
+**Status** · Selesai pada blueprint, validasi runtime tetap terpisah
+
+Keluarkan spesifikasi Default dan skill adaptasinya. Pertahankan laporan evaluasi awal sebagai bukti historis. Gunakan [batas arsitektur](Hermes%20Agent/01.%20Architecture/DOC-001%20-%20Technical%20Notes.md#batas-ekosistem), [provisioning](Hermes%20Agent/PROVISIONING.md), dan [skenario regresi](Hermes%20Agent/05.%20Validation/Benchmarks/Metode%20Simulasi.md#regresi-scope-dan-routing) yang telah direvisi.
+
+### 12 · Gunakan nama dan slug sebagai identitas profil
+
+**Status** · Selesai pada blueprint, validasi runtime tetap terpisah
+
+Gunakan nama untuk komunikasi dan slug kanonis untuk rujukan teknis. Selaraskan 53 spesifikasi, 53 skill adaptasi, registry, kontrak handoff dan panduan provisioning. Pertahankan identifier operasional dan bukti lama. Lihat [standar profil](Hermes%20Agent/02.%20Standards/PROFILE_STANDARD.md) dan [pemeriksaan identitas](Hermes%20Agent/05.%20Validation/Benchmarks/Metode%20Simulasi.md#identitas-dan-resolusi-skill).

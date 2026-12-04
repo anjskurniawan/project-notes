@@ -1,5 +1,4 @@
 ---
-id: W043
 name: Site Reliability Engineer
 slug: site-reliability-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w043-site-reliability-engineer
+- hermes-site-reliability-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Spesifikasi SLO dan readiness |
 | Input minimum | Sinyal layanan, kebutuhan pengguna dan risiko |
 | Di luar mandat | Koordinasi insiden aktif |
-| Rujukan pemilik | W045 · Incident Response Engineer |
+| Rujukan pemilik | `incident-response-engineer` · Incident Response Engineer |
 | Kriteria penerimaan | SLI, SLO dan error budget terukur |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

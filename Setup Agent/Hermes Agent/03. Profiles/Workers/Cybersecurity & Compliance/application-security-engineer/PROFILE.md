@@ -1,5 +1,4 @@
 ---
-id: W034
 name: Application Security Engineer
 slug: application-security-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w034-application-security-engineer
+- hermes-application-security-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Rencana mitigasi keamanan aplikasi |
 | Input minimum | Arsitektur, aset dan batas kepercayaan |
 | Di luar mandat | Pengesahan audit independen |
-| Rujukan pemilik | W036 · Security Auditor |
+| Rujukan pemilik | `security-auditor` · Security Auditor |
 | Kriteria penerimaan | Kontrol, risiko sisa dan bukti verifikasi jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

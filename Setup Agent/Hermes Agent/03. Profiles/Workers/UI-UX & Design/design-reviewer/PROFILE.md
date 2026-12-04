@@ -1,5 +1,4 @@
 ---
-id: W006
 name: Design Reviewer
 slug: design-reviewer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w006-design-reviewer
+- hermes-design-reviewer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Temuan review desain |
 | Input minimum | Frame desain dan kriteria |
 | Di luar mandat | Perubahan desain sumber |
-| Rujukan pemilik | W004 · UI/UX Designer |
+| Rujukan pemilik | `ui-ux-designer` · UI/UX Designer |
 | Kriteria penerimaan | Temuan berlokasi, diprioritaskan, dan dapat diuji |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

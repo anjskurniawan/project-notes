@@ -1,5 +1,4 @@
 ---
-id: W019
 name: Database Administrator
 slug: database-administrator
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w019-database-administrator
+- hermes-database-administrator
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Runbook operasional basis data |
 | Input minimum | Engine, backup dan indikator kesehatan |
 | Di luar mandat | Rancangan schema aplikasi |
-| Rujukan pemilik | W018 · Database Engineer |
+| Rujukan pemilik | `database-engineer` · Database Engineer |
 | Kriteria penerimaan | Bukti backup, restore dan integritas dapat dicek |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

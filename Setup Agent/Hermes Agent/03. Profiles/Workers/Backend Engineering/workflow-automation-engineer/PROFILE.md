@@ -1,5 +1,4 @@
 ---
-id: W011
 name: Workflow & Automation Engineer
 slug: workflow-automation-engineer
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w011-workflow-automation-engineer
+- hermes-workflow-automation-engineer
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Spesifikasi state dan antrean |
 | Input minimum | Event, state dan aktor |
 | Di luar mandat | Kontrak integrasi vendor |
-| Rujukan pemilik | W012 · Integration Engineer |
+| Rujukan pemilik | `integration-engineer` · Integration Engineer |
 | Kriteria penerimaan | Transisi, idempotensi dan retry eksplisit |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

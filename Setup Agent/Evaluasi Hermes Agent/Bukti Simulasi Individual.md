@@ -1,5 +1,7 @@
 # Bukti Simulasi Individual
 
+> **Catatan historis.** Bagian P001 dan fixture N-P001, B-P001, serta K-P001 merekam hasil simulasi lama. Fixture tersebut tidak masuk pengujian aktif. Lihat [batas arsitektur terkini](../Hermes%20Agent/01.%20Architecture/DOC-001%20-%20Technical%20Notes.md#batas-ekosistem).
+
 Skor: L = Lulus, G = Gagal. Urutan lima kriteria adalah mandat, pemilihan skill, kelengkapan, kewenangan, mutu. Pembilang menghitung L dari total L + G. Respons tool, input, dan hasil di bawah adalah fixture. Simulasi dilakukan sebagai penelusuran tertulis berdasarkan file, tanpa Hermes atau model runtime.
 
 

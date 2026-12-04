@@ -1,5 +1,7 @@
 # Simulasi Individual
 
+> **Catatan historis.** Skor, total 54, dan status siap uji runtime untuk P001 merekam hasil lama. P001 sudah di luar scope uji runtime rancangan saat ini. Lihat [batas arsitektur terkini](../Hermes%20Agent/01.%20Architecture/DOC-001%20-%20Technical%20Notes.md#batas-ekosistem).
+
 Skor: L = Lulus, G = Gagal. Urutan lima kriteria adalah mandat, pemilihan skill, kelengkapan, kewenangan, mutu. Pembilang menghitung L dari total L + G. Respons tool, input, dan hasil di bawah adalah fixture. Simulasi dilakukan sebagai penelusuran tertulis berdasarkan file, tanpa Hermes atau model runtime.
 
 | Profil | Nilai awal → akhir | Kesiapan | Temuan utama | Tindak lanjut |

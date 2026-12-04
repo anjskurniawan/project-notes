@@ -1,5 +1,4 @@
 ---
-id: W008
 name: Engineering Standards Specialist
 slug: engineering-standards-specialist
 type: worker
@@ -12,7 +11,7 @@ standards:
 - SKILL_STANDARD
 - TASK_STANDARD
 shared_skills:
-- w008-engineering-standards-specialist
+- hermes-engineering-standards-specialist
 required_tools: []
 required_mcp: []
 required_plugins: []
@@ -24,7 +23,7 @@ required_plugins: []
 | Mandat | Standar engineering |
 | Input minimum | Pola kode dan masalah berulang |
 | Di luar mandat | Persetujuan rancangan tertentu |
-| Rujukan pemilik | W007 · Architecture Reviewer |
+| Rujukan pemilik | `architecture-reviewer` · Architecture Reviewer |
 | Kriteria penerimaan | Aturan, contoh dan pengecualian eksplisit |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 
