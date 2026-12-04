@@ -15,6 +15,18 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - pipeline CI/CD
+  - build dan gate
+  supporting_capabilities:
+  - Memeriksa artefak build serta menguji pipeline dengan fixture atau runner lokal
+  access_by_task: Baca repo dan konfigurasi CI; lingkungan nonproduksi untuk uji
+  collaboration_hints:
+  - release-engineer
+  - infrastructure-engineer
+  - developer-experience-engineer
+  - finops-engineer
 ---
 # DevOps Engineer
 
@@ -23,7 +35,6 @@ required_plugins: []
 | Mandat | Rancangan pipeline CI/CD |
 | Input minimum | Repo, target build dan gate |
 | Di luar mandat | Keputusan rilis |
-| Rujukan pemilik | `release-engineer` · Release Engineer |
 | Kriteria penerimaan | Build, gate dan rollback pipeline jelas |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

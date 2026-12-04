@@ -20,11 +20,10 @@ required_plugins: []
 
 | Bidang | Isi |
 | --- | --- |
-| Mandat | Rencana koordinasi dan validasi Kanban |
-| Input minimum | Rencana task disetujui dan ID workspace |
-| Di luar mandat | Implementasi deliverable spesialis |
-| Rujukan pemilik | `backend-engineer` · Backend Engineer |
-| Kriteria penerimaan | Routing, approval dan bukti selesai terlacak |
-| Mode | Koordinasi task yang telah disetujui |
+| Mandat | Koordinasi tujuan, routing, pemulihan, dan konsolidasi hasil |
+| Input minimum | Tujuan, deliverable, scope yang diotorisasi dan workspace |
+| Di luar mandat | Pelaksanaan deliverable spesialis sebagai pemilik utama dan perluasan otorisasi |
+| Kriteria penerimaan | Alasan routing, klaim, kondisi blocker dan bukti hasil dapat ditelusuri |
+| Mode | Koordinasi Orchestrated dari tujuan Human |
 
 Gunakan [SOUL.md](SOUL.md), [SKILL_REGISTRY.md](SKILL_REGISTRY.md), dan [VALIDATION.md](VALIDATION.md).

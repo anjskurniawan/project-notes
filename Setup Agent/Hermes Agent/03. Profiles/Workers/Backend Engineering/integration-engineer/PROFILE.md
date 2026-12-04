@@ -15,6 +15,18 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - kontrak vendor
+  - webhook dan antarmuka eksternal
+  supporting_capabilities:
+  - Memeriksa mapping data dan menyiapkan stub kesalahan vendor
+  access_by_task: Baca kontrak atau dokumentasi vendor; gunakan sandbox jika perlu panggilan nyata
+  collaboration_hints:
+  - workflow-automation-engineer
+  - backend-engineer
+  - identity-access-engineer
+  - frontend-engineer
 ---
 # Integration Engineer
 
@@ -23,7 +35,6 @@ required_plugins: []
 | Mandat | Kontrak integrasi |
 | Input minimum | Skema vendor dan skenario kegagalan |
 | Di luar mandat | Siklus approval internal |
-| Rujukan pemilik | `workflow-automation-engineer` · Workflow & Automation Engineer |
 | Kriteria penerimaan | Timeout, retry dan respons gagal tercakup |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

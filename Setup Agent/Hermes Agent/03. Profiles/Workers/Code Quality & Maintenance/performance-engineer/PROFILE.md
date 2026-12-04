@@ -15,6 +15,17 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - profiling
+  - diagnosis bottleneck dan optimasi
+  supporting_capabilities:
+  - Membuat repro lokal serta membandingkan profil sebelum dan sesudah
+  access_by_task: Baca baseline dan repo; profiler atau runner lokal jika diperlukan
+  collaboration_hints:
+  - performance-reliability-test-engineer
+  - qa-engineer
+  - test-automation-engineer
 ---
 # Performance Engineer
 
@@ -23,7 +34,6 @@ required_plugins: []
 | Mandat | Diagnosis dan rencana optimasi |
 | Input minimum | Profiling dan baseline |
 | Di luar mandat | Validasi benchmark independen |
-| Rujukan pemilik | `performance-reliability-test-engineer` · Performance & Reliability Test Engineer |
 | Kriteria penerimaan | Bottleneck ditopang pengukuran |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

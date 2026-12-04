@@ -58,3 +58,7 @@ Alur pembaruan memakai versi disetujui → eksekusi → pembelajaran → usulan 
 - Uji kualitas dengan task representatif sebelum dan sesudah revisi skill. Periksa perubahan mandat, konflik instruksi, informasi yang keliru, penambahan konteks berlebihan, dan regresi hasil.
 
 Terkait [[DOC-001 - Technical Notes]] dan [[DOC-003 - Worker Governance]].
+
+## Discovery dengan konteks terbatas
+
+Orchestrator membaca [[Profile Registry]], metadata kandidat dan nama pada [[Skill Registry]]. Worker memuat prosedur yang diperlukan oleh task. Handoff membawa artefak, revisi dan bukti minimum. Isolasi memory, sesi dan direktori skill per profil. Persetujuan perubahan skill Protected tetap berlaku. Penggunaan skill yang telah disetujui mengikuti otorisasi task.

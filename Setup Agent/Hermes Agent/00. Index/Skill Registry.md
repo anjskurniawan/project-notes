@@ -1,6 +1,6 @@
 # Skill Registry
 
-[[Verifikasi Skill Figma & UI-UX]] memuat 123 kandidat eksternal. Tabel berikut memuat 53 skill adaptasi untuk spesifikasi yang terdaftar di [[Profile Registry]].
+[[Verifikasi Skill Figma & UI-UX]] memuat 123 kandidat eksternal. Tabel berikut memuat 53 skill adaptasi untuk spesifikasi yang terdaftar di [[Profile Registry]]. Gunakan nama dan pemilik untuk discovery. Orchestrator memuat prosedur koordinasinya sendiri dan meneruskan kebutuhan skill yang sah kepada worker.
 
 | Skill | Slug profil | Spesifikasi | Versi dan kelas |
 | --- | --- | --- | --- |

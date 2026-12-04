@@ -15,6 +15,17 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - riset opsi teknologi dan matriks kelayakan
+  supporting_capabilities:
+  - Menyusun benchmark kecil atau membandingkan kontrak vendor yang relevan
+  access_by_task: Baca sumber publik atau dokumen berizin; lingkungan lokal bila uji diperlukan
+  collaboration_hints:
+  - product-analyst
+  - standalone-domain
+  - task-architect
+  - business-analyst
 ---
 # Technical Researcher
 
@@ -23,7 +34,6 @@ required_plugins: []
 | Mandat | Matriks kelayakan |
 | Input minimum | Pertanyaan dan batas evaluasi |
 | Di luar mandat | Keputusan strategi produk |
-| Rujukan pemilik | `product-analyst` · Product Analyst |
 | Kriteria penerimaan | Asumsi, bukti, dan keterbatasan terpisah |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

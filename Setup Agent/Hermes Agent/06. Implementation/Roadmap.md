@@ -2,9 +2,9 @@
 
 | Tahap | Hasil |
 | --- | --- |
-| Fondasi | 53 spesifikasi aktif dengan nama tampilan dan slug kanonis yang stabil serta pemisahan profil default bawaan |
-| Kurasi | 53 skill adaptasi dengan nama paket yang konsisten dan slug pemilik tercatat di [[Skill Registry]] |
-| Simulasi | Pemeriksaan individual dan lintas profil dengan fixture, termasuk regresi Direct, Orchestrated, dan target provisioning |
-| Pra-deploy | Pilih profil bernama dan versi Hermes target. Periksa dependensi, autentikasi, izin, isolasi path dan resource, serta rollback. |
-| Review | Gunakan blueprint dan hasil validasi terbaru. Rangkuman dan PDF evaluasi sebelumnya menjadi bukti historis. |
-| Deploy | Tahap terpisah untuk profil bernama setelah preflight, validasi runtime yang diperlukan, dan persetujuan Human |
+| Blueprint | 53 spesifikasi semantik, 50 worker, discovery berbasis metadata, otorisasi awal dan recovery bertahap |
+| Verifikasi sumber | Dokumentasi, sumber dan temuan Hermes target pada [[DOC-005 - Provisioning Standard]] |
+| Pra-deploy | Target bernama dan board terisolasi. Buktikan status model, autentikasi, toolset, skill, workspace dan permission per profil. |
+| Pilot setelah izin | Mulai dengan satu task, lalu graf paralel/sekuensial, review dan fault injection di dekat batas operasional. Uji wake, retry, reassignment, replan, konsolidasi dan regresi profil default. |
+| Keputusan kompatibilitas | Tutup gap yang ditemukan dengan konfigurasi atau permukaan native yang paling kecil. Jika perlu, rancang adaptor sempit setelah gap terbukti. |
+| Deployment | Perluas kandidat siap secara bertahap setelah acceptance criteria runtime di [[Metode Simulasi]] lulus. Pertahankan rollback dan bukti. |

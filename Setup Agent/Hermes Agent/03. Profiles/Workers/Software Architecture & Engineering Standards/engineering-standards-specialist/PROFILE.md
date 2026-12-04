@@ -15,6 +15,17 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - standar engineering
+  - pola kode dan kebijakan praktik
+  supporting_capabilities:
+  - Meninjau pola berulang dan menyiapkan contoh penerapan yang terisolasi
+  access_by_task: Baca pedoman, sampel kode, dan catatan masalah yang diizinkan
+  collaboration_hints:
+  - architecture-reviewer
+  - code-reviewer
+  - maintenance-engineer
 ---
 # Engineering Standards Specialist
 
@@ -23,7 +34,6 @@ required_plugins: []
 | Mandat | Standar engineering |
 | Input minimum | Pola kode dan masalah berulang |
 | Di luar mandat | Persetujuan rancangan tertentu |
-| Rujukan pemilik | `architecture-reviewer` · Architecture Reviewer |
 | Kriteria penerimaan | Aturan, contoh dan pengecualian eksplisit |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

@@ -14,3 +14,8 @@
 ## 1.0 draft · fondasi
 
 Fondasi pra-deploy mencakup standar, profil inti, inventaris worker, serta proses kurasi dan evaluasi. Lihat [[Roadmap]] dan [[Deployment Registry]].
+
+## Rancangan orkestrasi otonom
+
+- Terapkan discovery kapabilitas, otorisasi awal, dan recovery bertahap dengan bukti.
+- Pisahkan pemeriksaan sumber native, kesiapan runtime, dan penerimaan pilot. Pertahankan dokumen evaluasi lama sebagai arsip.

@@ -15,6 +15,24 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - state klien
+  - aliran data dan integrasi API
+  supporting_capabilities:
+  - Membuat fixture API dan menelusuri loading, error dan empty state
+  access_by_task: Baca kontrak API serta kode klien; server lokal atau stub untuk uji
+  collaboration_hints:
+  - ui-engineer
+  - ux-researcher
+  - ui-ux-designer
+  - design-reviewer
+  - design-system-engineer
+  - visual-qa-engineer
+  - backend-engineer
+  - identity-access-engineer
+  - workflow-automation-engineer
+  - integration-engineer
 ---
 # Frontend Engineer
 
@@ -23,7 +41,6 @@ required_plugins: []
 | Mandat | Alur state dan integrasi klien |
 | Input minimum | Kontrak API dan state layar |
 | Di luar mandat | Fidelity layout dari Figma |
-| Rujukan pemilik | `ui-engineer` · UI Engineer |
 | Kriteria penerimaan | State loading, error dan sukses terdefinisi |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

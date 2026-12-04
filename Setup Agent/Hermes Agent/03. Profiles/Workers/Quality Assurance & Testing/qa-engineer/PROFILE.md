@@ -15,6 +15,17 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - uji fungsional
+  - eksplorasi dan triase
+  supporting_capabilities:
+  - Menyiapkan fixture, menelusuri perbedaan dan mereproduksi masalah
+  access_by_task: Baca kriteria penerimaan dan build uji; runner lokal bila diperlukan
+  collaboration_hints:
+  - test-automation-engineer
+  - performance-reliability-test-engineer
+  - performance-engineer
 ---
 # QA Engineer
 
@@ -23,7 +34,6 @@ required_plugins: []
 | Mandat | Temuan uji fungsi |
 | Input minimum | Acceptance criteria dan fixture |
 | Di luar mandat | Pembuatan suite otomatis |
-| Rujukan pemilik | `test-automation-engineer` · Test Automation Engineer |
 | Kriteria penerimaan | Langkah, hasil aktual dan harapan tercatat |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

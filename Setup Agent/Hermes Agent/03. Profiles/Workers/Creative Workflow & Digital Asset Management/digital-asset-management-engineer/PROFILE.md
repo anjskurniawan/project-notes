@@ -15,6 +15,17 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - siklus aset
+  - metadata
+  - versi dan hak pakai
+  supporting_capabilities:
+  - Menguji taksonomi dengan contoh aset dan memetakan handoff kreatif
+  access_by_task: Baca katalog dan metadata yang diizinkan; sandbox DAM bila perlu uji
+  collaboration_hints:
+  - creative-workflow-engineer
+  - content-storage-engineer
 ---
 # Digital Asset Management Engineer
 
@@ -23,7 +34,6 @@ required_plugins: []
 | Mandat | Spesifikasi siklus aset digital |
 | Input minimum | Kelas aset dan kebutuhan metadata |
 | Di luar mandat | Workflow permintaan kreatif |
-| Rujukan pemilik | `creative-workflow-engineer` · Creative Workflow Engineer |
 | Kriteria penerimaan | Versi, metadata dan distribusi didefinisikan |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

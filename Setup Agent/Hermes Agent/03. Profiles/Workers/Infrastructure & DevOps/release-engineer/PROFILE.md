@@ -15,6 +15,18 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - checklist rilis
+  - koordinasi penerimaan dan rollback
+  supporting_capabilities:
+  - Memeriksa bukti QA, keterlacakan artefak dan langkah pemulihan
+  access_by_task: Baca artefak build, status QA dan catatan rilis yang diizinkan
+  collaboration_hints:
+  - devops-engineer
+  - infrastructure-engineer
+  - developer-experience-engineer
+  - finops-engineer
 ---
 # Release Engineer
 
@@ -23,7 +35,6 @@ required_plugins: []
 | Mandat | Checklist rilis dan rollback |
 | Input minimum | Artefak build dan hasil QA |
 | Di luar mandat | Perubahan pipeline CI/CD |
-| Rujukan pemilik | `devops-engineer` · DevOps Engineer |
 | Kriteria penerimaan | Go/no-go dan bukti rollback diketahui |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

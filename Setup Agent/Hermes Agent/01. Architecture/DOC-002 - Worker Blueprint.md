@@ -149,3 +149,5 @@ Design System Designer dan Design Handoff Specialist berada dalam kompetensi UI/
 - Inventaris Figma/UI/UX pada [[Verifikasi Skill Figma & UI-UX]] dapat dipakai untuk menilai kompetensi tiap peran secara umum. Hubungkan kandidat ke peran setelah mandat dan dependensi jelas.
 
 Terkait [[DOC-001 - Technical Notes]] dan [[DOC-003 - Worker Governance]].
+
+Inventaris ini menjelaskan fokus spesialisasi. Untuk routing, gunakan metadata spesifikasi yang ditautkan [[Profile Registry]] dan periksa kesiapan runtime. Pembagian kerja desain di atas berlaku ketika artefaknya dibutuhkan. Satu task yang dapat diselesaikan worker siap tanpa handoff tetap memakai satu worker.

@@ -1,6 +1,22 @@
 # Profile Registry
 
-Cakupan aktif mencakup 53 spesifikasi, yaitu 2 profil inti, 1 template Standalone, dan 50 calon worker. Kolom Slug memuat identitas teknis kanonis. Kolom Profil memuat nama tampilan dan tautan ke spesifikasi. Lihat [[DOC-001 - Technical Notes]].
+Cakupan mencakup 53 spesifikasi, yaitu 2 profil inti, 1 template Standalone, dan 50 calon worker. Gunakan tabel ini untuk navigasi. PROFILE.md yang ditautkan menjadi sumber keputusan routing.
+
+## Cara membaca kapabilitas
+
+| Kebutuhan | Sumber pada PROFILE.md |
+| --- | --- |
+| Identitas, domain dan spesialisasi | `name`, `slug`, `domain` dan `Mandat` |
+| Kapabilitas utama dan hasil | `Mandat` dan kriteria penerimaan |
+| Kapabilitas pendukung dan sinyal | `routing.supporting_capabilities` dan `routing.signals` |
+| Skill, tool dan akses | `shared_skills`, `required_tools`, `required_mcp`, `required_plugins` dan `routing.access_by_task`. Daftar kosong berarti tidak ada prasyarat spesifik yang berlaku bagi seluruh task profil. |
+| Input, batas dan kolaborasi | `Input minimum`, `Di luar mandat` dan `routing.collaboration_hints` |
+
+Periksa [[Deployment Registry]] untuk bukti kesiapan per lingkungan dan [[DOC-003 - Worker Governance]] untuk keputusan penugasan. Orchestrator membaca metadata, tanpa memuat prosedur atau memory seluruh worker.
+
+Saat menambah, menghapus atau memperbarui worker, ubah spesifikasinya dan baris indeks terkait. Gunakan slug aktif sebagai saringan petunjuk kolaborasi. Profil lain tidak harus diperbarui agar routing tetap berfungsi.
+
+## Indeks profil
 
 | Slug | Profil | Jenis | Deliverable utama |
 | --- | --- | --- | --- |
@@ -56,4 +72,4 @@ Cakupan aktif mencakup 53 spesifikasi, yaitu 2 profil inti, 1 template Standalon
 | `creative-workflow-engineer` | [Creative Workflow Engineer](../03.%20Profiles/Workers/Creative%20Workflow%20%26%20Digital%20Asset%20Management/creative-workflow-engineer/PROFILE.md) | Calon worker | Rancangan workflow kreatif |
 | `standalone-domain` | [Standalone Domain](../03.%20Profiles/Standalone/%5Bprofile-name%5D/PROFILE.md) | Template | Spesifikasi solusi domain |
 | `task-architect` | [Task Architect](../03.%20Profiles/Task%20Architect/task-architect/PROFILE.md) | Inti | Dokumen task dan dependensi |
-| `orchestrator` | [Orchestrator](../03.%20Profiles/Orchestrator/orchestrator/PROFILE.md) | Inti | Rencana koordinasi dan validasi Kanban |
+| `orchestrator` | [Orchestrator](../03.%20Profiles/Orchestrator/orchestrator/PROFILE.md) | Inti | Koordinasi tujuan, recovery dan hasil terkonsolidasi |

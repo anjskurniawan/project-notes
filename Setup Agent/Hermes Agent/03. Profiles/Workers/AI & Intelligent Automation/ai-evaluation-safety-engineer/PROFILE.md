@@ -15,6 +15,16 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - evaluasi model
+  - dataset evaluasi dan guardrail
+  supporting_capabilities:
+  - Menyusun rubrik dan mengelompokkan kegagalan dari keluaran sintetis
+  access_by_task: Baca fixture dan keluaran yang diizinkan; runner evaluasi terisolasi bila diperlukan
+  collaboration_hints:
+  - ai-engineer
+  - machine-learning-engineer
 ---
 # AI Evaluation & Safety Engineer
 
@@ -23,7 +33,6 @@ required_plugins: []
 | Mandat | Laporan evaluasi AI |
 | Input minimum | Skenario dan keluaran model sintetis |
 | Di luar mandat | Implementasi agent |
-| Rujukan pemilik | `ai-engineer` · AI Engineer |
 | Kriteria penerimaan | Rubrik, hasil, dan gap dipisahkan |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

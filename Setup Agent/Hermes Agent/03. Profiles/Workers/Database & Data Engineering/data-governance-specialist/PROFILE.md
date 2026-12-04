@@ -15,6 +15,19 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - kepemilikan data
+  - retensi dan lifecycle
+  supporting_capabilities:
+  - Memetakan lineage dan mendokumentasikan keputusan kebijakan
+  access_by_task: Baca inventaris dan aturan data; gunakan catatan yang boleh diakses
+  collaboration_hints:
+  - privacy-compliance-specialist
+  - database-engineer
+  - database-administrator
+  - data-engineer
+  - data-bi-analyst
 ---
 # Data Governance Specialist
 
@@ -23,7 +36,6 @@ required_plugins: []
 | Mandat | Kebijakan tata kelola data |
 | Input minimum | Inventaris data dan kepemilikan |
 | Di luar mandat | Kesimpulan kepatuhan privasi |
-| Rujukan pemilik | `privacy-compliance-specialist` · Privacy & Compliance Specialist |
 | Kriteria penerimaan | Klasifikasi, retensi dan pemilik tercatat |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

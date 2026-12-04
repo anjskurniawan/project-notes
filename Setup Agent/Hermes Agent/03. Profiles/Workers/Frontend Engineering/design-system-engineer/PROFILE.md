@@ -15,6 +15,20 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - token
+  - komponen reusable dan dokumentasi library
+  supporting_capabilities:
+  - Memeriksa konsistensi state, nomenklatur dan pemetaan desain ke kode
+  access_by_task: Baca token dan kontrak komponen; runner komponen bila diperlukan
+  collaboration_hints:
+  - ui-engineer
+  - ux-researcher
+  - ui-ux-designer
+  - design-reviewer
+  - frontend-engineer
+  - visual-qa-engineer
 ---
 # Design System Engineer
 
@@ -23,7 +37,6 @@ required_plugins: []
 | Mandat | Spesifikasi library komponen dan token |
 | Input minimum | Token serta kebutuhan komponen bersama |
 | Di luar mandat | Implementasi layar spesifik |
-| Rujukan pemilik | `ui-engineer` · UI Engineer |
 | Kriteria penerimaan | Token dan API komponen reusable tercatat |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

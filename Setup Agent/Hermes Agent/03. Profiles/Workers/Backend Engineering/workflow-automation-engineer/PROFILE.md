@@ -15,6 +15,19 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - state transisi
+  - event
+  - antrean dan aturan otomasi
+  supporting_capabilities:
+  - Menelusuri kegagalan transisi dan memvalidasi fixture antrean
+  access_by_task: Baca model alur dan event; runner atau antrean uji bila diperlukan
+  collaboration_hints:
+  - integration-engineer
+  - backend-engineer
+  - identity-access-engineer
+  - frontend-engineer
 ---
 # Workflow & Automation Engineer
 
@@ -23,7 +36,6 @@ required_plugins: []
 | Mandat | Spesifikasi state dan antrean |
 | Input minimum | Event, state dan aktor |
 | Di luar mandat | Kontrak integrasi vendor |
-| Rujukan pemilik | `integration-engineer` · Integration Engineer |
 | Kriteria penerimaan | Transisi, idempotensi dan retry eksplisit |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

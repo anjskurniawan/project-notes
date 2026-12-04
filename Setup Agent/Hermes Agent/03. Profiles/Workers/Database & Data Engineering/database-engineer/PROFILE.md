@@ -15,6 +15,19 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - skema
+  - integritas dan migrasi basis data
+  supporting_capabilities:
+  - Memeriksa query dan memvalidasi migrasi pada data fixture
+  access_by_task: Baca model data; database lokal atau sandbox untuk uji migrasi
+  collaboration_hints:
+  - database-administrator
+  - data-engineer
+  - data-governance-specialist
+  - data-bi-analyst
+  - privacy-compliance-specialist
 ---
 # Database Engineer
 
@@ -23,7 +36,6 @@ required_plugins: []
 | Mandat | Rancangan schema dan migrasi |
 | Input minimum | Model data dan batas integritas |
 | Di luar mandat | Eksekusi restore operasional |
-| Rujukan pemilik | `database-administrator` · Database Administrator |
 | Kriteria penerimaan | Kunci, rollback dan rekonsiliasi tercatat |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

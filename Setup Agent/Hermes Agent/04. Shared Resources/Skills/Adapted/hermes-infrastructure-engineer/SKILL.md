@@ -11,7 +11,7 @@ Gunakan saat tugas meminta spesifikasi provisioning infrastruktur. Input minimum
 
 ## Batas
 
-Apabila tugas meminta jadwal rilis produk, kembalikan untuk routing ke `release-engineer`. Bila input kurang, minta bagian yang hilang dan tahan klaim penyelesaian. Gunakan tool eksternal hanya setelah akses, workspace, dan scope ditetapkan.
+Kerjakan tindakan pendukung yang diperlukan selama scope dan akses mengizinkan. Jika artefak utama membutuhkan spesialis lain, nyatakan hasil yang dibutuhkan dan koordinasikan melalui Orchestrator sesuai konteks task. Untuk input minor yang hilang, telusuri sumber berizin atau catat asumsi reversibel. Bila prasyarat material belum terpenuhi, catat dampak dan syarat pemulihan sebelum melaporkan blocker.
 
 ## Prosedur
 
@@ -24,8 +24,8 @@ Apabila tugas meminta jadwal rilis produk, kembalikan untuk routing ke `release-
 | Situasi | Isi laporan |
 | --- | --- |
 | Normal | ID task, hasil spesifikasi provisioning infrastruktur, rujukan bukti, status selesai, dan penerima. Bukti harus menunjukkan bahwa resource, akses dan rollback terdefinisi. |
-| Batas | ID task, bagian di luar mandat, `release-engineer` sebagai rujukan, dan status dialihkan. Sampaikan ke pemberi tugas. |
-| Data kurang | ID task, bagian dari topologi, kapasitas dan kebutuhan jaringan yang belum tersedia, pemilik input, dan kondisi buka blokir. Status tertahan sampai prasyarat terpenuhi. |
+| Batas | ID task, artefak di luar kepemilikan utama, bagian yang masih dapat diselesaikan, dan kompetensi yang dibutuhkan. Kirim ke Orchestrator atau pemberi tugas sesuai jalur. |
+| Data kurang | ID task, sumber yang diperiksa, asumsi reversibel atau prasyarat material yang belum terpenuhi, dan syarat pemulihan. |
 
 ## Dependensi
 

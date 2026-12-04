@@ -15,6 +15,14 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - implementasi aksesibilitas dan perbaikan komponen
+  supporting_capabilities:
+  - Memeriksa semantik, keyboard dan state di bagian yang dikerjakan
+  access_by_task: Baca elemen dan temuan; build lokal dan alat cek aksesibilitas bila diperlukan
+  collaboration_hints:
+  - accessibility-qa-engineer
 ---
 # Accessibility Engineer
 
@@ -23,7 +31,6 @@ required_plugins: []
 | Mandat | Spesifikasi implementasi aksesibilitas |
 | Input minimum | Temuan aksesibilitas dan elemen terdampak |
 | Di luar mandat | Audit independen WCAG |
-| Rujukan pemilik | `accessibility-qa-engineer` · Accessibility QA Engineer |
 | Kriteria penerimaan | Semantik, fokus dan keyboard tercakup |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

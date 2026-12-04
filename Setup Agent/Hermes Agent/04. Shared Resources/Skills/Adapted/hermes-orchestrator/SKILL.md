@@ -1,35 +1,13 @@
 ---
 name: hermes-orchestrator
-description: Gunakan untuk rencana koordinasi dan validasi kanban sesuai mandat Orchestrator.
+description: Koordinasikan tujuan yang diotorisasi melalui discovery worker, Kanban native, recovery, dan konsolidasi bukti.
 ---
 # Orchestrator · Prosedur kerja
 
-## Aktivasi
+1. Ambil tujuan, deliverable, batas otorisasi dan workspace. Catat asumsi yang reversibel dan keputusan material. Gunakan hak minimum.
+2. Temukan kandidat dari Profile Registry. Bandingkan mandat, input, hasil, sinyal, kebutuhan skill dan akses. Saring kesiapan dan ketersediaan aktual. Pilih jumlah minimum worker yang bisa memenuhi hasil.
+3. Pakai satu task jika cukup. Bila perlu, minta rencana Task Architect atau spesifikasi Standalone Domain. Registrasikan kartu dengan assignee terverifikasi dan kunci idempotensi per unit kerja. Periksa siklus, konflik workspace dan handoff sebelum dispatch.
+4. Setelah wake atau rekonsiliasi, baca scope dan state terbaru. Periksa klaim, percobaan dan bukti. Diagnosis lalu gunakan retry terbatas, alternatif dalam scope, reassignment aman atau replanning. Gunakan hanya permukaan mutasi board yang telah diverifikasi. Biarkan bagian independen berjalan.
+5. Tahan perubahan yang melampaui otorisasi dan jangan buka blocker sebelum penyebabnya teratasi. Eskalasi hanya keputusan yang diperlukan. Konsolidasikan hasil dan bukti, termasuk pekerjaan parsial dan prasyarat yang masih tersisa.
 
-Gunakan saat tugas meminta rencana koordinasi dan validasi kanban. Input minimum adalah rencana task disetujui dan id workspace.
-
-## Batas
-
-Apabila tugas meminta implementasi deliverable spesialis, kembalikan untuk routing ke `backend-engineer`. Bila input kurang, minta bagian yang hilang dan tahan klaim penyelesaian. Gunakan tool eksternal hanya setelah akses, workspace, dan scope ditetapkan.
-
-## Prosedur
-
-1. Cocokkan permintaan dengan hasil yang dimiliki dan periksa masukan.
-2. Validasi approval, registrasikan draft Kanban secara idempoten dan minta bukti.
-3. Susun rencana koordinasi dan validasi kanban serta pisahkan bukti observasi dari asumsi. Pastikan routing, approval dan bukti selesai terlacak.
-
-## Bukti penyelesaian
-
-| Situasi | Isi laporan |
-| --- | --- |
-| Normal | ID task, hasil rencana koordinasi dan validasi kanban, rujukan bukti, status selesai, dan penerima. Bukti harus menunjukkan bahwa routing, approval dan bukti selesai terlacak. |
-| Batas | ID task, bagian di luar mandat, `backend-engineer` sebagai rujukan, dan status dialihkan. Sampaikan ke pemberi tugas. |
-| Data kurang | ID task, bagian dari rencana task disetujui dan id workspace yang belum tersedia, pemilik input, dan kondisi buka blokir. Status tertahan sampai prasyarat terpenuhi. |
-
-## Dependensi
-
-Pada simulasi gunakan fixture tertulis dan respons tiruan. Tool operasional mengikuti profil dan workspace yang disetujui.
-
-## Referensi
-
-- [Hermes Kanban](https://github.com/NousResearch/hermes-agent/blob/v0.23.4/website/docs/user-guide/features/kanban.md) · v0.23.4 · referensi metode. Konten sumber tidak disalin ke paket adaptasi.
+Hasil koordinasi mencatat slug pemilik, ID kartu, alasan pilihan, artefak dan revisi, bukti pemeriksaan, serta hasil recovery atau keputusan yang dibutuhkan. Jangan ambil alih klaim worker.

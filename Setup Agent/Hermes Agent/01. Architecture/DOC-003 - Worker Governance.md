@@ -1,38 +1,34 @@
 # DOC-003 · Universal Worker Governance
 
-Versi acuan 1.0 · Compendium hlm. 13 · Usulan standar internal
+## Otorisasi sekali per tujuan
 
-## Mode kerja
+Human menetapkan tujuan, hasil, workspace, tindakan dan resource yang boleh digunakan, batas biaya atau waktu yang relevan, serta pengecualian. Orchestrator mencatat ruang lingkup di catatan goal yang dapat dibaca kembali. Bawa konteks dan wewenang minimum yang diperlukan pada tiap task. Otorisasi awal tetap berlaku pada retry dan replan sepanjang scope dan batasnya sama.
 
-| Mode | Pemberi tugas | Tempat laporan |
-| --- | --- | --- |
-| Direct | Human | Langsung kepada Human |
-| Orchestrated | Orchestrator melalui Kanban | Task Kanban terkait |
+Dalam scope tersebut, Orchestrator dapat memecah, membuat dan menugaskan task, memilih atau mengganti worker, mengelola dependensi, mendelegasikan, menyunting file yang diizinkan, menguji, debugging, memulihkan, menata ulang rencana, serta mereview dan memvalidasi hasil. Worker dapat mengambil tindakan pendukung yang relevan. Minta keputusan Human untuk tindakan berisiko tinggi, destruktif, di luar scope, pengeluaran finansial, perubahan akses, pengungkapan data sensitif, dan perubahan production yang belum diotorisasi.
 
-Gunakan mode yang tercatat pada spesifikasi profil. Jika worker mendukung kedua mode, gunakan mandat yang sama dan sesuaikan penerima laporan dengan asal tugas.
+Suatu tindakan harus lolos empat batas, yaitu mandat agent, scope yang diotorisasi, permission teknis yang tersedia, dan pembatasan keamanan runtime. Pertahankan prompt dan guard teknis yang diwajibkan. Jika akses ditolak, gunakan alternatif yang sah atau laporkan kebutuhan akses dengan dampaknya.
 
-Pilih pemilik berdasarkan mandat di [[Profile Registry]]. Gunakan slug saat menyampaikan rujukan teknis antarprofil dan nama profil pada laporan untuk Human. Pada Direct, berikan rujukan dan bukti kepada Human bila pemilik lain jelas. Jika belum jelas, minta Human mengklarifikasi tujuan atau menentukan pemilik. Pada Orchestrated, catat blocker dan bukti di kartu terkait untuk Orchestrator. Orchestrator memeriksa pemilik berdasarkan rencana yang disetujui, menahan dependensi jika pemilik belum jelas, dan meminta keputusan Human jika perlu mengubah rencana.
+## Spesialisasi dan kolaborasi
 
-## Aturan worker
+Spesialisasi menetapkan fokus dan pemilik hasil. Worker boleh membaca artefak lintas disiplin serta melakukan integrasi dan pekerjaan pendukung yang proporsional. Review independen tetap terpisah ketika diperlukan. Pertukarkan artefak, revisi dan bukti minimum. Setiap profil memakai memory, sesi, dan skill terpilih miliknya.
 
-- Kerjakan tugas dalam spesialisasi, scope, dan kewenangan yang diberikan. Gunakan konteks yang relevan dan jaga pemisahan antarproyek.
-- Validasi hasil terhadap acceptance criteria, sertakan bukti penyelesaian, dan laporkan kendala kepada pemberi tugas.
-- Minta persetujuan untuk perubahan spesifikasi. Jaga tugas aktif milik pihak lain dan delegasikan hanya jika berwenang.
-- Pertimbangkan keamanan dan efisiensi penggunaan resource selama eksekusi.
+Pada Direct, worker melaporkan hasil ke Human. Pada Orchestrated, worker memakai kartu terkait dan meneruskan kebutuhan lintas kartu ke Orchestrator. Ia tidak mengambil alih klaim atau penugasan worker lain.
 
-## Penempatan aturan
+## Penemuan dan routing
 
-| Lokasi | Isi |
-| --- | --- |
-| `WORKER_STANDARD.md` | Sumber bersama untuk provisioning dan pembaruan aturan worker |
-| `SOUL.md` | Identitas, mandat, mode kerja, dan salinan aturan bersama |
-| `skills/` | Kompetensi dan prosedur |
-| `AGENTS.md` | Aturan spesifik proyek atau workspace |
+1. Identifikasi deliverable, masukan, verifikasi, dan akses yang diperlukan.
+2. Telusuri seluruh domain yang mungkin relevan. Gunakan fokus dan sinyal untuk menyaring, lalu bedakan kandidat berdekatan melalui kepemilikan hasil, kualitas bukti dan review independen. Relasi kolaborasi membantu pencarian jika artefaknya benar-benar dibutuhkan.
+3. Saring dengan kesiapan aktual terhadap model, autentikasi, toolset, skill, izin, workspace dan kapasitas yang diminta. Periksa kembali bukti yang lama atau belum diketahui sebelum melepas task. Template Standalone hanya menjadi kandidat eksekusi setelah ada instans yang siap.
+4. Pilih satu pemilik per artefak. Tambahkan worker hanya jika ada gap atau review independen yang diperlukan. Catat alasan singkat. Gunakan assignee eksplisit dan kunci idempotensi stabil untuk unit kerja logis yang sama.
+5. Gunakan dependency untuk artefak nyata. Cek siklus sebelum setiap perubahan graf. Pekerjaan paralel memerlukan workspace terisolasi atau batas tulis yang tidak beririsan.
 
-## Analisis dan validasi
+## Pemulihan bertahap
 
-- Sinkronisasi dari `WORKER_STANDARD.md` ke `SOUL.md` perlu langkah yang dapat diperiksa. Jika aturan master berubah, cek selisih aturan pada setiap profil yang terdampak. Kemampuan menyertakan file secara otomatis melalui `SOUL.md` belum dibuktikan.
-- Uji profil yang sama dalam mode Direct dan Orchestrated. Coba tugas di luar scope, kendala saat eksekusi, dan serah terima hasil. Periksa pihak penerima laporan, penanda task, dan apakah bukti yang sama dapat ditelusuri.
-- Aturan perilaku dalam profil perlu didukung batas akses pada runtime. Periksa apakah worker hanya bisa mengakses workspace dan tool yang diizinkan.
+1. Baca status terbaru, klaim, riwayat percobaan, log yang diizinkan dan artefak. Bedakan penundaan normal, kegagalan sementara, kekurangan material, kegagalan permanen dan penolakan akses.
+2. Beri dispatcher kesempatan menjalankan retry atau reclaim native. Usulan pilot adalah maksimal tiga percobaan eksekusi per unit kerja logis, termasuk spawn ulang dan pergantian worker. Hitung dari riwayat native dan buktikan enforcement sebelum pilot dinyatakan siap. Jangan retry buta untuk autentikasi, izin atau input wajib yang belum tersedia.
+3. Gunakan alternatif yang sudah diotorisasi. Perbaiki fixture, pakai sumber berizin atau metode yang setara. Untuk input minor, lanjutkan dengan asumsi reversibel bila aman.
+4. Jika perlu, reassign ke kandidat yang siap setelah klaim lama aman. Saat pemecahan mengubah unit kerja, catat kartu pengganti dan pastikan kartu lama tidak ikut berjalan.
+5. Sesuaikan graf dan lanjutkan task independen. Kartu pendukung yang membuka blocker mencantumkan ID kartu terdampak sebagai konteks dan tidak menggantung pada kartu tersebut.
+6. Buka blocker sesudah penyebabnya terbukti teratasi. Minta keputusan Human bila opsi aman habis atau otorisasi tambahan diperlukan. Laporkan dampak, bukti, upaya dan keputusan yang diperlukan dalam satu eskalasi.
 
-Terkait [[DOC-001 - Technical Notes]] dan [[DOC-004 - Skill & Context Engineering]].
+Setiap wake membaca keadaan terbaru. Event dapat berulang, terlambat atau tidak berubah menjadi turn. Gunakan satu jalur penulis per goal, operasi idempoten dan pemeriksaan klaim. Pertahankan bukti penerimaan sebelum menetapkan selesai. Lihat batas native di [[DOC-005 - Provisioning Standard]].

@@ -15,6 +15,21 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - implementasi layar
+  - layout
+  - interaksi dan motion
+  supporting_capabilities:
+  - Memeriksa fidelity, token dan state komponen yang digunakan
+  access_by_task: Baca frame acuan dan repo UI; akses build lokal dan preview bila diperlukan
+  collaboration_hints:
+  - design-system-engineer
+  - ux-researcher
+  - ui-ux-designer
+  - design-reviewer
+  - frontend-engineer
+  - visual-qa-engineer
 ---
 # UI Engineer
 
@@ -23,7 +38,6 @@ required_plugins: []
 | Mandat | Implementasi UI sesuai desain |
 | Input minimum | Frame sumber dan pemetaan komponen |
 | Di luar mandat | Perubahan library lintas produk |
-| Rujukan pemilik | `design-system-engineer` · Design System Engineer |
 | Kriteria penerimaan | Implementasi sejalan dengan layout dan state desain |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 

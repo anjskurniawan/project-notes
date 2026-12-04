@@ -15,6 +15,18 @@ shared_skills:
 required_tools: []
 required_mcp: []
 required_plugins: []
+routing:
+  signals:
+  - telemetry
+  - dashboard
+  - tracing dan alert
+  supporting_capabilities:
+  - Memeriksa label dan validasi route alert memakai sinyal sintetis
+  access_by_task: Baca alur layanan dan sampel telemetry; lingkungan observabilitas uji bila perlu
+  collaboration_hints:
+  - incident-response-engineer
+  - site-reliability-engineer
+  - disaster-recovery-engineer
 ---
 # Observability Engineer
 
@@ -23,7 +35,6 @@ required_plugins: []
 | Mandat | Rancangan telemetry dan alert |
 | Input minimum | Alur layanan dan kebutuhan diagnosis |
 | Di luar mandat | Kepemilikan respons insiden |
-| Rujukan pemilik | `incident-response-engineer` · Incident Response Engineer |
 | Kriteria penerimaan | Sinyal, label dan routing alert terdefinisi |
 | Mode | Direct atau Orchestrated, sesuai jalur penugasan |
 
