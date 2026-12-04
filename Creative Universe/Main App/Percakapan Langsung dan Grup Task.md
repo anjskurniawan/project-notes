@@ -2,98 +2,39 @@
 
 [[Main App]]
 
-Messages adalah fitur Main App untuk percakapan langsung, grup task ODCS, dan percakapan tiket. Izin berasal dari jenis percakapan dan objek yang ditautkan.
+Messages menyediakan percakapan langsung dan menampilkan percakapan yang sudah dibuat oleh Help and Support atau modul kerja. Izin dibaca dari jenis percakapan, keanggotaan, status akun, dan konteks sumbernya.
 
-## Jenis percakapan
+## Percakapan dan wewenang
 
-| Jenis | Peserta | Siklus |
+| Jenis | Buka dan kirim | Histori |
 | --- | --- | --- |
-| Percakapan langsung | Dua akun dengan pasangan peran yang diizinkan | Dibuka melalui Messages. Aturan mengakhiri atau mengarsipkan percakapan langsung belum ditetapkan. |
-| Grup task ODCS Design | Pengorder Kerja dan Designer yang ditugaskan mengirim pesan. Admin, Manajer, dan SPV Design mengawasi dengan akses baca. | Grup terbuka saat Designer mulai mengerjakan task dan tersedia melalui riwayat task setelah selesai. |
+| Langsung | Anggota Creative atau Admin dapat membuka chat dengan pasangan peran yang diizinkan. User non-Creative hanya membalas chat yang dibuka untuknya. Pasangan yang berlaku adalah Creative–User, Admin–User, Creative–Creative, dan Admin–Creative. Manajer dan SPV termasuk Creative. | Satu percakapan per pasangan akun. Peserta yang masih berhak dapat membaca histori. Jika peran berubah sehingga pasangan tidak lagi sah, chat menjadi baca-saja bagi peserta yang masih berhak. |
+| Tiket biasa | Percakapan dibuat saat tiket diambil. Pengirimnya adalah pelapor dan satu penanggung jawab aktif. | Pengalihan mengganti petugas pada chat yang sama. Tiket selesai menjadi baca-saja. Admin dapat membuka ulang tiket dan percakapan yang sama. Lihat [[Help and Support]]. |
+| Grup kerja | Modul pemilik menentukan kapan grup dibuka, siapa yang mengirim, dan siapa yang hanya membaca. Design memakai aturan grup yang telah dicatat pada alur Design. | Modul sumber menentukan akses setelah pengalihan, penyelesaian, dan pembukaan ulang. Messages mengikuti izin itu saat membuka chat, pesan, atau lampiran. |
 
-## Hak akses
+Jika pasangan yang sama membuka chat bersamaan, keduanya memperoleh percakapan yang sama. Form chat baru hanya menawarkan akun yang boleh dihubungi. Informasi kontak pribadi tetap mengikuti [[Peran dan Hak Akses]].
 
-Pasangan yang dicatat adalah **Creative–User**, **Admin–User**, **Creative–Creative**, dan **Admin–Creative**. User di sini merujuk pada akun di luar Creative. Percakapan langsung antar-User luar Creative tidak diizinkan.
+## Kotak masuk dan pengiriman
 
-User luar Creative hanya boleh membalas percakapan langsung yang dibuka untuknya. Untuk Messages, Admin manajerial berarti Admin, Manajer, dan SPV. Peserta yang berhak dapat membaca, mengirim, serta mengunduh sesuai aturan percakapan. Batas memulai chat tetap diperiksa menurut peran.
+- Daftar percakapan diurutkan berdasarkan aktivitas terbaru. Sediakan pencarian lawan bicara atau judul percakapan, indikator pesan belum dibaca, dan tampilan Arsip. Riwayat dimuat bertahap.
+- Pengguna dapat membisukan dan mengarsipkan percakapan langsung untuk dirinya. Arsip menyembunyikan percakapan dari kotak masuk pribadi. Pesan baru yang sah memunculkannya kembali. Senyap menahan popup. Pesan dan notifikasinya tetap tercatat.
+- Tampilkan status **Mengirim**, **Terkirim**, atau **Gagal**. Satu ID pengiriman dipakai ulang untuk upaya yang sama. Backend menyimpan pesan sebelum mengirim sinyal. Kegagalan sinyal tidak mengubah status pesan yang sudah tersimpan.
+- Backend menyimpan posisi terakhir yang sudah dibaca per peserta. Membuka thread atau menerima sinyal tidak menandai pesan yang belum berhasil dimuat. Badge Messages menghitung pesan yang belum dibaca. Badge Notifikasi mengikuti penerimanya sendiri.
+- Saat menerima sinyal atau tersambung kembali, muat pembaruan dari backend. Jaga draft di composer jika respons simpan gagal. Status terkirim baru muncul setelah server mengonfirmasi.
 
-## Alur yang diusulkan
+## Lampiran dan tautan
 
-1. **Percakapan langsung.** Pengguna memilih lawan bicara. Sistem memeriksa hak memulai sebelum membuka atau membuat percakapan.
-2. **Grup task.** Untuk ODCS Design, grup dibuka saat Creative Designer mulai mengerjakan task. Pengorder Kerja dan Designer yang ditugaskan dapat mengobrol. Admin, Manajer, dan SPV Design dapat membaca sebagai pengawas untuk task Design. Alur Video masih terbuka. Usulan saat alih tugas: Designer lama kehilangan hak kirim serta berhenti menerima pembaruan baru. Akses historinya diperiksa terpisah. Jika task dibuka kembali, gunakan grup yang sama sebagai usulan.
-3. **Kirim pesan.** Backend memeriksa keanggotaan, hak kirim, dan status percakapan, lalu menyimpan pesan. Pesan baru dapat menjadi pemicu Pusat Notifikasi jika aturan penerimanya disetujui.
-4. **Arsip task.** Saat task ditandai selesai, percakapan keluar dari daftar Messages. Riwayat tetap dapat dibuka melalui ODCS sesuai hak akses. Aturan untuk task yang dibuka kembali masih perlu ditentukan.
+Dukung teks dan satu lampiran privat per pesan dengan teks opsional. Batas awal 20 MiB atau batas efektif hosting bila lebih kecil. Gunakan format yang sudah didukung backend lokal sebagai baseline. Tampilkan nama dan ukuran file sebelum dikirim. Panel media menampilkan lampiran yang boleh dibuka peserta. Hak baca diperiksa kembali setiap kali file dibuka atau diunduh.
 
-## Fitur dalam percakapan
+Tautan web tampil sebagai tautan. Referensi internal hanya membuka objek jika pengguna berhak saat mengklik. Tampilkan pesan tujuan tidak tersedia jika objek hilang atau akses berubah. Fitur perekaman suara, pratinjau tautan web, pembuatan agenda dari chat, read receipt, indikator mengetik, reaksi, dan edit atau hapus pesan ditunda dari rancangan awal. Audio dapat dikirim sebagai lampiran.
 
-| Fitur | Kebutuhan dan detail terbuka |
-| --- | --- |
-| Lampiran | Mendukung gambar, dokumen, video, dan tautan. Tentukan format, batas ukuran, serta cara lihat atau unduh. |
-| Pratinjau tautan | Tampilkan thumbnail bila metadata tersedia. Jika pratinjau gagal, tautan tetap bisa dibuka. |
-| Referensi internal | Sertakan referensi dari Creative Universe, misalnya mention proyek yang sedang berjalan. Pengguna harus memiliki izin untuk membuka tujuannya. |
-| Calendar | Mendukung penjadwalan atau perencanaan. Tentukan apakah pengguna membuat jadwal dari chat atau menautkan agenda yang sudah ada. |
-| Voice Message | Kirim dan putar rekaman suara. Tentukan durasi, ukuran, dan alur ketika perekaman gagal. |
-| Media per chat | Sediakan tempat untuk menelusuri lampiran berdasarkan percakapan. Tentukan kategori, retensi, dan izin unduh. |
+Histori chat langsung tetap tersedia pada tahap awal, termasuk saat peserta mengarsipkannya. Histori dan lampiran chat tiket mengikuti retensi tiket. Histori chat kerja mengikuti modul pemilik.
 
-## Data yang dibutuhkan
+## Data dan pengujian
 
-| Data | Usulan kolom dan aturan |
-| --- | --- |
-| Percakapan | id, jenis, task_odcs_id opsional, status, dibuat_pada, diarsipkan_pada. Untuk grup task, task_odcs_id unik. |
-| Peserta | percakapan_id, user_id, masuk_pada, keluar_pada opsional. Sumber peserta grup adalah penugasan ODCS. |
-| Pesan | id, percakapan_id, pengirim_id, isi opsional jika ada lampiran, jenis, dikirim_pada, id_pengiriman_klien untuk mencegah duplikasi saat retry. |
-| Lampiran | id, pesan_id, tipe, nama, ukuran, referensi penyimpanan atau URL, referensi thumbnail opsional. Akses mengikuti izin percakapan. |
-| Referensi internal | pesan_id, jenis_objek, objek_id. Isi setelah format referensi proyek atau Calendar ditetapkan. |
+Gunakan tabel percakapan, peserta, pesan, lampiran, dan referensi. Periksa akses pada daftar, detail, pengiriman, dan unduhan. Cakupan pengawas grup tidak memberi akses ke chat langsung atau chat tiket. Uji perubahan pasangan peran, pengiriman ulang, dua pembukaan chat bersamaan, reconnect, arsip pribadi, dan penolakan unduhan setelah izin hilang.
 
-## Skenario gagal dan kriteria penerimaan
-
-| Kondisi | Hasil yang dapat diperiksa |
-| --- | --- |
-| Dua User luar Creative membuka percakapan langsung | Backend menolak pembuatan percakapan. |
-| Pengguna membuka pesan atau media chat yang bukan miliknya | Backend menolak akses ke pesan dan lampiran. |
-| Pengiriman diulang karena koneksi terputus | Satu pengiriman yang sama menghasilkan satu pesan. |
-| Unggahan lampiran gagal | Pengguna dapat mencoba lagi. Pesan tidak tampil sebagai terkirim jika lampiran yang menyertainya belum siap. |
-| Task diselesaikan saat pesan sedang dikirim | Sistem memeriksa status terbaru. Pesan yang sudah tersimpan tetap ada di arsip, dan pengiriman setelah penutupan ditolak menurut usulan alur. |
-| Peserta berubah atau task dibuka kembali | Akses lama, akses arsip, dan perilaku percakapan ditentukan oleh aturan ODCS yang disepakati. |
-
-## Siklus per jenis percakapan
-
-| Jenis | Pemicu dan perubahan akses |
-| --- | --- |
-| Langsung | Periksa apakah pasangan peran dan tindakan memulai diizinkan. Usulkan satu percakapan aktif per pasangan. Untuk User luar Creative, kemampuan membalas percakapan yang dibuka pihak berwenang tetap berupa usulan. |
-| Grup task ODCS Design | Dibuka sekali saat Designer mulai mengerjakan. Pengorder Kerja dan Designer yang ditugaskan dapat mengirim. Leader berwenang membaca sebagai pengawas. Saat task selesai, arsip tetap dapat dibuka dari histori ODCS sesuai izin. |
-| Grup produksi Video dan Foto | Pemicu, peserta, dan kondisi baca atau kirim belum diputuskan. |
-| Percakapan tiket | Dibuka saat petugas mengambil tiket melalui Proses kendala. Hubungkan ke satu tiket. Saat tiket dialihkan atau selesai, akses mengikuti aturan Help and Support. |
-
-## Pengiriman dan pengelolaan media
-
-1. Pengguna membuka percakapan yang diizinkan, mengambil riwayat secara bertahap, dan menyusun pesan. Usulan awal: pesan berupa teks atau lampiran dengan informasi tipe dan ukuran sebelum dikirim.
-2. Backend memeriksa status percakapan, izin pengirim, kepemilikan lampiran, dan ID pengiriman klien. Setelah tersimpan, pesan muncul di riwayat. Jika browser kehilangan respons, cek hasil menggunakan ID pengiriman yang sama untuk mencegah duplikat.
-3. Gunakan status tampil **mengirim**, **terkirim**, dan **gagal** sebagai usulan awal. Perilaku pesan telah dibaca, indikator mengetik, dan pengiriman realtime perlu dipilih tersendiri. Badge notifikasi dan status baca chat bisa memakai aturan berbeda yang perlu dijelaskan.
-4. Lampiran, Voice Message, referensi internal, dan tautan web mengikuti izin baca percakapan. Pratinjau yang gagal tetap menyisakan tautan. Usulkan pratinjau menggunakan metadata yang dibatasi dan file privat diunduh melalui jalur yang memeriksa izin.
-5. Saat pergantian peserta, arsip, atau tiket ditutup, cek izin lagi untuk membaca, mengirim, dan mengunduh. Pertahankan histori sesuai kebijakan retensi.
-
-## Pemeriksaan tambahan
-
-- Dua orang membuka chat langsung bersamaan atau dua petugas mengambil tiket yang sama. Percakapan tidak terduplikasi sesuai keunikan konteksnya.
-- Leader pengawas membuka arsip atau mencoba mengirim langsung melalui API. Aksi yang diizinkan tetap mengikuti cakupan.
-- Designer yang diganti masih memegang URL file. Akses diperiksa ulang menurut kebijakan peserta lama.
-- Riwayat gagal dimuat, lampiran belum selesai diunggah, atau tautan preview tidak tersedia. Pertahankan isi yang dapat dipulihkan dan tampilkan status yang benar.
-- Usulan skema rujukan: conversations, conversation_members, messages, message_attachments, dan message_references. Aturan izin pembacaan arsip mengikuti sumber task atau tiket.
-
-## Hasil review Main App
-
-Dasar keputusan berlaku sesuai jawaban pengguna. Bagian berlabel usulan dan detail yang masih menunggu desain belum ditetapkan sebagai aturan final.
-
-- **MSG-01** — Dasar keputusan: User luar Creative hanya bisa membalas. Admin manajerial adalah Admin, Manajer, dan SPV. Usulan: pengguna Creative dan Admin manajerial memulai percakapan menurut pasangan yang sudah dicatat. Hak baca, kirim, dan unduh tetap mengikuti percakapan yang boleh diakses.
-- **MSG-02** — **Usulan.** satu chat langsung per pasangan akun. Setiap peserta boleh membisukan atau mengarsipkan chat untuk dirinya. Mengarsipkan chat tidak menutup percakapan bagi peserta lain. Pesan baru yang sah dapat memunculkannya kembali.
-- **MSG-03** — **Usulan.** Usulan untuk review produksi: grup dibuka saat pekerjaan mulai dan ditutup saat task selesai. Pengorder Kerja atau PIC Request serta pelaksana yang ditugaskan dapat berkirim pesan. Manajer dan Admin dapat mengawasi sesuai cakupan. Pembagian akses tim produksi mengikuti konsultasi Video Analyst.
-- **MSG-04** — Dasar keputusan: Admin, Manajer, dan SPV Design dapat mengawasi grup Design. Setelah task selesai, chat keluar dari daftar aktif dan riwayat tetap per task. Usulan: Designer lama berhenti menerima dan mengirim pesan setelah alih tugas. Akses historinya hanya jika diperlukan dan diberi izin. Task dibuka kembali memakai grup yang sama.
-- **MSG-05** — **Usulan.** satu petugas aktif dan pelapor dapat mengirim selama tiket diproses. Setelah dialihkan, petugas lama kehilangan hak kirim, dan akses histori mengikuti izin penanganan. Setelah ditutup, percakapan baca saja bagi pihak yang berhak.
-- **MSG-06** — **Usulan.** siapkan pencarian percakapan, indikator belum dibaca, dan status terkirim atau gagal. Read receipt, indikator mengetik, reaksi, edit, dan hapus bisa dirinci setelah alur inti. Jika edit atau hapus diizinkan, histori tetap dapat diaudit sesuai izin.
-- **MSG-07** — **Usulan.** mulai dari gambar, dokumen, dan tautan. Video besar dapat memakai tautan. Unduhan mengikuti izin percakapan. Batas ukuran, jumlah, dan retensi mengikuti kapasitas hosting. Voice Message dipertahankan sebagai kebutuhan dan format, durasi, serta tempat penyimpanannya diputuskan kemudian.
-- **MSG-08** — **Usulan.** preview link bersifat opsional dan hanya untuk tautan web yang memenuhi aturan. Jika gagal, tautan tetap terlihat. Referensi internal awal mencakup task ODCS dan tiket Help and Support dengan pemeriksaan izin ketika dibuka.
-- **MSG-09** — **Usulan.** chat dapat menautkan agenda yang sudah dibuat di modul pemilik. Pembuatan agenda langsung dari chat menunggu aturan Calendar agar jadwal tetap punya satu sumber.
+Catatan implementasi di bawah mencatat perilaku lokal pada checkpoint masing-masing.
 
 ## Implementasi lokal: percakapan langsung teks
 
@@ -150,7 +91,7 @@ Sinyal ConversationUpdated kini dicatat dalam transaksi yang sama dengan pesan t
 
 ## Katalog dan kelanjutan tujuan Home API
 
-Kontrak grup task menunggu modul kerja. Modul sumber menyediakan ID task stabil dan perubahan penugasan, status mulai, penutupan serta pembukaan ulang. ID tugas yang sama mengarah ke percakapan yang sama. Sebelum baca, kirim, unduh dan otorisasi kanal, Messages memeriksa keanggotaan dan kebijakan akses dari sumber. Perubahan penugasan perlu membatalkan akses petugas lama sesuai aturan histori yang disepakati.
+Kontrak grup task menunggu modul kerja. Modul sumber menyediakan ID task stabil serta peristiwa aktivasi, perubahan penugasan, penutupan, dan pembukaan ulang. Pada ODCS Design, ACC brief mengaktifkan grup saat task masuk antrean. ID tugas yang sama mengarah ke percakapan yang sama. Sebelum baca, kirim, unduh dan otorisasi kanal, Messages memeriksa keanggotaan dan kebijakan akses dari sumber. Perubahan penugasan perlu membatalkan akses petugas lama sesuai aturan histori yang disepakati.
 
 ### Verifikasi Pusher setelah perubahan antrean pengiriman
 

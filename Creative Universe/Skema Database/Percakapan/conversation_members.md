@@ -24,7 +24,7 @@ Primary key gabungan. Untuk grup tugas, sumber peserta mengikuti penugasan ODCS.
 
 Pada percakapan task ODCS Design, Pengorder Kerja dan Designer yang ditugaskan bisa mengirim pesan. Leader memiliki akses baca sebagai pengawas. Tentukan apakah hak kirim diturunkan dari penugasan atau dicatat sebagai kemampuan anggota saat skema fisik ditetapkan.
 
-Usulan review Main App: peserta yang dialihkan keluar kehilangan hak kirim. Pembacaan histori tetap mengikuti izin objek. Jika arsip pribadi atau bisukan dipakai, usulkan menyimpan pengaturannya per peserta.
+Simpan arsip pribadi, mode senyap, dan posisi pesan terakhir yang dibaca per peserta. Pesan baru yang sah dapat mengembalikan chat dari arsip. Pada pengalihan tiket biasa, petugas lama kehilangan akses chat dan penanggung jawab baru memperoleh akses pada percakapan yang sama. Akses histori grup kerja tetap mengikuti izin objek sumber.
 
 ## Implementasi lokal tahap awal
 

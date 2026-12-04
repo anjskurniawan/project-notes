@@ -8,9 +8,17 @@ Pengorder Kerja mencari dan memilih satu kategori layanan dalam Design. Contohny
 
 ## Keputusan
 
-- Di ODCS Design, **kategori adalah spesialisasi** yang dipilih Pengorder Kerja. Creative Designer menjadi kandidat jika memiliki spesialisasi yang sama dan sedang tersedia.
-- Pakai satu pengenal yang sama untuk pilihan kategori dan pencocokan Designer. Simpan aturan brief, kuadran prioritas, dan kuota revisi sebagai konfigurasi kategori Design. Matriks Kuadran Design menjadi dasar prioritas. Padanan katalog ditinjau di Pemetaan Kategori ke Kuadran Design.
+- Di ODCS Design, **kategori adalah spesialisasi** yang dipilih Pengorder Kerja. Creative Designer aktif menjadi kandidat jika memiliki spesialisasi yang sesuai. Ketersediaan kerja memengaruhi estimasi deadline.
+- Pakai satu pengenal yang sama untuk pilihan kategori dan pencocokan Designer. Simpan aturan brief, kuadran prioritas, SLA, dan kuota revisi sebagai konfigurasi kategori Design. SLA kategori digunakan sistem untuk menghitung deadline resmi. Matriks Kuadran Design menjadi dasar prioritas. Padanan katalog ditinjau di Pemetaan Kategori ke Kuadran Design.
 - Jika kategori berubah atau sudah nonaktif saat draft dibuka, minta Pengorder Kerja mengonfirmasi kategori yang tersedia dan periksa ulang Designer yang dipilih.
+
+## Pengaturan batas revisi minor per kategori
+
+Setiap kategori memiliki batas putaran revisi minor Pengorder tanpa persetujuan tambahan. Batas bawaannya **2 putaran per task**. Manajer atau SPV Design dapat mengatur batas masing-masing kategori di [[Dashboard Pimpinan Creative#Pengaturan SLA kategori Design]]. Pertimbangkan 1 putaran untuk pekerjaan rutin dengan template dan keluaran yang sudah baku, atau 3 putaran untuk pekerjaan kompleks yang wajar memerlukan lebih banyak penyempurnaan dalam brief yang sama, misalnya katalog besar atau packaging produk. Kuadran menentukan urutan kerja. Jumlah putaran mengikuti karakter pekerjaan.
+
+Satu putaran adalah satu kiriman catatan untuk satu versi. Pengiriman ulang dan komentar tambahan pada putaran yang masih terbuka tidak menambah hitungan. Revisi internal tidak memakai jatah Pengorder. Revisi mayor tetap mengikuti persetujuan pembuatan task baru. Revisi minor di atas kuota diterima Designer untuk ditinjau dan memakai jalur pengajuan task baru dengan persetujuan Leader. Lihat [[Revisi Task Design]].
+
+Gunakan batas bawaan untuk kategori yang belum punya keputusan khusus. Saat brief di-ACC, simpan batas putaran yang berlaku pada task. Perubahan kuota kategori berlaku untuk task yang di-ACC setelah perubahan. Pemetaan pengecualian per kategori belum ditetapkan.
 
 ## Daftar kategori awal
 
@@ -76,4 +84,4 @@ Pengorder Kerja mencari dan memilih satu kategori layanan dalam Design. Contohny
 - Konfirmasi apakah **Feed Instagram JETE Runners** dan **Feed JETE Runners** adalah kategori yang sama. Periksa juga **Feed Instagram Doran Gadget** dan **IG Doran Gadget**, serta **JETE X Esports** dan **Instagram JETE X**. Nama-nama ini masih dipertahankan sebagai entri terpisah sampai cakupannya jelas.
 - Beberapa nama merujuk pada tim, kantor, atau pihak pemesan, seperti Marketing JKT dan Office Bandung. Tentukan apakah nama itu memang dipakai untuk mengarahkan pekerjaan ke Designer tertentu atau hanya menjadi informasi konteks request.
 - Tegaskan batas kategori **Branding Retail Store JETE** dan **Keperluan Retail JETE** terhadap tugas KV di Retail Store agar Pengorder Kerja tahu di mana harus memulai.
-- Setelah daftar disepakati, tentukan kode stabil, pemilik kategori, panduan brief, prioritas, dan kuota revisi. Periksa juga ejaan nama kategori sebelum dipakai sebagai data awal.
+- Setelah daftar disepakati, tentukan kode stabil, pemilik kategori, panduan brief, prioritas, SLA, dan kuota revisi. Periksa juga ejaan nama kategori sebelum dipakai sebagai data awal.

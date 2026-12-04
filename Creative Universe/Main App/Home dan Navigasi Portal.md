@@ -34,6 +34,14 @@ Manajer dan SPV memakai susunan Home yang sama. Prioritaskan sapaan, pintasan ke
 
 Home Admin berisi sapaan dan pintasan ke Dashboard Admin serta fitur lain yang diizinkan. Status layanan dan gangguan ditampilkan pada Dashboard Admin.
 
+## Navigasi portal
+
+Navbar dipakai bersama pada halaman portal yang sudah login. Tampilkan Home, menu **Aplikasi**, Messages, Notifikasi, dan menu Akun sesuai izin. Tautan dashboard tersedia untuk peran yang berhak. Menu Akun mengelompokkan profil, pengaturan, bantuan, dan keluar. Menu Aplikasi dapat dibuka dari halaman mana pun yang memakai navbar, termasuk lewat keyboard atau ketukan.
+
+Daftar aplikasi Home dan menu Aplikasi memakai katalog yang sama. Aplikasi yang bisa dibuka memiliki tautan. Aplikasi yang biasanya diizinkan tetapi sementara dinonaktifkan dapat tampil dengan keterangan dan tanpa tautan aktif. Aplikasi yang belum dirilis atau di luar izin pengguna disembunyikan. Jika pengguna belum punya aplikasi, tetap sediakan fitur portal yang dapat dipakai. Favorit dan riwayat aplikasi ditunda.
+
+Tautan internal yang dibuka sebelum login dikembalikan ke tujuan setelah login jika pengguna sudah menyelesaikan onboarding dan masih berhak. Gunakan identitas objek yang divalidasi backend. Jika tujuan hilang atau akses berubah, buka Home dengan penjelasan singkat. Login tidak mengulang aksi yang mengubah data. Persetujuan ketika halaman tunggu terbuka serta perubahan peran aktif langsung membuka Home sesuai peran terbaru.
+
 ## Navigasi dan kondisi halaman
 
 1. Backend menentukan modul dan aksi yang diizinkan. Home menampilkan informasi sesuai peran aktif dan cakupan data. Home mengikuti role utama. Izin tambahan Assessment HRD tidak mengubah Home User. Susunan awal masing-masing peran tercatat di atas.
@@ -45,9 +53,9 @@ Home Admin berisi sapaan dan pintasan ke Dashboard Admin serta fitur lain yang d
 
 Home membaca role, izin, katalog modul, dan ringkasan dari sumbernya. Usulan awal memakai kode modul dan tautan tujuan stabil. Jangan menggandakan status task atau angka dashboard sebagai data Home. Uji pengguna tanpa modul, perubahan role saat Home terbuka, notifikasi ke objek arsip, sumber statistik gagal, dan tampilan di layar kecil.
 
-## Hasil review Main App
+## Riwayat usulan review Main App
 
-Dasar keputusan berlaku sesuai jawaban pengguna. Bagian berlabel usulan dan detail yang masih menunggu desain belum ditetapkan sebagai aturan final.
+Dasar keputusan berlaku sesuai jawaban pengguna. Catatan usulan di bawah merekam tahap review sebelumnya. Rancangan di atas menjadi acuan perilaku Home dan navigasi.
 
 - **HOM-01** — Dasar keputusan: Home dibedakan antara User luar Creative dan anggota Creative. User dengan izin Assessment HRD tetap memakai Home User. Isi panel, urutan aksi, dan variasi Creative Video, Content Creator, serta Video Analyst dibahas pada desain halaman.
 - **HOM-02** — Dasar keputusan: Home mengikuti role utama. Izin Assessment HRD ditambahkan kepada User dan tidak membuat Home atau role baru. Kebutuhan multi-role lain belum ada.

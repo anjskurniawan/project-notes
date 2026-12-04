@@ -2,7 +2,7 @@
 
 [[Main App]]
 
-Pengguna membuka Pengaturan Akun untuk mengelola profilnya sendiri, melihat aktivitas keamanan, serta memilih bahasa dan tema. User yang memilih divisi di luar Creative dapat langsung membuka Pengaturan Akun setelah onboarding lengkap. Definisi dan sumber atribut ada di Pengelolaan Akun. Pengelolaan akun orang lain dilakukan melalui Dashboard Admin dan Operasional sesuai izin.
+Pengguna membuka Pengaturan Akun untuk mengelola profilnya sendiri, melihat aktivitas keamanan, serta memilih bahasa dan tema. User yang memilih divisi di luar Creative dapat langsung membuka Pengaturan Akun setelah onboarding lengkap. Definisi dan sumber atribut ada di Pengelolaan Akun. Pengelolaan akun orang lain dibuka dari dashboard sesuai peran pengelola dan wewenang pada akun target.
 
 ## Profil
 
@@ -10,18 +10,22 @@ Tampilkan nama lengkap, email, nomor WhatsApp, username, divisi, dan foto profil
 
 ## Keamanan
 
-| Fitur | Alur yang diusulkan |
+| Fitur | Alur |
 | --- | --- |
 | Sesi perangkat | Pengguna boleh tetap login di maksimal empat perangkat sekaligus. Saat login dari perangkat kelima, pengguna memilih sesi yang akan diakhiri pada alur Login. Tampilkan sesi aktif milik pengguna, sesi saat ini, dan waktu aktivitas terakhir jika tersedia. |
-| Riwayat login | Tampilkan waktu dan hasil login sesuai data yang disimpan. Retensi dan informasi perangkat yang ditampilkan masih perlu ditetapkan. |
+| Riwayat login | Tampilkan 90 hari terakhir untuk login yang terkait dengan akun sendiri. Sertakan waktu, sumber login, hasil, dan label perangkat jika tersedia. Tampilkan Perangkat tidak diketahui untuk label kosong. Audit Admin mengikuti kebijakan tersendiri. |
 | Keluar dari semua perangkat | Pertahankan tombol ini di bagian Sesi perangkat. Setelah konfirmasi, cabut seluruh sesi Creative Universe milik pengguna, termasuk sesi saat ini, lalu arahkan pengguna kembali ke Login. |
-| Ganti password | Tersedia untuk akun lokal. Verifikasi password saat ini, simpan hash baru, dan terapkan kebijakan sesi setelah perubahan. Akun Doran tidak dapat mengganti password lewat halaman ini. |
+| Ganti password | Tersedia untuk Admin lokal setelah kata sandi saat ini diverifikasi. Setelah kata sandi berubah, sesi perangkat lain dicabut dan sesi perangkat saat ini diperbarui. Perubahan kata sandi Doran mengikuti sistem Doran. |
 
 Detail sumber login, sesi dan audit mengacu ke Autentikasi dan Sesi.
 
 ## Tampilan
 
-Pengguna dapat memilih bahasa dan tema **Gelap**, **Terang**, atau **Auto**. Usulan awal adalah menyimpan preferensi per akun. Tema Auto mengikuti pengaturan perangkat. Daftar bahasa yang tersedia dan nilai default masih perlu ditetapkan.
+Gunakan Bahasa Indonesia untuk rancangan awal. Pilihan tema adalah **Gelap**, **Terang**, atau **Auto**. Tema bawaan Auto mengikuti perangkat. Pilihan tema tersimpan pada akun dan berlaku pada perangkat lain ketika preferensi dimuat. Tambahkan bahasa lain setelah antarmukanya lengkap diterjemahkan.
+
+## Foto profil
+
+Pengguna aktif dapat mengunggah, mengganti, atau menghapus foto sendiri. Terima JPEG, PNG, dan WebP sampai 5 MiB. Pratinjau memperlihatkan foto yang dipilih sebelum disimpan. Editor crop ditunda. Setelah penghapusan berhasil, avatar kembali ke inisial. Akses foto mengikuti konteks tempat avatar tampil. Jika unggahan gagal, foto lama tetap berlaku.
 
 ## Alur perubahan dan kebutuhan data
 
@@ -33,7 +37,7 @@ Pengguna dapat memilih bahasa dan tema **Gelap**, **Terang**, atau **Auto**. Usu
 
 - Jika akun Doran mencoba mengubah username melalui permintaan langsung ke API, sistem menolak perubahan dan username tetap sama.
 - Jika foto gagal diunggah, foto lama tetap tampil dan pengguna dapat mencoba lagi.
-- Jika pencabutan sesi berhasil, seluruh perangkat harus login ulang pada permintaan privat berikutnya.
+- Jika satu sesi perangkat dicabut, permintaan berikutnya dari perangkat itu memerlukan login ulang. Jika Keluar dari Semua Perangkat berhasil, aturan itu berlaku untuk semua sesi portal.
 - Jika penyimpanan bahasa atau tema gagal, tampilkan status gagal dan pertahankan preferensi terakhir yang tersimpan.
 
 ## Alur perubahan profil sendiri
@@ -57,9 +61,9 @@ Pengguna dapat memilih bahasa dan tema **Gelap**, **Terang**, atau **Auto**. Usu
 
 Uji penyimpanan dari sesi yang telah dicabut, percobaan mengubah atribut read-only lewat API, unggahan gagal di tengah, penyimpanan preferensi dari dua perangkat, dan permintaan keluar semua perangkat yang diulang. Identitas, preferensi, sesi, dan audit merujuk ke tabel sumber masing-masing.
 
-## Hasil review Main App
+## Riwayat usulan review Main App
 
-Dasar keputusan berlaku sesuai jawaban pengguna. Bagian berlabel usulan dan detail yang masih menunggu desain belum ditetapkan sebagai aturan final.
+Dasar keputusan berlaku sesuai jawaban pengguna. Catatan usulan berikut berasal dari tahap review sebelumnya. Gunakan aturan profil, keamanan, dan tampilan di atas sebagai acuan.
 
 - **SET-01** — Dasar keputusan: username Doran mengikuti sumber. Setelah onboarding, hanya User non-Creative yang dapat mengubah nama sendiri. Nama anggota Creative tampil sebagai informasi di Pengaturan Akun. Leader dapat mengubahnya melalui pengelolaan profil Creative. Anggota Creative dapat mengubah nomor WhatsApp sendiri. Nomor hanya terlihat oleh pemilik akun dan pengelola yang berwenang atas akun tersebut. Saat menyimpan perubahan nomor, portal memeriksa format tanpa meminta OTP. Semua pengguna aktif boleh mengganti foto profil sendiri dari Pengaturan Akun. Email akun Doran mengikuti sumber. Perubahan divisi mengikuti SET-07. Koreksi username lokal diproses Admin sesuai izin.
 - **SET-02** — **Usulan.** Usulan dari Fondasi Portal: email opsional dan WhatsApp dinormalisasi ke format internasional. Mulai dengan validasi format. Pertimbangkan verifikasi jika kontak dipakai untuk pemulihan. Kontak terlihat oleh pemilik dan petugas yang memerlukannya.

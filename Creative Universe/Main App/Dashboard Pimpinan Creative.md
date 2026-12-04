@@ -6,7 +6,15 @@ Home Manajer dan SPV menyediakan pintasan menuju dashboard ini. Detail antrean, 
 
 Dashboard Pimpinan Creative memberi Manajer yang mencakup seluruh pekerjaan dan SPV yang berfokus pada Design satu tempat untuk memantau kegiatan tim Creative, meninjau laporan kendala aplikasi, dan melihat rekam jejak Creative Agent sesuai cakupan akses. Jika penanganan kendala membutuhkan pemeliharaan teknis, usulkan penerusan ke Dashboard Admin dan Operasional.
 
-## Cakupan panel yang diusulkan
+## Rancangan awal Dashboard Pimpinan
+
+Manajer dan SPV memakai susunan yang sama. Utamakan **Antrean Keputusan**, lalu **Tiket**, **Anggota Creative**, dan **Rekam Kerja**. Manajer melihat cakupan tim Creative. SPV melihat cakupan Design. Antrean persetujuan onboarding dan tiket mengikuti wewenang khusus yang dicatat dalam [[Onboarding dan Persetujuan Creative]] dan [[Help and Support]].
+
+Antrean menampilkan hal yang masih perlu keputusan. Setiap item menyebut tindakan, sumber, dan status terbaru. Buka detail pada modul pemilik dan periksa lagi izin serta status sebelum menyimpan keputusan. Jika item diproses petugas lain, tampilkan hasil terbaru. Pengelolaan profil anggota aktif, perpindahan, dan perubahan akses mengikuti [[Pengelolaan Akun]] serta hierarki yang berlaku.
+
+Rekam Kerja memakai filter anggota dan periode. Tampilkan indikator hanya jika sumber, cakupan, dan definisinya tersedia. Bedakan nilai nol, data belum tersedia, dan gagal dimuat. Ringkasan serta detail selalu menggunakan izin data yang sama. Dashboard dapat menautkan kegiatan dan penilaian dari modul pemilik ketika tersedia. Rekap permintaan mendadak per pengaju dan divisi memakai histori Urgent Request dari ODCS Design. Rekap tersedia bagi Manajer dan SPV Design sesuai cakupan. Admin dapat menelusuri data sumber melalui akses sistemnya. Catatan keterlambatan yang relevan juga dibaca pada rapor Creative sesuai izin. Aturan penilaian, kuota, timer, dan keputusan bisnis tetap ditetapkan per modul.
+
+## Riwayat rancangan panel
 
 | Bagian | Isi awal | Ketergantungan |
 | --- | --- | --- |
@@ -25,7 +33,19 @@ Manajer dan SPV Design menangani pengajuan Creative sehari-hari. Saat pengajuan 
 
 ## Pengelolaan Creative Space
 
-Pengaturan spesialisasi dan penilaian batch direncanakan di dashboard ini. Penilaian batch mengikuti cakupan dan izin Assessment. Manajer menerbitkan hasil. Bagian HRD tetap hanya dapat diisi oleh User dengan izin Assessment HRD atau Admin.
+Pengaturan spesialisasi dan penilaian batch direncanakan di dashboard ini. Saat Manajer atau SPV Design menetapkan kategori Design yang menangani client eksternal pada Designer, izin membuat task sendiri dan mencatat ACC client otomatis melekat pada kategori tersebut. Lihat [[Pengajuan Request Design#Task dari client eksternal]]. Penilaian batch mengikuti cakupan dan izin per anggota serta aspek. Manajer menerbitkan rapor yang siap. Lihat [[Assessment Bulanan Creative#Simpan batch, terbitkan, dan koreksi]]. Bagian HRD tetap hanya dapat diisi oleh User dengan izin Assessment HRD atau Admin.
+
+## Pengaturan tanggal libur ODCS Design
+
+Manajer Creative Production dan SPV Design dapat membuka pengaturan kalender libur ODCS Design di Dashboard Pimpinan Creative. Kalender memakai tanggal merah nasional Indonesia sebagai libur bawaan untuk sementara. Leader dapat menambah atau menyesuaikan tanggal yang ditandai libur. Kalender ini dipakai pada kuota Designer, estimasi deadline otomatis, ketersediaan deadline manual, dan hitungan jam kerja SLA. Penambahan tanggal libur memicu penghitungan ulang target deadline dan tenggat SLA yang masih berjalan pada task Design yang terdampak. Lihat [[Matriks Kuadran Design#Kuota harian Designer]].
+
+## Pengaturan SLA kategori Design
+
+Manajer Creative Production dan SPV Design dapat mengisi dan mengubah durasi SLA per kategori Design dari dashboard saat web sudah production. Durasi yang baru berlaku untuk brief yang di-ACC setelah perubahan. Lihat [[Matriks Kuadran Design#Perubahan durasi SLA kategori]]. Di pengaturan kategori yang sama, Manajer atau SPV Design dapat menetapkan batas putaran revisi minor Pengorder per kategori. Aturan saat ACC sama seperti durasi SLA, yaitu task menyimpan batas putaran yang berlaku saat brief diterima. Lihat [[Kategori Design#Pengaturan batas revisi minor per kategori]].
+
+## Operasional ODCS Video
+
+Manajer Creative Production melihat ACC brief, prioritas, penugasan, review hasil, pembatalan, dan monitoring publikasi. Manajer mengatur kuota akun serta memutuskan permintaan tambahan sesuai cakupan Video. Lihat [[Operasional ODCS Video]] dan [[Kuota Video per Akun#Penerapan kuota di ODCS]].
 
 ## Alur melihat rekam jejak
 
@@ -64,23 +84,23 @@ Pengaturan spesialisasi dan penilaian batch direncanakan di dashboard ini. Penil
 1. Tentukan konteks Manajer atau SPV sebelum memuat data. Pembatasan berlaku pada jumlah ringkasan, pencarian, drill-down, serta ekspor jika nanti tersedia.
 2. Ketika membuka item, tampilkan sumber, status terbaru, dan tindakan yang diizinkan. Jika dua orang menangani item yang sama, baca ulang keputusan yang telah tersimpan dan cegah perubahan ganda.
 3. Dashboard membaca data sumber. Bedakan belum ada aktivitas, data periode belum lengkap, dan sumber gagal. Jika ringkasan memakai snapshot, tampilkan waktu pembaruannya.
-4. Assessment batch menjalankan validasi per anggota dan per aspek. Cakupan HRD tetap hanya bagi User dengan izin Assessment HRD atau Admin. Manajer menerbitkan hasil sesuai aturan Creative Space. Putuskan apakah batch boleh berhasil sebagian atau harus atomik.
+4. Assessment batch menjalankan validasi per anggota dan per aspek. Cakupan HRD tetap hanya bagi User dengan izin Assessment HRD atau Admin. Manajer menerbitkan hasil sesuai aturan Creative Space. Batch dapat berhasil sebagian. Baris yang tidak valid tetap tertunda dengan alasan sehingga penilai dapat memperbaikinya.
 5. Metrik operasional dan nilai Assessment ditampilkan dengan sumber serta periode yang berbeda. Pemetaan nilai otomatis dari ODCS masih rencana.
 
 ## Pemeriksaan tambahan
 
 Uji SPV membuka angka atau item di luar cakupan, anggota pindah tim ketika halaman masih terbuka, dua pemeriksa mengambil keputusan bersamaan, serta satu baris batch yang tidak valid. Keputusan tetap tercatat pada modul sumber, termasuk tiket yang diteruskan ke operator.
 
-## Hasil review Main App
+## Riwayat usulan review Main App
 
-Dasar keputusan berlaku sesuai jawaban pengguna. Bagian berlabel usulan dan detail yang masih menunggu desain belum ditetapkan sebagai aturan final.
+Dasar keputusan berlaku sesuai jawaban pengguna. Catatan di bawah merekam tahap review. Rancangan awal di atas menjadi acuan Main App.
 
 - **LDR-01** — **Usulan.** dahulukan daftar keputusan yang perlu tindakan, lalu ringkasan Creative Agent dan rekam jejak. Susunan panel spesifik Manajer dan SPV masuk pembahasan desain halaman. Tidak ada pembagian rilis yang ditetapkan dalam dokumen fondasi.
 - **LDR-02** — Dasar keputusan: Manajer mencakup seluruh pekerjaan dan SPV berfokus pada Design. Usulan: agregat mengikuti izin data. Keinginan menampilkan semua data Creative Agent di dashboard dibedakan dari kebijakan siapa yang boleh melihat detail.
 - **LDR-03** — **Usulan.** satu antrean untuk onboarding, review hasil Design, revisi tambahan, jeda, dan tiket dalam cakupan. Dashboard boleh memulai aksi yang sah melalui modul sumber. Penetapan Manajer dan SPV tetap hanya Admin. Penanganan tiket tetap satu petugas aktif.
 - **LDR-04** — **Usulan.** mulai dari jumlah task selesai, menunggu review, keterlambatan dengan target yang sah, dan durasi jika data tersedia. Tampilkan periode dan sumber. Data belum tersedia ditandai jelas. Pemetaan metrik ke Assessment menunggu review ODCS.
 - **LDR-05** — **Usulan.** Usulan dari Fondasi Portal: Manajer mengelola seluruh spesialisasi dan SPV terbatas pada Design. Penonaktifan menghentikan pilihan baru. Penugasan aktif ditinjau tanpa menghapus histori.
-- **LDR-06** — Dasar keputusan: SPV menilai Designer, Manajer menilai Creative lain serta dapat mengisi atau mengoreksi Designer, dan bagian HRD hanya oleh User yang diberi izin atau Admin. Manajer menerbitkan. Usulan: validasi semua baris sebelum simpan batch dan batalkan satu batch jika terdapat kesalahan.
+- **LDR-06** — Dasar keputusan: SPV menilai Designer, Manajer menilai Creative lain serta dapat mengisi atau mengoreksi Designer, dan bagian HRD hanya oleh User yang diberi izin atau Admin. Manajer menerbitkan. Keputusan akhir: validasi dan simpan per anggota. Tampilkan hasil setiap baris, termasuk alasan pada baris yang tertunda.
 - **LDR-07** — **Usulan.** mulai dengan filter periode dan anggota. Tambahkan peringatan untuk antrean yang memerlukan tindakan, serta ekspor hanya bila diizinkan. Histori anggota pindah tim dibuka berdasarkan cakupan yang berlaku, dengan data sensitif mengikuti izin modul sumber.
 
 

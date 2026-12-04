@@ -2,11 +2,53 @@
 
 [[Produksi Video dan Foto]]
 
-## Video menurut referensi
+## Alur utama Video sesuai SOP
 
-**Brief final → Scripting → Check script/storyboard → Jadwal Shooting → Editing → Siap Upload → Done setelah upload**
+Acuan alur adalah **SOP.DSI.CRP.01 Rev.00 Pembuatan Video**, berlaku 8 Juni 2026, bagian 5 dan 8. Brief harus disetujui Pengorder Kerja dan Manajer Creative Production sebelum produksi menggunakannya.
 
-**Follow Up**, **Revisi**, dan **Cancel** adalah jalur alternatif. Jika footage sudah lengkap, usulkan jalur yang melewati shooting setelah materi diverifikasi. Tetapkan apakah script atau storyboard tetap perlu dicek untuk kategori tersebut.
+| Langkah SOP | PIC | Alur ODCS | Lead time SOP |
+| --- | --- | --- | --- |
+| 1. Pengajuan | Pengorder Kerja | Kirim tujuan, durasi, konsep awal, dan platform publikasi atau distribusi melalui kanal pengajuan perusahaan. | 30 menit |
+| 2. Timeline | Scriptwriter | Susun jadwal shooting, editing, dan tenggat finalisasi. | 1 hari |
+| 3. Naskah | Scriptwriter | Siapkan storyline, dialog, tone, dan pesan utama berdasarkan brief. | Maksimal 1 hari |
+| 4. Prioritas | Manajer Creative Production | Tentukan urutan produksi dengan mempertimbangkan beban kerja PIC dan kebutuhan terkait. | 1 hari |
+| 5. Shooting | Tim Creative | Lakukan produksi sesuai script dan timeline yang disetujui. Catat jadwal dan hasil pengambilan gambar. | 1–3 hari |
+| 6. Editing | Editor | Olah materi menjadi versi yang siap direview sesuai tujuan dan format publikasi. | 1 hari |
+| 7. Review | Manajer Creative Production dan Pengorder Kerja | Manajer meninjau versi terlebih dahulu. Setelah ACC Manajer, Pengorder menerima versi untuk tindak lanjut. | 1 hari |
+| 8. Serah terima | Pengorder Kerja sebagai PIC langkah SOP | Verifikasi serah terima file final dan perbarui status produksi menjadi **Selesai**. | 1 hari |
+| 9. Monitoring | Manajer Creative Production | Pastikan Pengorder telah mengunggah konten yang dijadwalkan untuk publikasi. Pantau dan evaluasi penayangan pada 24 jam pertama setelah unggah. | 1–3 hari |
+
+### Jalur revisi Video
+
+- **Revisi Manajer.** Kembalikan ke Editor. Versi berikutnya kembali ke review Manajer.
+- **Revisi Pengorder setelah ACC Manajer.** Kembalikan ke alur produksi dari langkah 5, kemudian lanjutkan editing dan review. Gunakan brief yang telah disepakati sebagai acuan dan simpan setiap versi serta keputusan review.
+- Tabel langkah 7 menyebut kembali ke langkah 5, sedangkan diagram menunjuk langsung ke Editing. Blueprint memakai tabel rinci untuk menentukan titik kembali alur revisi Pengorder.
+
+Untuk video yang dipublikasikan, simpan status unggahan dan pemantauan setelah serah terima. Pemeriksaan identitas brand, kualitas visual dan audio, serta penyimpanan file project dan hasil akhir mengikuti kebijakan SOP.
+
+## Status dan aksi Video di ODCS
+
+| Status produksi | Aksi yang memindahkan status | Pelaku |
+| --- | --- | --- |
+| Draft atau Menunggu ACC Brief | Kirim brief. Produksi memakai versi brief yang telah disetujui Pengorder dan Manajer. | Pengorder atau PIC akun yang berwenang mengirim. Pengorder dan Manajer memberi ACC masing-masing. |
+| Pra-produksi | Susun timeline dan naskah. Manajer menetapkan prioritas serta memeriksa kesiapan sebelum shooting sesuai script dan timeline yang disetujui. | Scriptwriter atau Video Analyst dan Manajer sesuai tanggung jawabnya. |
+| Menunggu Alokasi | Tinjau kapasitas atau tambahan bila kuota akun aktif dan penuh. | Manajer Creative Production. |
+| Shooting | Selesaikan agenda shooting dan tautkan footage untuk diteruskan ke editing. | PIC produksi yang ditugaskan. |
+| Editing | Kirim satu versi hasil lengkap untuk review internal. | Editor yang ditugaskan. |
+| Menunggu Review Manajer | Setujui versi atau kembalikan ke Editor dengan catatan revisi. | Manajer Creative Production. |
+| Menunggu Tindak Lanjut Pengorder | Tinjau versi yang sudah disetujui. Jika meminta revisi, ikuti jalur revisi dari langkah 5. Jika hasil sudah final, lanjutkan verifikasi serah terima. | Pengorder Kerja sesuai penugasan pada task. |
+| Selesai | Verifikasi serah terima. Simpan waktu dan versi final yang diserahkan. | Pengorder Kerja sebagai PIC serah terima. |
+| Dibatalkan | Tarik sebelum pengesahan produksi atau batalkan melalui keputusan Manajer setelah pengesahan. | Pengorder atau Manajer sesuai tahap. |
+
+Satu task menyimpan versi brief dan ACC, timeline, prioritas, penugasan, agenda shooting, versi hasil, keputusan review, serta serah terima. Riwayat merekam pelaku, waktu, dan catatan perubahan. Agenda shooting memiliki progres sesi sendiri. Status publikasi dan monitoring dicatat terpisah pada task yang sama. Pengorder atau PIC Upload yang ditunjuk mencatat unggahan versi final yang disetujui Manajer. Manajer mencatat pemantauan.
+
+Aturan kesiapan produksi, perubahan jadwal, pembatalan, notifikasi, laporan, dan skenario pilot dicatat di [[Operasional ODCS Video]].
+
+## Status Video pada referensi aplikasi
+
+**Brief final → Scripting → Check script/storyboard → Jadwal Shooting → Editing → Siap Upload → Done setelah upload** adalah alur status dari referensi aplikasi lama. Pemetaan status baru mengikuti tahapan SOP, termasuk review Manajer, serah terima, dan pemantauan unggahan.
+
+**Follow Up**, **Revisi**, dan **Cancel** adalah label dari referensi aplikasi lama. Langkah dan status produksi ODCS mengikuti tabel SOP di atas.
 
 | Status sumber | Arti dan pelaku |
 | --- | --- |
@@ -20,15 +62,26 @@
 | Done | PIC Request menandai video sudah diunggah. |
 | Cancel | Tim Video mencatat video tidak jadi dikerjakan. Usulkan menyimpan alasan. |
 
-## Foto yang diusulkan
+## Foto mandiri di ODCS
 
-**Request Foto → Tim menyiapkan moodboard → Pengorder Kerja memberi ACC → Jadwal Foto → Pemotretan → Seleksi atau editing bila perlu → Hasil diserahkan → Selesai**
+Acuan proses kerja adalah [REQ FOTO](https://docs.google.com/spreadsheets/d/1UAq4yakBUJK6YpaJ3aM4-Pk0VNNaDHsnGHjwveaI72k/edit#gid=979244261), khususnya petunjuk di A1:K7 dan contoh isian A8:K28. Tim produksi membuat moodboard dan mencatat progres serta hasil. Pengorder memberi ACC moodboard. Alur portal berikut juga menetapkan cara mengatur agenda dan menutup task.
 
-Referensi foto mengonfirmasi pembuatan moodboard dan ACC. Urutan pemotretan, editing foto, serta siapa yang menandai selesai masih perlu dikukuhkan. Usulan awal adalah Foto selesai setelah hasil diserahkan dan diterima, karena Foto dapat digunakan tanpa publikasi.
+| Tahap | Pelaku | Aksi dan kondisi lanjut |
+| --- | --- | --- |
+| Pengajuan | Pengorder Kerja | Pilih **Foto** dari New Request. Isi kebutuhan foto produk atau model. Referensi, kebutuhan model, dan catatan khusus dapat ditambahkan sesuai pekerjaan. |
+| Persiapan moodboard | Tim Creative yang ditugaskan | Periksa kebutuhan, siapkan moodboard, lalu kirim versinya untuk ditinjau Pengorder. |
+| Review moodboard | Pengorder Kerja | Beri ACC atau minta perbaikan. Tim menyimpan feedback dan menyiapkan versi berikutnya pada task yang sama. |
+| Jadwal foto | PIC sesi dari tim produksi | Setelah moodboard di-ACC, tetapkan agenda pemotretan di kalender bersama. Catat tanggal, jam, lokasi, PIC, serta model atau talent bila dibutuhkan. |
+| Pemotretan dan pengolahan hasil | PIC tim produksi | Catat progres sesi. Lakukan seleksi atau editing sesuai jenis output yang diminta. |
+| Serah terima dan Selesai | Tim produksi dan Pengorder Kerja | Tim menyerahkan file atau tautan hasil. Pengorder mengonfirmasi penerimaan. ODCS menyimpan hasil akhir dan waktu serah terima, lalu menandai task Selesai. |
 
-## Peran dan pengecualian untuk review
+Gunakan satu task Foto untuk brief, versi moodboard, feedback, ACC, agenda pemotretan, progres, dan hasil. Jadwal Foto dapat memakai kalender yang sama dengan Video. Progres agenda menunjukkan kemajuan sesi. Status task Foto mengikuti serah terima. Jika satu sesi dipakai untuk mengambil foto dan video, masing-masing task dapat ditautkan ke agenda yang sama sesuai kebutuhan. Lihat [[Jadwal dan Timeline Produksi]] dan [[Penyerahan Hasil Produksi]].
 
-- Manajer menjadi penanggung jawab Produksi Video dan Foto. Usulkan izin per tahap yang dapat didelegasikan. Pembagian Creative Video, Content Creator, dan Video Analyst masih menunggu konsultasi.
-- Bedakan **PIC Sosial Media** yang menjadi pintu masuk Video sosial media, **PIC Request** yang memberi feedback atau menandai unggahan, dan **PIC Produksi** yang mengerjakan sesi. Orang yang mengisi peran tersebut bisa sama bila ditetapkan.
-- Jika moodboard atau hasil dikembalikan, simpan versi dan catatan sebelum diteruskan. Tentukan kapan usulan bisa dibawa ke jadwal dan siapa yang memberi keputusan final.
-- Tentukan cara menutup video internal yang tidak dipublikasikan dan apakah perlu review internal, batas revisi, dan rating pada Video atau Foto. Aturan Design belum diterapkan ke cabang ini.
+Manajer menetapkan penugasan tim sesuai pekerjaan. Tim Creative yang ditugaskan mengelola proses produksi dan serah terima. Pengorder memberi ACC moodboard serta konfirmasi penerimaan pada task miliknya.
+
+## Catatan peran dan kebijakan pendukung
+
+- Untuk Video, pembagian Creative Video, Content Creator, dan Creative Video Analyst serta cakupan tugasnya mengikuti [[Peran dan Penugasan Video]]. Penugasan Foto mandiri mengikuti [[#Foto mandiri di ODCS]].
+- Untuk Video sosial media, PIC akun mengirim request melalui kanal kerja yang ditetapkan. Simpan pengirim, Pengorder, akun, serta PIC produksi dan Editor sesuai penugasan.
+- Untuk Foto mandiri, keputusan moodboard dan penerimaan hasil berada pada Pengorder. Tim menyimpan versi, feedback, serta catatan hasil.
+- Revisi Video mengikuti brief yang telah disetujui dan jalur pada tabel SOP. Kuota serta laporan kepuasan mengikuti [[Kuota Video per Akun]] dan [[Operasional ODCS Video]].

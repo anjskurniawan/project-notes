@@ -19,7 +19,7 @@ Rujukan alur · `Percakapan Langsung dan Grup Task` · [[Tabel Percakapan]]
 
 Jika terhubung ke task, satu percakapan per task. Relasi fisik ke tabel task menunggu rancangan ODCS. Tiket merujuk ke percakapan dari tabel support_tickets.
 
-Untuk task ODCS Design, percakapan dibuat sekali ketika pengerjaan dimulai. Tautkan ke identitas task dan arsipkan ketika task selesai. Relasi fisik ke tabel task menunggu rancangan ODCS.
+Untuk task ODCS Design, percakapan dibuat sekali saat brief di-ACC. Tautkan ke identitas task dan arsipkan ketika task selesai. Relasi fisik ke tabel task menunggu rancangan ODCS.
 
 Usulan Main App memisahkan jenis chat langsung, grup task, dan percakapan tiket. Konteks tiket merujuk support_tickets. Keunikan percakapan langsung per pasangan dan aturan arsip masih menunggu keputusan.
 

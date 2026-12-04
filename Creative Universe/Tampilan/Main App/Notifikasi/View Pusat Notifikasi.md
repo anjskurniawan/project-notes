@@ -10,7 +10,11 @@ Membantu pengguna memahami pembaruan dan menuju objek terkait.
 
 CMP-006 Navbar Portal dapat memuat CMP-015 Panel Ringkas Notifikasi. CMP-003 Daftar Notifikasi memakai CMP-016 Kartu Notifikasi untuk setiap pemberitahuan.
 
-## Bahan review
+## Rancangan awal Pusat Notifikasi
+
+Tampilkan panel ringkas pada navbar serta daftar penuh dengan Semua, Belum Dibaca, dan Tandai Semua Dibaca. Badge menunjukkan total belum dibaca. Pengelompokan berdasarkan tujuan tetap memberi akses ke tiap item. Saat tujuan tidak tersedia, tampilkan keterangan singkat dan akses kembali ke Home.
+
+## Catatan review sebelumnya
 
 Rinci penanda belum dibaca, informasi yang aman tampil, dan keadaan tujuan tidak tersedia.
 

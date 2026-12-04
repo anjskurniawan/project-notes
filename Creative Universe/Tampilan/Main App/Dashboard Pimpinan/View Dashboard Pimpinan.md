@@ -10,7 +10,11 @@ Menyajikan hal yang perlu ditangani Manajer dan SPV Design sesuai cakupan.
 
 CMP-034 Panel Antrean Keputusan mengumpulkan jalur tindakan yang relevan. CMP-035 Panel Rekam Kerja Creative merangkum aktivitas. CMP-033 Daftar dan Detail Tiket dapat dipakai untuk antrean dukungan bersama.
 
-## Bahan review
+## Susunan awal Dashboard Pimpinan
+
+Gunakan urutan Antrean Keputusan, Tiket, Anggota Creative, dan Rekam Kerja untuk Manajer serta SPV. Tampilkan item sesuai cakupan peran dan tautkan ke sumbernya. Bedakan nol, data belum tersedia, dan gagal dimuat.
+
+## Catatan review sebelumnya
 
 Tentukan komposisi Manajer dan SPV serta data dan aksi yang mengikuti modul sumber.
 

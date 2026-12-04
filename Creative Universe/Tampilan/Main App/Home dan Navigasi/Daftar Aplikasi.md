@@ -3,5 +3,5 @@
 ID **CMP-008** · **Draf**
 
 - **Pemakaian** — Home.
-- **Kebutuhan dan interaksi** — Usulan pintu masuk untuk modul yang diizinkan. Modul yang sedang tidak tersedia dapat memiliki keterangan sementara. Bentuk penyajian dibahas saat review.
+- **Kebutuhan dan interaksi** — Pintasan Home memakai katalog yang sama dengan Menu Pintasan Aplikasi. Aplikasi berizin yang sedang dinonaktifkan dapat tampil dengan keterangan dan tanpa tautan aktif.
 - **Acuan kebutuhan** — Home dan Navigasi Portal.

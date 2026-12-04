@@ -23,7 +23,7 @@ Tema yang didukung adalah light, dark, dan auto. Bahasa dan nilai bawaan masih p
 
 Pengaturan Akun mengusulkan satu preferensi per akun yang berlaku lintas perangkat. Tema Auto mengikuti perangkat. Default bahasa dan tema masih terbuka.
 
-Usulan review Main App: Bahasa Indonesia dan tema Auto menjadi nilai awal. Preferensi tersimpan per akun dan berlaku lintas perangkat.
+Bahasa Indonesia dan tema Auto menjadi nilai awal. Tema Auto mengikuti perangkat yang sedang digunakan. Pilihan bahasa dan tema tersimpan per akun dan berlaku lintas perangkat.
 
 ## Pengaturan akun tambahan
 

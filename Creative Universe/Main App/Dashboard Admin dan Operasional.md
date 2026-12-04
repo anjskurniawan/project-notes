@@ -6,7 +6,19 @@ Status layanan dan gangguan dilihat dari Dashboard Admin. Home Admin menyediakan
 
 Dashboard ini adalah ruang Main App untuk development, pemantauan, pengelolaan akun dan akses, serta maintenance. Hanya Admin boleh membuka dashboard ini. Hak per tindakan mengikuti Peran dan Hak Akses. Hak admin operasional perlu dipetakan secara eksplisit, termasuk perbedaannya dengan akses pimpinan ke Dashboard Pimpinan Creative.
 
-## Cakupan yang diusulkan
+## Rancangan awal Dashboard Admin
+
+Urutan utama adalah **Ringkasan**, **Pengelolaan Akun**, **Tiket**, **Aktivitas**, dan **Operasional**. Persetujuan Creative tetap dapat ditangani oleh Admin jika diperlukan. Manajer dan SPV menangani pengajuan rutin.
+
+Ringkasan menampilkan kesehatan layanan dan pekerjaan operasional yang perlu perhatian. Tampilkan kondisi database, Doran jika tersedia pemeriksaan resmi, scheduler, antrean atau worker yang relevan, status maintenance, dan waktu backup serta uji restore terakhir. Bedakan sehat, bermasalah, belum diperiksa, hasil sudah lama, dan tidak berlaku. Jalankan pemeriksaan manual dan terjadwal. Tampilkan waktu serta hasil terakhir agar operator dapat menilai keadaan ketika pemeriksaan baru gagal.
+
+Pengelolaan Akun menampilkan status akses, proses onboarding, keanggotaan Creative, dan peran sebagai informasi terpisah. Gunakan cakupan dan tindakan dari [[Pengelolaan Akun]]. Tiket memakai antrean dan izin dari [[Help and Support]]. Activity Log dapat difilter menurut pelaku, target, waktu, jenis, dan hasil. Tampilkan data yang diperlukan untuk penelusuran. Rahasia dan payload lengkap integrasi tetap berada di luar log yang ditampilkan.
+
+Operasional menyediakan aksi terkontrol untuk maintenance, pengaturan login Admin lokal, dan pemeriksaan layanan. Perubahan akses yang bisa menutup jalur kembali memerlukan prasyarat pemulihan, ringkasan dampak, dan konfirmasi. Log menyimpan pelaku, waktu, target, dan hasil. Migrasi, reset, pemulihan data, dan perintah operator dijalankan melalui prosedur deployment atau pemulihan. Dashboard menampilkan status backup dan hasil uji restore. Aktivasi maintenance mempertahankan halaman informasi layanan dan jalur pemulihan operator sesuai lingkungan target.
+
+Patokan retensi Main App adalah audit tindakan sensitif selama 12 bulan, notifikasi dibaca selama 90 hari sejak dibaca, failed jobs selama 30 hari, dan unggahan sementara tanpa referensi selama 7 hari. Paket tiket memakai aturan [[Help and Support]]. Verifikasi cakupan data dan rujukan berkas sebelum mengaktifkan cleanup di lingkungan tujuan.
+
+## Riwayat rancangan panel
 
 Cakupan yang diusulkan meliputi Overview, Activity Log, dan User Management. Tiket dan tindakan operasional ditinjau sesuai kebutuhan rilis serta kesanggupan shared hosting.
 
@@ -80,9 +92,9 @@ Usulan awal mempertahankan reset, restore, dan migrasi di prosedur operasional. 
 
 Uji operator tanpa izin tindakan, prasyarat gagal, dua tindakan bersamaan, maintenance menutup akses UI, dan pemulihan jika Admin terakhir kehilangan akses. Untuk log dan cleanup, uji media atau data yang masih direferensikan dan audit yang masih dalam retensi. Gunakan operational_audit_events dan service_checks jika perlu histori.
 
-## Hasil review Main App
+## Riwayat usulan review Main App
 
-Dasar keputusan berlaku sesuai jawaban pengguna. Bagian berlabel usulan dan detail yang masih menunggu desain belum ditetapkan sebagai aturan final.
+Dasar keputusan berlaku sesuai jawaban pengguna. Catatan di bawah merekam tahap review. Rancangan awal di atas menjadi acuan Main App.
 
 - **ADM-01** — Dasar keputusan: hanya Admin membuka Dashboard Admin. Pisahkan izin baca status, audit, kelola akun, izin, cabut sesi, tiket, dan maintenance per tindakan. Antrean tiket biasa dibagi dengan Manajer dan SPV. Antrean awal tiket login berada di Admin. Setiap tiket hanya ditangani satu petugas aktif.
 - **ADM-02** — **Usulan.** Usulan cakupan, tanpa menetapkan urutan rilis: Overview, Activity Log, User Management, dan akses tiket. Health checks bisa manual atau terjadwal sesuai hosting. Ringkasan antrean serta alert menyusul ketika sumber dan ambangnya jelas.

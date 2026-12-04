@@ -119,6 +119,14 @@ Pusher dapat dipertimbangkan untuk memberi sinyal privat kepada pemohon setelah 
 `GET /api/notifications?unread=1` memuat daftar berpaginasi dan `unread_count`; `POST /api/notifications/{id}/read`, `POST /api/notifications/read-all`, dan `POST /api/notifications/{id}/open` menangani baca serta pemeriksaan target. Semua memakai sesi, status akun dan onboarding. Realtime menggunakan Pusher Channels melalui kanal privat `notifications.{user_id}` dengan payload kosong; backend menyimpan event sebelum siaran. Sinyal gagal dicatat tanpa membatalkan transaksi dan belum punya antrean retry. Kredensial Pusher lama dipakai dari konfigurasi lokal; nilai kredensial tidak didokumentasikan di vault.
 
 
+## Kontrak lintas fitur Main App
+
+- Home dan navbar memakai sumber katalog dan akses yang sama. Tujuan setelah login merupakan referensi internal yang divalidasi backend. Percobaan melanjutkan tujuan tidak mengulang operasi tulis.
+- API Messages memeriksa akun, peserta, status chat, dan izin konteks pada setiap pengambilan pesan atau file dan setiap pengiriman. Respons tidak memaparkan jalur penyimpanan privat. Percobaan ulang memakai ID pengiriman yang sama.
+- Broadcast Messages dan Notifikasi menjadi sinyal pembaruan. Data tersimpan tetap diambil dari API dan dicek ulang setelah reconnect. Indikator di klien tidak memberi hak akses. Gangguan pemasok broadcast tidak membatalkan transaksi sumber.
+- Dashboard mengambil status dan agregat dari pemilik data. Gunakan cakupan yang sama saat menghitung ringkasan dan membuka daftar atau detail. Operasi layanan memiliki referensi eksekusi serta prosedur pemulihan. Pemetaan health Doran, scheduler atau worker, origin dan cookie, batas file hosting, dan uji restore tetap diperiksa di lingkungan target.
+- Patokan retensi dan aturan arsip ada di catatan fitur. Sebelum mengaktifkan cleanup, verifikasi umur dari peristiwa yang tepat, pengecualian retensi, dan rujukan berkas yang masih aktif.
+
 ## API Home lokal
 
 `GET /api/home` memakai sesi web dan pemeriksaan akses akun. Respons memuat `screen`, `onboarding_status`, `name`, `role`, `actions`, dan `summary`. Kode `screen` adalah `onboarding`, `user`, `creative`, `admin`, atau `portal` untuk akun selesai onboarding tanpa role. Ringkasan diambil dari sumber notifikasi dan persetujuan Creative. Kolom ringkasan yang tidak diizinkan tidak dikirim. Nilai `null` berarti sumber gagal dibaca. Izin saat menjalankan setiap tindakan tetap diperiksa di API pemiliknya.

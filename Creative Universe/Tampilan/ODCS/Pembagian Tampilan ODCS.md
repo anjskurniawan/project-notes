@@ -7,7 +7,7 @@ ODCS punya tiga tampilan. Setiap tampilan berangkat dari pekerjaan yang perlu di
 | Tampilan | Pengguna utama | Fokus |
 | --- | --- | --- |
 | Request | Pengorder Kerja | Buat request, lengkapi brief, dan lihat progres. Untuk Design, tinjau hasil setelah review SPV dan beri rating wajib 1–5 bintang setelah task selesai. Rating tertunda harus diisi sebelum mengirim request Design baru sesuai aturan Alur Design ODCS. |
-| Design | Creative Designer | Lihat penugasan Design, periksa brief, kerjakan atau revisi desain, dan kirim hasil ke SPV Design untuk review. |
+| Design | Creative Designer dan SPV yang mendapat penugasan Designer | Lihat penugasan Design, periksa brief, kerjakan atau revisi desain, dan kirim hasil ke SPV Design untuk review. |
 | Produksi Video dan Foto | Creative Video, Content Creator, dan Creative Video Analyst | Lihat penugasan Video dan Foto sesuai tanggung jawab. |
 
 ## Akses untuk berpindah tampilan
@@ -24,6 +24,6 @@ Saya membaca catatan awal sebagai SPV tetap bisa membuka Request dan Design. Per
 
 - Saat SPV membuka tautan langsung ke tampilan Produksi Video dan Foto, sistem menolak akses ke tampilan itu.
 - Saat Manajer berpindah dari Design ke Produksi Video dan Foto, daftar yang tampil mengikuti jenis pekerjaan dan cakupan akses produksi.
-- Ketiga role dalam tampilan Produksi Video dan Foto dapat melihat tugas sesuai penugasan. Pembagian tindakan Creative Video, Content Creator, dan Video Analyst masih perlu ditetapkan.
+- Ketiga role dalam tampilan Produksi Video dan Foto dapat melihat tugas sesuai penugasan. Untuk Video, tindakan mengikuti tahap dan penugasan yang dirinci di [[Peran dan Penugasan Video]].
 
 Rangkaian tahap ada di catatan Alur Design ODCS dan Produksi Video dan Foto.

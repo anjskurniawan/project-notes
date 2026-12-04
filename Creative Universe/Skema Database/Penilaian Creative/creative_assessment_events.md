@@ -18,4 +18,4 @@ Riwayat perubahan nilai, keputusan, dan penerbitan.
 
 ## Aturan data
 
-Catat penerbitan, pembukaan koreksi, dan perubahan nilai oleh Manajer setelah SPV mengisi. Wajibkan alasan untuk koreksi. Lindungi detail peristiwa dengan aturan akses yang sama dengan detail rapor.
+Catat penerbitan, pembukaan koreksi, perubahan nilai oleh Manajer setelah SPV mengisi, serta referensi bukti yang ditambah atau diubah saat koreksi. Wajibkan alasan untuk membuka koreksi. Peristiwa penerbitan merekam versi yang diterbitkan dan versi sebelumnya jika ada. Satu aksi batch menautkan hasil per anggota agar percobaan ulang dapat ditelusuri. Lindungi detail peristiwa dengan aturan akses yang sama dengan detail rapor.

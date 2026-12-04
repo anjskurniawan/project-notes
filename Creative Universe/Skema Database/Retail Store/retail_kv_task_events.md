@@ -22,4 +22,4 @@ Riwayat perubahan tugas untuk audit dan perhitungan durasi tahap.
 
 ## Relasi dan aturan
 
-Relasi ke retail_kv_tasks, users dan retail_kv_task_files. Jenis peristiwa dapat mencakup transisi status, perubahan deadline, review file, dan pencatatan hasil email setelah alurnya ditetapkan.
+Relasi ke retail_kv_tasks, users dan retail_kv_task_files. Jenis peristiwa dapat mencakup transisi status, perubahan deadline, review file, dan hasil email. Untuk seluruh transisi status KV, actor_user_id merekam Leader yang menyimpan transisi. Pada ACC Draft dan Approve Design, simpan identitas pencatat serta keputusan CEO di luar portal secara terpisah. Catat waktu ACC dan reviewed_file_id untuk versi draft atau desain final yang disetujui. Pada Kirim Email, simpan waktu pengiriman aktual yang dilaporkan dan waktu Leader mencatat status.

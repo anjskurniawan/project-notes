@@ -6,7 +6,11 @@ Pengorder Kerja menyiapkan kebutuhan desain melalui lima tahap. Catatan ini meng
 
 **New Request → 1. Pilih Design → 2. Pilih kategori → 3. Tentukan Designer → 4. Isi brief → 5. Periksa dan kirim**
 
-Kategori Design menjadi spesialisasi untuk menyaring kandidat Designer. Pengorder Kerja memilih Designer ketika ada dua atau lebih kandidat yang cocok dan tersedia.
+Kategori Design menjadi spesialisasi untuk menyaring kandidat Designer. Pengorder Kerja memilih Designer ketika ada dua atau lebih kandidat yang cocok dengan kategori, termasuk saat ketersediaan jadwalnya terbatas. Task Big Project dari arahan CEO dibuat langsung di ODCS Design oleh Manajer Creative Production atau SPV Design. Lihat [[Alur Design ODCS#Big Project arahan CEO]].
+
+## Task dari client eksternal
+
+Designer yang menangani pekerjaan client eksternal memiliki izin khusus untuk membuat task Design untuk dirinya sendiri di ODCS. Untuk Doran Souvenir, jalur penerimaan brief dari client mengikuti koordinasi melalui Sales Souvenir sesuai SOP.DSI.CRP.02 Rev.00 bagian 5.2. Designer terkait membuat task dan mencatat persetujuan yang sudah diberikan client di ODCS. Pencatatan ACC tidak memerlukan screenshot chat atau lampiran bukti. Dengan izin ini, pencatatan task dan ACC dapat berjalan tanpa menunggu Sales Souvenir menginputnya di portal. Manajer Creative Production dan SPV Design dapat menetapkan kategori Design pada Designer. Untuk kategori yang menangani client eksternal, izin membuat task sendiri dan mencatat ACC client langsung mengikuti penetapan kategori tersebut.
 
 ## Catatan atomik
 

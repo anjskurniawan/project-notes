@@ -3,5 +3,5 @@
 ID **CMP-009** · **Draf**
 
 - **Pemakaian** — Navigasi portal.
-- **Kebutuhan dan interaksi** — Kandidat pintasan menuju aplikasi yang diizinkan. Pertimbangkan kebutuhan menu ini bersama Daftar Aplikasi agar fungsi yang sama cukup didokumentasikan sekali.
+- **Kebutuhan dan interaksi** — Menu Aplikasi tersedia dari navbar di setiap halaman portal. Daftar memakai katalog yang sama dengan Home. Aplikasi yang sementara dinonaktifkan dapat tampil dengan keterangan dan tanpa tautan. Sembunyikan aplikasi yang belum dirilis dan yang di luar izin.
 - **Acuan kebutuhan** — Home dan Navigasi Portal.

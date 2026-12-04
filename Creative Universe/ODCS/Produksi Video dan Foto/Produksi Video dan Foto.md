@@ -11,6 +11,8 @@ Jadwal Shooting & Foto sudah menggabungkan kedua pekerjaan. Sheet Request Foto P
 ## Rincian produksi
 
 - [[Pengajuan Video dan Foto]] — satu pintu, syarat brief, PIC, dan perbedaan data request.
+- [[Operasional ODCS Video]] — aturan operasional, riwayat, laporan, dan skenario pilot.
+- [[Peran dan Penugasan Video]] — pembagian role portal, PIC per tahap SOP, dan cakupan izin.
 - [[Workflow Produksi Video dan Foto]] — status Video, ACC moodboard Foto, review, revisi, dan penyelesaian.
 - [[Jadwal dan Timeline Produksi]] — jadwal shooting dan foto, target, progres, serta distribusi.
 - [[Kuota Video per Akun]] — kuota 150 video per bulan dalam referensi dan aturan prioritas.
@@ -18,7 +20,7 @@ Jadwal Shooting & Foto sudah menggabungkan kedua pekerjaan. Sheet Request Foto P
 
 ## Keputusan terbuka
 
-Foto sudah termasuk cakupan tim berdasarkan referensi. Penerapan aturan PIC Sosial Media untuk Foto dan mekanisme kuota Foto belum ditetapkan. Sebagai awal, satu request memiliki satu jenis output. Jika sebuah kampanye perlu video dan foto, usulkan dua request yang bisa merujuk ke satu agenda shooting.
+Pengajuan Foto mandiri melalui Pengorder Kerja. Satu request memiliki satu jenis output. Jika satu kampanye membutuhkan video dan foto dari sesi yang sama, hubungkan dua task ke satu agenda bersama. Konfigurasi kuota Foto dapat ditambahkan jika tim menetapkan kebijakan terpisah. Lihat [[Workflow Produksi Video dan Foto#Foto mandiri di ODCS]].
 
 ## Peta delapan gambar
 

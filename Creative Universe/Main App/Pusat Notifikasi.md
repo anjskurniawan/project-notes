@@ -1,97 +1,35 @@
 # Pusat Notifikasi
 
-Pengajuan onboarding Creative baru memberi notifikasi di dalam portal kepada Manajer Creative Production dan SPV Creative Designer yang aktif. Admin tetap dapat membuka antrean. Pembaruan status bagi pemohon tampil di halaman tunggu melalui alur onboarding.
-
 [[Main App]]
 
-Notifikasi adalah pusat pemberitahuan dalam Main App yang menampung peristiwa dari Main App dan Sub App. Catatan awal menetapkan Pusher sebagai layanan realtime.
+Pusat Notifikasi menampilkan pembaruan di dalam portal untuk akun yang berhak. Modul sumber menyimpan keputusan bisnis dan menentukan penerima. Notifikasi membawa pengguna ke sumber sesuai akses yang berlaku saat dibuka.
 
-## Alur yang diusulkan
-
-1. Modul sumber melaporkan peristiwa dan objek yang terkait. Daftar peristiwa dan penerima ditetapkan per modul.
-2. Backend menentukan penerima yang berhak, menyimpan pemberitahuan per penerima, lalu mengirim pembaruan realtime melalui Pusher.
-3. Pengguna melihat pemberitahuan di pusat Notifikasi. Saat membuka halaman atau tersambung kembali, aplikasi mengambil daftar terbaru dari backend. Penyimpanan ini memungkinkan riwayat tetap tersedia saat pengiriman realtime gagal.
-4. Pengguna membuka pemberitahuan. Backend memeriksa izin atas data tujuan. Status baca dicatat per penerima sesuai pemicu yang dipilih.
-
-## Pemicu pemberitahuan yang diusulkan
+## Pemicu Main App
 
 | Peristiwa | Penerima | Tujuan |
 | --- | --- | --- |
-| Pesan baru di percakapan yang diizinkan | Peserta yang masih berhak, selain pengirim | Percakapan terkait |
-| Tiket bantuan biasa mulai diproses, meminta informasi, dilanjutkan, atau selesai | Pelapor | Detail tiket di Help and Support. Percakapan tersedia bagi peserta berwenang. |
-| Tiket dialihkan atau ditugaskan | Petugas yang ditunjuk | Detail tiket setelah izin diperiksa. Isi tiket dan kontak pelapor tidak ditampilkan pada judul notifikasi. |
-| Permintaan keanggotaan Creative masuk | Admin, Manajer, dan SPV | Daftar persetujuan pada dashboard yang berwenang |
-| Keanggotaan Creative disetujui atau ditolak | Pemohon | Halaman status Onboarding dan Persetujuan Creative. Jika akun belum mendapat akses Main App, hasil tetap harus dapat dilihat dari jalur onboarding. |
+| Pengajuan onboarding Creative baru | Manajer dan SPV Design yang aktif | Antrean atau detail pengajuan sesuai izin. Admin tetap dapat membuka antrean melalui dashboard. |
+| Hasil onboarding Creative | Pemohon | Halaman tunggu menampilkan hasil langsung. Akses Home mengikuti [[Onboarding dan Persetujuan Creative]]. |
+| Pesan baru yang sah | Peserta yang masih berhak selain pengirim | Percakapan dan pesan pemicu jika tersedia. |
+| Tiket biasa diambil, diminta informasi, dilanjutkan, atau selesai | Pelapor | Detail tiket sesuai izin. |
+| Tiket ditugaskan atau dialihkan | Petugas yang ditunjuk | Detail tiket sesuai izin. Petugas menghubungi pelapor tiket login secara manual berdasarkan [[Help and Support]]. |
 
-## Aturan tampil dan baca yang diusulkan
+Petugas menerima pemberitahuan tanpa menampilkan isi pesan, isi laporan sensitif, atau nomor kontak pada judul. Modul kerja dapat mendaftarkan pemicu setelah aktor dan aturan aksesnya ditetapkan dalam spesifikasi modul tersebut.
 
-- Tampilkan jumlah belum dibaca dari backend. Item menjadi dibaca saat pengguna membukanya dari daftar atau menandainya secara eksplisit. Menerima pembaruan realtime saja tidak mengubah status baca.
-- Simpan pemberitahuan sebelum mengirim sinyal Pusher. Setelah tersambung kembali, muat ulang riwayat dan jumlah belum dibaca dari backend.
-- Periksa izin penerima ketika membuat pemberitahuan dan ketika membuka tujuan. Gunakan ringkasan yang tidak mengungkap isi tiket atau pesan kepada pihak yang tidak berhak.
-- Untuk rilis awal, usulkan pemberitahuan hanya melalui aplikasi. Peristiwa dari ODCS dan Sub App lain dirinci saat alurnya sudah tersedia. Kandidat untuk Retail Store adalah penugasan KV, perubahan deadline, dan perubahan tanggal buka. Penerima serta aturan pengiriman masih terbuka.
+## Daftar, status baca, dan tujuan
 
-## Data yang dibutuhkan
+1. Navbar menampilkan badge jumlah notifikasi belum dibaca. Panel ringkas memuat pembaruan terakhir dan tautan ke Pusat Notifikasi. Daftar penuh mendukung **Semua**, **Belum Dibaca**, dan **Tandai Semua Dibaca**.
+2. Setiap penerima mempunyai status baca sendiri. Membuka suatu item atau menandainya dibaca memperbarui item itu. Filter atau pengelompokan tidak mengubah hitungan total badge. Pemberitahuan untuk satu target dapat dikelompokkan secara visual. Pengguna tetap dapat membuka setiap item.
+3. Cek izin tujuan saat dibuka. Jika objek ada di arsip dan masih boleh dibaca, buka arsip. Jika tidak tersedia, beri pesan yang jelas dan jangan tampilkan detail target.
+4. Popup pesan ditahan saat penerima sedang membuka percakapan yang sama atau percakapan dibisukan. Item tetap tercatat sesuai aturan baca. Badge Messages dan Notifikasi berasal dari sumber masing-masing.
 
-| Data | Usulan kolom dan aturan |
-| --- | --- |
-| Peristiwa notifikasi | id, modul_sumber, jenis_peristiwa, referensi_peristiwa, jenis_objek dan objek_id jika ada tujuan, judul, ringkasan opsional, dibuat_pada. Referensi peristiwa stabil membantu mencegah duplikasi. |
-| Penerima notifikasi | notifikasi_id, user_id, dibaca_pada opsional. Pasangan notifikasi dan penerima unik. |
-| Pengiriman realtime | Jika perlu pelacakan, catat ID pemberitahuan, status pengiriman, waktu percobaan, dan kode kegagalan. Status pengiriman terpisah dari status baca. |
+## Pengiriman dan retensi
 
-## Pemicu ODCS Design
+Simpan peristiwa dan penerimanya terlebih dahulu. Kirim sinyal privat setelah transaksi. Browser memuat ulang data sesuai izin saat mendapat sinyal, tersambung kembali, atau membuka daftar. Kegagalan broadcast tidak mengubah tindakan sumber. Ulangi pengiriman yang gagal lewat mekanisme pemulihan dengan ID yang sama. Gangguan berulang masuk status operasional Admin.
 
-Brief baru dan brief yang diperbaiki memberi notifikasi kepada Creative Designer. Brief yang dikembalikan atau diterima hingga masuk antrean memberi notifikasi kepada Pengorder Kerja. Pemetaan tahap selanjutnya dan toast per tindakan ada di Notifikasi dan Toast Task Design.
+Untuk rancangan awal, simpan notifikasi yang sudah dibaca selama 90 hari sejak waktu baca. Notifikasi belum dibaca tetap tersedia. Penghapusan satu penerima tidak menghapus riwayat penerima lain. Kanal pemberitahuan luar portal dan preferensi per jenis ditunda.
 
-## Akses dan skenario gagal
-
-| Kondisi | Hasil yang diusulkan |
-| --- | --- |
-| Pusher gagal atau pengguna sedang offline | Pemberitahuan yang sudah tersimpan muncul setelah daftar dimuat ulang atau koneksi pulih. |
-| Peristiwa yang sama diproses ulang | Penerima melihat satu pemberitahuan untuk peristiwa itu. |
-| Objek dihapus, task diarsipkan, atau izin penerima dicabut | Periksa ulang akses. Jika ada tujuan arsip yang masih boleh dibuka, arahkan ke sana. Jika tidak, tampilkan bahwa tujuan tidak tersedia. |
-| Pengguna membuka pemberitahuan akun lain | Backend menolak akses ke pemberitahuan dan data tujuannya. |
-| Status baca berubah di perangkat lain | Saat daftar diperbarui, status dan jumlah belum dibaca mengikuti data backend. |
-
-## Kriteria penerimaan
-
-- Pengguna yang berhak menerima pemberitahuan dari modul yang sudah terdaftar dapat menemukannya di satu daftar.
-- Pengguna yang sedang terhubung mendapat pembaruan realtime. Pengguna yang sempat offline melihat pemberitahuan yang tersimpan setelah membuka ulang daftar.
-- Membaca pemberitahuan pada satu akun memperbarui status milik akun tersebut.
-- Tujuan pemberitahuan hanya dapat dibuka selama pengguna memiliki izin sesuai Peran dan Hak Akses.
-
-## Aturan pengiriman dan visibilitas
-
-| Tahap | Perilaku yang diusulkan |
-| --- | --- |
-| Buat peristiwa | Setelah aksi utama tersimpan, sumber menerbitkan ID peristiwa stabil, jenis, objek, dan waktu. Satu peristiwa dapat menghasilkan beberapa penerima. |
-| Tentukan penerima | Backend membaca role, penugasan, dan status objek. Hindari pemberitahuan kepada pengirim untuk pesan biasa sebagai default usulan. |
-| Simpan dan siarkan | Simpan penerima dan status belum dibaca sebelum mengirim pembaruan lewat kanal Pusher yang hanya dapat diakses penerima. Bila gagal, daftar tetap dapat dimuat lewat API. |
-| Tampilkan | Usulan panel ringkas di Home menampilkan beberapa entri. Pusat Notifikasi memuat riwayat bertahap, filter belum dibaca, dan penanda waktu. |
-| Buka atau tandai | Status baca milik penerima. Cek izin pada objek tujuan dan kembalikan status yang jelas jika akses hilang atau objek diarsipkan. |
-| Bersihkan | Masa simpan mengikuti kebijakan. Usulkan retensi terpisah dari audit sensitif dan histori objek asal. |
-
-## Pemetaan lintas fitur
-
-- Pertahankan pemicu awal untuk pesan baru, tiket mulai diproses atau selesai, serta pengajuan dan hasil persetujuan Creative.
-- Untuk ODCS Design, brief baru atau diperbaiki menuju Designer. Brief dikembalikan atau masuk antrean menuju Pengorder Kerja. Lihat Notifikasi dan Toast Task Design untuk rute peristiwa berikutnya.
-- Kandidat tambahan adalah hasil siap direview SPV, hasil siap dicek Pengorder Kerja, revisi tambahan, rating tertunda, dan perubahan penugasan KV atau jadwal toko. Pilih penerima sebelum diaktifkan.
-- Toast muncul di perangkat pelaku untuk memberi hasil tindakan. Notifikasi tersimpan untuk pihak yang perlu mengetahui perubahan. Aksi yang sama dapat memiliki keduanya bila dibutuhkan.
-
-## Pemeriksaan tambahan
-
-Uji penerima berubah setelah notifikasi dibuat, reconnect saat beberapa peristiwa tertunda, penandaan baca di dua perangkat, pengiriman ulang event, dan penerima yang belum boleh masuk Main App. Untuk pengguna onboarding, halaman status tetap menjadi jalur membaca hasil. Usulkan kunci unik event dan penerima agar notifikasi tidak berlipat.
-
-## Hasil review Main App
-
-Dasar keputusan berlaku sesuai jawaban pengguna. Bagian berlabel usulan dan detail yang masih menunggu desain belum ditetapkan sebagai aturan final.
-
-- **NOT-01** — **Usulan.** Usulan pemetaan: onboarding ke pemeriksa dan pemohon menuju status; pesan baru ke peserta yang berhak menuju chat; tiket diproses atau selesai ke pelapor menuju tiket; brief ke Designer dan keputusan ke Pengorder Kerja menuju task; hasil siap dicek ke PIC Request; perubahan KV dan jadwal ke pihak yang ditugaskan; rapor terbit ke pemilik rapor; respons Form baru ke pengelola yang ditunjuk. Pengaturan tiap pemicu tetap dirinci di modulnya.
-- **NOT-02** — **Usulan.** tetap simpan peristiwa untuk riwayat, tetapi hilangkan pop-up tambahan saat penerima sedang membuka percakapan yang sama. Kelompokkan pesan beruntun secara visual per chat. Gunakan satu ID per kejadian dan pengingat hanya untuk status yang membutuhkan tindakan.
-- **NOT-03** — **Usulan.** item ditandai dibaca saat dibuka atau pengguna memilih tandai dibaca. Sediakan tandai semua dibaca. Badge mengikuti jumlah total belum dibaca milik pengguna, terpisah dari filter tampilan.
-- **NOT-04** — **Usulan.** judul memuat jenis kejadian dan nama objek yang aman. Untuk tiket, pesan, dan Assessment sensitif, ringkasan cukup menyebut bahwa ada pembaruan. Detail hanya terlihat setelah pengguna berwenang membuka tujuan.
-- **NOT-05** — **Usulan.** arahkan ke arsip jika masih berhak. Jika izin dicabut, sembunyikan detail dan tampilkan tujuan tidak tersedia saat pengguna mengikuti tautan lama. Riwayat pemberitahuan internal mengikuti kebijakan retensi.
-- **NOT-06** — **Usulan.** mulai dari notifikasi dalam aplikasi dengan kandidat retensi 90 hari untuk review. Sediakan opsi tandai dibaca. Preferensi per jenis, hapus, arsip, dan kanal luar aplikasi diputuskan saat kebutuhan teruji.
-- **NOT-07** — **Usulan.** backend mengotorisasi kanal Pusher per pengguna. Simpan notifikasi dulu, lalu kirim atau retry sinyal yang gagal tanpa membuat item ganda. Setelah reconnect, muat ulang dari API. Admin mendapat alert operasional jika gangguan berulang.
+Catatan implementasi di bawah mencatat perilaku lokal pada checkpoint masing-masing.
 
 ## Implementasi lokal Pusat Notifikasi
 

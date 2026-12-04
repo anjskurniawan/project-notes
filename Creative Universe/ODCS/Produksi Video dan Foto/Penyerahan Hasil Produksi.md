@@ -23,7 +23,8 @@ Akar folder lama adalah `\\haris-pc\18 TERABYTE\CREATIVE VIDEO`. Folder tujuan b
 
 ## Penyerahan dan publikasi
 
-- Usulkan pemilihan folder berdasarkan jenis hasil dan akun yang tercatat. Tim produksi menyimpan tautan atau referensi folder hasil pada task.
-- **Siap Upload** menunjukkan hasil bisa diperiksa. **Done** Video pada referensi berarti PIC Request telah menandai video sudah diunggah. Catat tautan publikasi dan waktu aktual jika tersedia.
-- Foto dapat selesai lewat penerimaan hasil sesuai aturan yang akan ditetapkan. Distribusi publik tetap dapat dicatat jika relevan.
+- Pilih lokasi penyimpanan sesuai jenis hasil dan akun yang dikonfigurasi saat production. Tim produksi menyimpan file project dan hasil akhir sesuai sistem penyimpanan yang berlaku, lalu mencatat tautan atau referensinya pada task.
+- Di ODCS, status **Selesai** ditetapkan saat hasil video final diserahterimakan kepada Pengorder sesuai SOP.DSI.CRP.01 Rev.00 bagian 8 langkah 8. Untuk publikasi, Pengorder mengunggah video. Manajer memastikan unggahan, lalu memantau dan mengevaluasi penayangan dalam 24 jam pertama setelah unggah. Referensi aplikasi lama memakai label **Done** saat video telah diunggah.
+- Tim produksi mencatat file atau tautan foto yang diserahkan. Setelah Pengorder mengonfirmasi penerimaan, task Foto berstatus **Selesai**. Distribusi publik dapat dicatat bila relevan.
+- Tautkan versi final pada keputusan ACC Manajer. Catat versi, pelaku, dan waktu serah terima. Progres shooting dan publikasi mengikuti tahap masing-masing.
 - Jika folder jaringan tidak dapat dibuka, tampilkan lokasi dan petunjuk akses kepada pengguna yang berhak. Pengiriman melalui kanal lain dapat dicatat terpisah dari referensi file agar hasil tetap dapat dilacak.

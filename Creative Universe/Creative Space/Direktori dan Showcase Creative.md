@@ -8,7 +8,7 @@ Creative Agent List menampilkan anggota Creative yang aktif. Showcase memperliha
 
 1. Ambil anggota yang keanggotaan Creative-nya telah disetujui dan masih aktif dari Profil Anggota Divisi Creative.
 2. Tampilkan nama, foto, jabatan, dan spesialisasi sesuai cakupan profil yang diizinkan. Satu anggota memakai identitas yang sama di direktori, showcase, dan Report.
-3. Saat anggota resign, perbarui status keanggotaannya dan keluarkan dari direktori aktif. Pertahankan akun dan histori rapornya.
+3. Saat keanggotaan Creative berakhir karena resign atau pindah divisi, keluarkan anggota dari direktori aktif. Pertahankan identitas dan arsip rapor. Akses arsip mengikuti [[Report Bulanan Creative#Histori keanggotaan dan rapor]].
 4. Jika data historis lama diperlukan, impor secara manual setelah identitas anggota diverifikasi.
 
 ## Kriteria penerimaan

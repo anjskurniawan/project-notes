@@ -29,7 +29,7 @@ Rujukan alur · `Dashboard Admin dan Operasional` · [[Tabel Dukungan dan Operas
 
 Jangan simpan rahasia pada log. Retensi dan cakupan akses perlu disepakati.
 
-Dashboard Admin hanya dapat diakses Admin. Usulan audit mencatat ekspor log, retry operasi, dan tindakan terhadap sesi atau akses dengan izin terpisah. Kandidat retensi audit sensitif adalah satu tahun dan belum menjadi kebijakan.
+Dashboard Admin hanya dapat diakses Admin. Usulan audit mencatat ekspor log, retry operasi, dan tindakan terhadap sesi atau akses dengan izin terpisah. Patokan retensi awal untuk audit tindakan sensitif adalah 12 bulan. Data dengan kewajiban simpan mengikuti pengecualian retensi portal.
 
 Migrasi `2026_11_27_000013_create_operational_actions` diterapkan di SQLite lokal. Tindakan yang diterima dicatat `running`, lalu `succeeded`, `blocked`, atau `failed`. Hasil gagal pada native maintenance dapat memerlukan pemeriksaan ulang status. `affected_count` hanya menyimpan jumlah pada cleanup, bukan isi token atau akun. Aksi memakai target bertipe tetap, tanpa `target_id` pada implementasi ini. Baca 20 catatan terakhir atau cari UUID. Tidak ada cleanup riwayat otomatis.
 

@@ -10,7 +10,11 @@ Menyediakan pemantauan dan pengelolaan operasional untuk Admin.
 
 CMP-022 Navigasi Dashboard Admin menghubungkan CMP-023 Ringkasan Sistem dan Akun, CMP-024 Direktori dan Editor Akun, CMP-025 Daftar Aktivitas Admin, CMP-026 Panel Maintenance, dan CMP-033 Daftar dan Detail Tiket.
 
-## Bahan review
+## Susunan awal Dashboard Admin
+
+Tampilkan Ringkasan, Pengelolaan Akun, Tiket, Aktivitas, dan Operasional. Ringkasan memuat status serta waktu pemeriksaan terakhir. Aksi perubahan sistem memperlihatkan target dan dampak, lalu meminta konfirmasi sebelum dijalankan.
+
+## Catatan review sebelumnya
 
 Tentukan susunan layar dan aksi per izin. Item maintenance, retensi, dan rincian audit mengikuti hasil review fondasi.
 

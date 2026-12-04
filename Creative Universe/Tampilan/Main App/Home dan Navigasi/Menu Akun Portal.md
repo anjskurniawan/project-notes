@@ -3,5 +3,5 @@
 ID **CMP-010** · **Draf**
 
 - **Pemakaian** — Navigasi portal.
-- **Kebutuhan dan interaksi** — Kandidat akses cepat ke pengaturan akun dan tindakan sesi. Tentukan informasi akun yang dibutuhkan di navigasi.
+- **Kebutuhan dan interaksi** — Menu Akun memberi akses ke profil, Pengaturan Akun, Bantuan, dan Keluar. Tampilkan nama profil serta avatar sesuai izin. Keluar pada menu ini mengakhiri sesi perangkat saat ini.
 - **Acuan kebutuhan** — Pengaturan Akun.

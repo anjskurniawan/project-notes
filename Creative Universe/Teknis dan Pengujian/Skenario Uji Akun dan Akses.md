@@ -249,6 +249,25 @@ Suite SQLite lulus 74 tes dan 850 assertion. Fixture mencakup foto profil, bukti
 
 Suite lulus 76 tes dan 885 assertion. Worker queue:work --once pada SQLite memproses probe dan mengubah bukti dari unobserved ke observed. Bukti lama menjadi stale. Driver sync menjadi not_applicable. Simulasi retensi membedakan berkas lama yang masih dirujuk dari berkas yatim dan tidak menghapus keduanya.
 
+## Skenario lintas fitur blueprint Main App
+
+| Skenario | Hasil yang diharapkan |
+| --- | --- |
+| Pengguna membuka daftar aplikasi di Home dan menu Aplikasi dari halaman lain | Daftar memakai katalog dan izin yang sama. Modul yang dinonaktifkan tidak dapat dibuka. Modul yang belum dirilis atau di luar izin disembunyikan. |
+| Pengguna membuka tautan privat sebelum login | Setelah login, tujuan dibuka hanya jika onboarding selesai dan izin masih berlaku. Tujuan hilang mengarah ke Home dengan penjelasan. Operasi tulis tidak dikirim ulang. |
+| User non-Creative mencoba membuka chat baru atau membalas chat yang sah | Pembukaan chat baru ditolak. Balasan pada chat yang sah berhasil jika izin dan status percakapan masih berlaku. |
+| Dua peserta membuka chat yang sama dan salah satunya mengulang pengiriman | Hanya ada satu percakapan per pasangan. ID pengiriman ulang menghasilkan satu pesan. |
+| Pengguna mengarsipkan atau membisukan chat | Preferensi berlaku pada pengguna tersebut. Pesan baru yang sah membawa chat kembali dari arsip. Percakapan senyap tetap mencatat notifikasi tanpa popup. |
+| Izin pengguna atas percakapan atau lampiran hilang | Pesan dan unduhan diperiksa ulang pada permintaan berikutnya. Data yang sudah di luar cakupan tidak dapat diambil. |
+| Koneksi realtime terputus setelah pesan tersimpan | Klien memuat pembaruan dari API setelah reconnect. Pesan dan notifikasi tidak berlipat. |
+| Pengguna menandai satu item atau semua notifikasi dibaca | Hanya status baca miliknya yang berubah. Badge tetap memakai total belum dibaca dan dapat diperbarui dari API. |
+| Pengguna membuka notifikasi yang objeknya tidak tersedia | Tampilkan keterangan dan navigasi kembali. Detail dari objek yang sudah di luar izin tidak ikut ditampilkan. |
+| Pengguna menyimpan tema lalu membuka portal dari perangkat lain | Perangkat lain memuat preferensi akun. Tema Auto menyesuaikan pengaturan perangkat yang dipakai. |
+| Admin lokal mengganti kata sandi atau pengguna Doran mencari aksi yang sama | Admin dapat mengganti setelah kata sandi lama valid. Sesi saat ini diperbarui, sesi lain dicabut. Perubahan kata sandi akun Doran mengikuti sistem Doran. |
+| Manajer atau SPV membuka panel dan detail yang berada di luar cakupan | Ringkasan dan detail sama-sama mengikuti izin. Data yang belum tersedia tidak tampil sebagai nilai nol. |
+| Admin menjalankan aksi operasional lalu respons terputus | Referensi aksi menampilkan dampak dan hasil yang dapat ditelusuri. Percobaan ulang tidak membuat perubahan ganda. Aksi yang memutus jalur pemulihan ditolak. |
+| Retensi notifikasi dan audit diperiksa | Notifikasi yang telah dibaca memakai umur sejak waktu dibaca. Penerima lain, data di bawah pengecualian retensi, serta berkas yang masih dirujuk tetap dipertahankan. |
+
 ## Skenario blueprint Home User
 
 | Skenario | Hasil yang diharapkan |

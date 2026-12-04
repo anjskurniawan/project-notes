@@ -23,7 +23,7 @@ Primary key gabungan. Simpan data sebelum pembaruan Pusher. Status baca milik ma
 
 Status baca dicatat per penerima. Konfirmasi pemicu baca dari Pusat Notifikasi. Periksa kembali hak terhadap objek tujuan ketika notifikasi dibuka.
 
-Usulan review Main App: tandai semua dibaca mengubah status per penerima. Badge membaca total belum dibaca tanpa bergantung pada filter. Pengelompokan pesan di UI tidak menggandakan peristiwa tersimpan.
+Tandai semua dibaca mengubah status per penerima. Badge membaca total belum dibaca tanpa bergantung pada filter. Pengelompokan pesan di UI tidak menggandakan peristiwa tersimpan. Patokan retensi adalah 90 hari sejak read_at. Penghapusan satu penerima tidak mengubah status atau histori penerima lain.
 
 ## Implementasi lokal
 

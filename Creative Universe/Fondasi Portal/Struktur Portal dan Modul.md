@@ -55,7 +55,7 @@ Permintaan pekerjaan Creative dimulai di Sub App yang menangani pekerjaan terseb
 2. **Dari notifikasi atau tautan langsung.** Identifikasi modul dan objek tujuan. Periksa sesi, akses modul, izin aksi, dan cakupan objek. Usulan awal adalah kembali ke tujuan setelah login jika objek dan izinnya masih berlaku. Jika onboarding belum selesai, dahulukan jalur onboarding.
 3. **Dari satu modul ke modul lain.** Tautkan ke objek sumber jika pengguna memiliki izin. Contoh: notifikasi ODCS membuka task, atau percakapan task membuka halaman detail yang sama. Usulan awal adalah memakai referensi ke data sumber agar status dan histori tetap konsisten.
 4. **Saat peran utama atau izin berubah.** Jika peran utama berubah saat pengguna masih login, layar yang terbuka langsung beralih ke Home sesuai peran baru tanpa refresh manual. Permintaan berikutnya tetap diperiksa dengan izin terbaru. Jika hanya izin tertentu yang berubah, hentikan aksi yang sudah tidak diizinkan dan sediakan jalan kembali ke Home atau bantuan bila halaman tidak bisa dibuka.
-5. **Saat modul belum tersedia.** Bedakan modul yang belum dirilis, modul yang dimatikan sementara, dan modul yang tidak dapat diakses oleh pengguna. Perlakuan tampil atau sembunyi per kondisi masih berupa keputusan navigasi.
+5. **Saat modul belum tersedia.** Bedakan modul yang belum dirilis, modul yang dimatikan sementara, dan modul yang tidak dapat diakses oleh pengguna. Katalog menyembunyikan modul yang belum dirilis atau tidak diizinkan. Modul yang biasanya diizinkan tetapi sementara dinonaktifkan dapat tampil dengan keterangan dan tanpa tautan aktif.
 
 ## Data yang diperlukan portal
 
@@ -85,7 +85,7 @@ Rujukan data katalog ada di tabel `modules` dan `role_permissions`. Saat menentu
 
 - Home dibedakan untuk User luar Creative dan anggota Creative. User dengan izin Assessment HRD tetap memakai Home User. Isi halaman per peran dibahas pada tahap desain halaman.
 - Seluruh modul yang dibahas dipersiapkan sebagai fondasi produksi. Urutan pengerjaan atau rilis belum ditetapkan.
-- Tentukan cara menampilkan modul yang belum tersedia, urutan navigasi, dan fallback ketika tujuan dari notifikasi tidak dapat dibuka.
+- Urutan tampilan modul mengikuti katalog. Kondisi ketersediaan dan fallback tautan mengikuti [[Home dan Navigasi Portal]].
 - Putuskan bagian katalog yang ditetapkan melalui kode dan bagian yang perlu dikelola. Matriks izin per aksi tetap dirinci di Peran dan Hak Akses.
 
 ## Katalog dan kelanjutan tujuan Home API

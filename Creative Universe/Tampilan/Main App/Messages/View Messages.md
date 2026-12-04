@@ -10,7 +10,11 @@ Memberi akses ke percakapan langsung, grup task yang aktif, dan percakapan tiket
 
 CMP-006 Navbar Portal dan CMP-028 Navigasi Inbox Messages mendampingi CMP-002 Daftar Percakapan. CMP-012 Panel Thread dan Composer membuka konteks aktif. CMP-013 Panel Chat Baru dan CMP-014 Panel Detail Percakapan ditampilkan sesuai kebutuhan dan izin. CMP-011 Panel Ringkas Messages adalah kandidat pintu masuk.
 
-## Bahan review
+## Rancangan awal Messages
+
+Tampilkan pencarian percakapan, kotak masuk, Arsip, dan badge belum dibaca. Chat Baru muncul sesuai hak memulai. Thread menyediakan histori bertahap, composer sesuai izin, status pengiriman, dan daftar lampiran privat. Pada layar sempit, tampilkan daftar lalu thread yang dipilih. Pengguna dapat kembali ke daftar tanpa kehilangan draft saat pengiriman gagal.
+
+## Catatan review sebelumnya
 
 Rinci keadaan belum memilih chat, baca saja, chat diarsipkan, dan kirim gagal.
 
