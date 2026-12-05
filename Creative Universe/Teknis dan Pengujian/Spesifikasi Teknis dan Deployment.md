@@ -4,20 +4,34 @@
 
 Creative Universe menggunakan frontend dan backend terpisah. Target deployment adalah shared hosting yang pada catatan awal tidak mendukung runtime Node.js.
 
-## Stack yang direncanakan
+## Baseline reset stack · 5 Desember 2026
 
-| Komponen | Pilihan |
+Baseline ini disiapkan di branch `refactor/technology-stack-reset` pada [repositori aplikasi](https://github.com/anjskurniawan/creative-universe-app) untuk review. Catatan kontrak dan pengujian backend sebelum reset tetap menjadi referensi historis. Rilis fondasi ini menyediakan runtime, migrasi native, dan jalur integrasi dasar. Implementasi domain mengikuti PRD, ERD, serta catatan modul aktif.
+
+| Komponen | Versi terkunci atau baseline |
 | --- | --- |
-| Backend | Laravel 10.50.3 dengan PHP 8.2, mengikuti batas hosting yang dicatat |
-| Frontend | Next.js 16.4.6 dengan App Router, TypeScript, dan static export. |
-| Styling | Tailwind CSS |
-| Database | Dikelola melalui phpMyAdmin. Konfirmasi engine dan versi database di cPanel. |
+| PHP dan Composer | PHP 8.5, diuji pada 8.5.7 dengan Composer 2.10.1 |
+| Backend | Laravel Framework 13.45.0 dengan constraint ^13.45, skeleton Laravel 13.11.0 |
+| Autentikasi dan broadcast | Sanctum 4.5.0 dan Pusher PHP SDK 7.3.0. Broadcast lokal memakai koneksi log. |
+| Node.js dan frontend | Node.js 24 LTS, diuji pada 24.16.0. Next.js 16.5.0 App Router, React 19.3.1, TypeScript 6.0.3. |
+| UI dan motion | Tailwind CSS 4.3.5, Headless UI 2.2.10, GSAP 3.15.1, @gsap/react 2.1.2, Three.js 0.187.0 |
+| Database | SQLite terpisah `database/creative-universe-dev.sqlite` untuk development dan SQLite in-memory untuk tes. Engine dan versi database cPanel diverifikasi pada akun target. |
 
-Rancangan tabel Main App tersedia di Katalog Skema Database melalui Creative Universe.
+### Standar UI dan motion
 
-### Status frontend lokal: 3 Desember 2026
+Headless UI menjadi acuan komponen interaktif yang membutuhkan dialog, menu, listbox, atau kontrol kompleks. Tailwind dan CSS statis mengatur layout, tipografi, spacing, tema, dan keadaan visual. GSAP mengendalikan motion melalui JavaScript atau TypeScript. Gunakan `useGSAP` untuk scope dan cleanup React. Hindari keyframes, animation, transition CSS, dan utilitas Tailwind yang mengaktifkannya.
 
-Folder `frontend/` diganti dengan starter Next.js 16.5.0 (App Router, TypeScript), Tailwind CSS 4.3.3, dan `@headlessui/react` 2.2.10. `npm run lint` dan `npm run build` lulus pada Node.js 24.16.0 di Windows. Starter belum memuat halaman dan komponen portal lama, rewrite API lokal, atau konfigurasi static export. Static export tetap menjadi target deployment, bukan konfigurasi aktif starter. Backend dan skema tidak diubah dalam pekerjaan ini.
+Hormati preferensi reduced motion, termasuk perubahan preferensi saat komponen masih terbuka. Muat GSAP, integrasi React, dan Three.js hanya pada komponen yang membutuhkannya. Bersihkan tween dan listener saat komponen dilepas. Untuk WebGL, hentikan loop render dan lepaskan renderer, geometri, material, tekstur, serta listener.
+
+### Batas deployment cPanel
+
+- Next.js menghasilkan folder `out/` dengan `output: "export"`. Sajikan berkas statis hasil build menggunakan Apache. Rute dinamis frontend mengekspor daftar path yang diketahui saat build. Node.js dipakai pada tahap build.
+- Laravel menangani autentikasi, otorisasi, API, dan data. Document root Laravel hanya mengarah ke `backend/public/`. Tempatkan kode aplikasi dan `.env` di luar document root. Salin konfigurasi dari `.env.example` dan simpan kredensial dan kunci Pusher di konfigurasi server.
+- Konfirmasi routing halaman statis dan routing ke Laravel untuk `/api/*`, `/sanctum/*`, serta `/up`. Jika domain frontend dan API berbeda, konfigurasi CORS, domain stateful Sanctum, dan cookie sesuai topologi yang dipilih. Verifikasi PHP 8.5, driver PDO, database, HTTPS, dan pengoperasian worker sesuai lingkungan cPanel. [Deployment Laravel 13](https://laravel.com/docs/13.x/deployment) · [Next.js static exports](https://nextjs.org/docs/app/guides/static-exports).
+
+### Referensi frontend lokal · 3 Desember 2026
+
+Catatan sebelum reset mencatat starter dengan Next.js 16.5.0, Tailwind CSS 4.3.3, dan Headless UI 2.2.10. Lint serta build lulus pada Node.js 24.16.0. Static export pada saat itu masih berupa target.
 
 ## Pembagian frontend, backend, dan database
 
@@ -88,9 +102,7 @@ README aplikasi dan README Guidebook saling menautkan. Kolom Website di About re
 
 ## Catatan akses cPanel
 
-CPANEL = https://103.196.146.185:2083/
-USERNAME = creativedoran
-PASSWORD = Z3K)8=~ySI]X2W#a
+Akses cPanel dikelola melalui penyimpanan kredensial privat yang diotorisasi. Jangan menyimpan URL akses administratif, username, password, atau token dalam guidebook maupun Git.
 
 ## Kontrak Messages lokal tahap awal
 
@@ -240,7 +252,7 @@ Pembacaan ulang pada checkpoint menunjukkan task Windows CreativeUniverse-MainAp
 ## Verifikasi backend pada staging terisolasi
 
 1. Konfirmasikan host staging dan jalur akses operator. Buat konfigurasi, database, penyimpanan berkas privat, cache, dan antrean yang terpisah. Gunakan data fixture untuk pemeriksaan, dan simpan snapshot lingkungan staging sebelum menjalankan migrasi.
-2. Verifikasi Laravel 10.50.3, PHP 8.2 dan ekstensi sesuai driver target. Jalankan migrasi dan cocokkan statusnya. Document root mengarah ke public. Uji HTTPS, CSRF, sesi login, logout, serta permintaan privat dari akun dengan dan tanpa izin. Ambil bukti berupa metode, status, dan hasil sanitasi.
+2. Verifikasi Laravel 13, PHP 8.5, dan ekstensi sesuai driver target. Jalankan migrasi dan cocokkan statusnya. Document root mengarah ke public. Uji HTTPS, CSRF, sesi login, logout, serta permintaan privat dari akun dengan dan tanpa izin. Ambil bukti berupa metode, status, dan hasil sanitasi.
 3. Dengan akun uji yang telah disetujui IT, periksa login Doran melalui portal, GET /api/auth/me, GET /api/home, dan logout. Jalankan creative:check-operations setelah URL health terpisah diberikan IT. Jika gagal, gunakan reason_code dari audit tanpa menyalin payload, kredensial, atau URL berkunci.
 4. Verifikasi scheduler dan, bila driver persisten dipakai, jalankan probe hingga worker menghasilkan bukti baru. Catat waktu eksekusi dan hasil. Uji API tiket, unduhan privat, serta status bantuan saat maintenance pada staging.
 5. Buat backup database dan penyimpanan privat melalui prosedur driver staging. Restore ke basis data dan direktori terisolasi. Jika memakai SQLite, gunakan creative:backup-local-database dan opsi restore paket. Verifikasi integrity, checksum, akses unduh yang diizinkan, dan penolakan akses yang tidak sah. Catat perbedaan driver serta link ke bukti uji yang disanitasi.
