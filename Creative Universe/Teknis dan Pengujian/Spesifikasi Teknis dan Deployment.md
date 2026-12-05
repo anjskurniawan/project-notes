@@ -102,9 +102,7 @@ README aplikasi dan README Guidebook saling menautkan. Kolom Website di About re
 
 ## Catatan akses cPanel
 
-CPANEL = https://103.196.146.185:2083/
-USERNAME = creativedoran
-PASSWORD = Z3K)8=~ySI]X2W#a
+Akses cPanel dikelola melalui penyimpanan kredensial privat yang diotorisasi. Jangan menyimpan URL akses administratif, username, password, atau token dalam guidebook maupun Git.
 
 ## Kontrak Messages lokal tahap awal
 
