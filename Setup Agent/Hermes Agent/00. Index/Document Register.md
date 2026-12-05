@@ -9,6 +9,8 @@ Sumber DOC-001 sampai DOC-004 adalah **Hermes Agent Architecture Compendium**, 2
 | [[DOC-003 - Worker Governance]] | 1.0 | 13 | Mode Direct dan Orchestrated, penempatan aturan |
 | [[DOC-004 - Skill & Context Engineering]] | 2.0 | 14–20 | Kurasi resource, pemuatan konteks, perubahan skill |
 
-| [[DOC-005 - Provisioning Standard]] | 1.0 | Acuan vault terpisah | Tata ruang vault dan aturan provisioning |
+| [[DOC-005 - Provisioning Standard]] | 1.1 | Acuan vault terpisah | Standar provisioning dan baseline Windows |
+| [[Deployment Registry]] | Snapshot Windows | Catatan implementasi | Inventaris dan status aktual |
+| [[Known Issues]] | Snapshot Windows | Bukti pilot | Risiko lifecycle dan gerbang rollout |
 
 Untuk katalog yang sudah diperiksa secara terpisah, buka [[Verifikasi Skill Figma & UI-UX]].

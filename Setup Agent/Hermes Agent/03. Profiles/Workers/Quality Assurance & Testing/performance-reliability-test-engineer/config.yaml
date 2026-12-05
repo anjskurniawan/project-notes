@@ -1,5 +1,8 @@
-# Spesifikasi konfigurasi. Pilih model, provider dan izin di preflight sebelum pemasangan.
+# Baseline model Windows. Izin dan aktivasi tetap mengikuti PROVISIONING.md.
 model:
-  default: ""
+  provider: openai-codex
+  default: gpt-6.2-sol
+agent:
+  reasoning_effort: medium
 skills:
   write_approval: true
