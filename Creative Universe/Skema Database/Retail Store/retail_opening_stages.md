@@ -21,5 +21,5 @@ Menyimpan status dan tenggat tiap tahap untuk satu agenda pembukaan toko. Rujuka
 ## Relasi dan aturan
 
 - `opening_id` mengacu ke `retail_store_openings`. Usulan kunci unik gabungan adalah `opening_id` dan `stage_code`.
-- Tahap awal mencakup desain dan produksi branding, instalasi, serah terima, serta publikasi opening. Leader mencatat tahap yang berlaku pada agenda serta alasan saat sebuah tahap dinyatakan tidak berlaku.
-- Hitung progres dari tahap wajib. Status terlambat dapat diturunkan dari tenggat dan status penyelesaian. Tenggat dicatat jika tersedia. Simpan perubahan tahap oleh Leader, dan biarkan waktu mulai atau selesai kosong sampai kejadian terkait tercatat.
+- Tahap awal mencakup desain dan produksi branding, instalasi, serah terima, serta publikasi opening. Manajer mencatat tahap yang berlaku pada agenda serta alasan saat sebuah tahap dinyatakan tidak berlaku.
+- Hitung progres dari tahap wajib. Status terlambat dapat diturunkan dari tenggat dan status penyelesaian. Tenggat dicatat jika tersedia. Hanya Manajer yang dapat menyimpan perubahan tahap, dan biarkan waktu mulai atau selesai kosong sampai kejadian terkait tercatat.

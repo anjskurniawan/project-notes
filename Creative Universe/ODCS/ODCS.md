@@ -15,6 +15,7 @@ Kedua SOP berlaku 8 Juni 2026. Spesifikasi aplikasi mengikuti urutan proses dan 
 
 - Pembagian Tampilan ODCS di folder Tampilan — akses ke Request, Design, serta Produksi Video dan Foto.
 - [[Alur Design ODCS]] — spesifikasi Design dan jalan masuk ke catatan pengajuan serta detail task.
+- [[Tabel ODCS]] — rancangan data untuk tugas, produksi, dan histori.
 - [[Produksi Video dan Foto]] — indeks alur produksi, jadwal, kuota Video, dan penyerahan hasil.
 
 ## Peta alur

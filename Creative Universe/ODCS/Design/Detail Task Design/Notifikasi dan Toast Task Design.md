@@ -15,6 +15,6 @@ Notifikasi membantu pihak lain mengetahui perubahan dan tindakan berikutnya. Toa
 
 ## Perubahan status berikutnya
 
-Buat pemetaan notifikasi untuk setiap perubahan status. Usulan penerima awal adalah SPV ketika hasil siap direview, Creative Designer ketika revisi ditugaskan, serta Pengorder Kerja ketika hasil siap ditinjau atau keputusan revisi tambahan tersedia. Tentukan penerima, pesan, dan tujuan untuk Mulai Pengerjaan, Selesai, dan Rating Tertunda sebelum implementasi.
+Rancangan awal di [[Pemicu Notifikasi Lintas Modul]] memakai notifikasi untuk perubahan yang perlu diketahui atau ditindaklanjuti penerima. Mulai Pengerjaan cukup memperbarui progres di task. Setelah penyelesaian normal, Pengorder menerima satu notifikasi yang mengarah ke rating bila rating perlu diisi. Penutupan task asal karena revisi yang menjadi task baru mengikuti aturan rating [[Alur Design ODCS]].
 
 Notifikasi disimpan dan dipublikasikan sesuai Pusat Notifikasi. Toast sukses tampil sesudah sistem mengonfirmasi keberhasilan. Jika aksi gagal atau responsnya terputus, tampilkan pesan yang membantu pengguna memeriksa status sebelum mencoba lagi. Percobaan ulang tidak boleh menggandakan notifikasi untuk penerima yang sama.

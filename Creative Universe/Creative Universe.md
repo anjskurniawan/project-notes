@@ -8,6 +8,11 @@ Creative Universe adalah portal internal PT Doran Sukses Indonesia. Tim Creative
 2. Main App menampilkan fitur bersama dan Sub App sesuai Peran dan Hak Akses pengguna.
 3. Pengguna membuka fitur seperti Percakapan Langsung dan Grup Task atau Pusat Notifikasi, atau masuk ke Sub App seperti ODCS, Creative Space, Retail Store, dan Form. Pembagian fitur dan hubungan antarbagian dijelaskan di Struktur Portal dan Modul.
 
+## Blueprint produk
+
+- [[PRD Creative Universe]] — tujuan, kebutuhan lintas modul, hak akses, dan kriteria penerimaan.
+- [[ERD Creative Universe]] — model data, relasi, dan pemetaan database lama.
+
 ## Peta Creative Universe
 
 - [[Fondasi Portal]] — struktur portal, autentikasi, onboarding, akun, dan hak akses.

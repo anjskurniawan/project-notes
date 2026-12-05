@@ -1,0 +1,22 @@
+# Skenario Uji Lintas Modul
+
+[[Teknis dan Pengujian]] · [[Audit Kesiapan Fondasi Creative Universe]]
+
+Rancangan penerimaan blueprint. Jalankan dengan akun terpisah untuk tiap peran, waktu yang bisa dikendalikan, dan data awal yang bisa dipulihkan. Catat hasil layar, data tersimpan, serta izin pada tautan dan file.
+
+| Kasus | Data awal dan tindakan | Hasil yang harus terlihat dan tersimpan |
+| --- | --- | --- |
+| Login dan akses Creative | Siapkan akun Doran non-Creative dan akun pemohon Creative. Buka tautan task yang dibatasi sebelum dan sesudah persetujuan. | Non-Creative langsung masuk portal sesuai perannya. Pemohon Creative melihat halaman menunggu. Setelah disetujui sesi aktif mengikuti akses baru. Tautan task tetap diperiksa per objek. |
+| ODCS Design dari brief ke rating | Pengorder kirim brief, Designer ACC dua kali melalui dua permintaan, mulai kerja, serahkan hasil untuk review, lalu lakukan revisi SPV dan klien. | Satu task masuk antrean dan satu grup aktif. Revisi SPV ikut SLA awal. Revisi klien terjadi sesudah pengiriman pertama dan terpisah dari SLA awal. Serah terima menutup tugas dan rating yang tertunda menahan pengajuan berikutnya. |
+| Kapasitas, libur, dan urgent Design | Isi kapasitas satu Designer, ajukan brief tambahan, ubah kalender libur, lalu putuskan Urgent Request pada kuadran yang sama. | Tanggal penuh tidak tersedia pada pilihan manual dan perhitungan otomatis ikut kapasitas. Perubahan hari libur mengikuti kebijakan kalender. Urgent biasa mengatur ulang antrean. Interupsi aktif oleh Leader mencatat alasan dan dampak. |
+| Revisi mayor Design | Masukkan revisi mayor dan ulangi persetujuan pembuatan tugas pengganti. | Hanya satu tugas baru terbentuk. Tugas asal selesai. Setelah tugas pengganti selesai, satu rating ditampilkan pada keduanya dan rekap menghitung dua tugas. |
+| Kuota Video dan sesi bersama | Aktifkan kuota dengan satu slot tersisa. Ajukan dua alokasi bersamaan seusai kedua ACC. Tautkan sebuah tugas Foto bermoodboard ACC ke sesi yang sama. | Hanya satu Video memperoleh slot. Tugas lain menunggu alokasi. Kalender memiliki satu agenda untuk sesi bersama dan status masing-masing tugas tetap mengikuti serah terimanya. |
+| Serah terima Video | Kirim versi ke Manajer, lalu lakukan ACC, tindak lanjut Pengorder dan serah terima. Catat publikasi belakangan pada jalur yang berlaku. | Pengorder menerima versi setelah ACC Manajer. Serah terima mengakhiri produksi. Riwayat publikasi masih bisa dicatat sesuai izin. |
+| Assessment dan bukti ODCS | Terbitkan rapor dengan bukti ODCS, lalu koreksi histori salah satu tugas. | Rapor terbit mempertahankan bukti yang digunakan saat penerbitan. Koreksi rapor mengikuti alur terbit ulang. |
+| KV Retail dan Store Branding | Manajer membuat dua tugas untuk cabang yang sama. Ubah deadline KV, catat pengiriman pada tanggal terbaru, dan batalkan tugas lain. Pindahkan agenda pembukaan ke bulan lain. | Tugas berbagi satu ID toko. Laporan memakai deadline terbaru dan histori memuat perubahan. Tugas batal muncul terpisah. Agenda berpindah bulan dengan ID sama dan perubahannya tidak menggeser deadline KV secara otomatis. |
+| CC dan pemulihan notifikasi | Manajer tambah CC. Simulasikan retry sinyal, lalu cabut CC dan buka ulang tautan notifikasi. | Satu item per peristiwa dan penerima. Hak terbaru diperiksa dan akses dari CC berakhir saat dicabut. |
+| Form publik dan Form wajib login | Buka Form publik tanpa sesi. Buka Form wajib login dari dua tab dengan akun yang sama. Coba mengirim bersamaan dan ulangi sesudah versi baru terbit. | Form publik menerima pengisian sesuai mode. Form wajib login terhubung ke sesi dan hanya menerima satu respons per akun per Form. |
+| Form edit dan batas akses | Aktifkan edit, kirim jawaban, ubah satu isian, lalu coba edit sebagai akun lain atau memakai tautan yang sudah dicabut. Terbitkan versi baru. | Edit memperbarui respons yang sama dan divalidasi terhadap versi aslinya. Akun lain atau tautan yang kehilangan izin tidak dapat mengedit. Respons lama tetap terbaca dalam konteks versinya. |
+| Akses respons | Bagikan tautan Form dan uji akses daftar serta ekspor sebagai pengisi, editor draft tanpa izin respons, dan pengelola yang berizin. | Akses mengisi dan akses mengubah draft tidak membuka jawaban. Daftar dan ekspor hanya tersedia sesuai izin serta cakupan Form. |
+
+Skenario dapat dilengkapi dengan ID bukti, tanggal jalankan, dan hasil saat implementasi. Kasus akun, sesi, dan layanan punya penjabaran tambahan di [[Skenario Uji Akun dan Akses]].

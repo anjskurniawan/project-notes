@@ -28,3 +28,11 @@ Implementasi saat ini memakai user_permissions.id, user_id, permission, granted_
 ## Izin Sub App
 
 Pengelolaan izin tambahan di terminal berada di Detail akun → Izin Sub App → Creative Space → Assessment HRD. Pemberian dan pencabutan tetap memakai permission assessment.hrd pada user_permissions. Izin ini hanya untuk akun dengan role User dan tidak mengubah role utama. Pilihan izin Sub App lain ditambahkan setelah kebutuhannya ditetapkan.
+
+## Usulan izin lihat Store Branding
+
+Gunakan izin tambahan per akun untuk pengguna yang ditunjuk mengikuti timeline Store Branding. Manajer dan SPV memiliki akses lihat berdasarkan peran. Izin tambahan memberi akses baca timeline dan detail pembukaan. Akses tugas KV terkait tetap mengikuti aturan KV Retail. Hanya Manajer yang dapat langsung memberi atau mencabut izin lihat per akun.
+
+## Usulan izin lihat Ringkasan Performa KV Retail
+
+Manajer dan SPV memiliki akses berdasarkan peran. Akun lain memperoleh akses baca ringkasan performa KV melalui izin tambahan per akun. Hanya Manajer yang dapat langsung memberi dan mencabut izin lihat laporan per akun.

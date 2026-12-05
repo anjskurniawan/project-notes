@@ -45,14 +45,14 @@ Sumber aturan masuk adalah Autentikasi dan Sesi serta Onboarding dan Persetujuan
 | ODCS | New Request untuk Design serta Produksi Video dan Foto. Mengelola brief, penugasan, pekerjaan, review, dan penyelesaian. | Status task, output, keputusan review, histori, serta rating bila berlaku. |
 | Creative Space | Direktori anggota, Report, dan Assessment. | Informasi profil kerja dan rapor tersedia sesuai izin. |
 | Retail Store | Daftar toko, Branding, jadwal pembukaan, dan tugas KV Retail. | Histori toko, jadwal, tahap pembukaan, dan hasil tugas KV. |
-| Form | Membuat, menerbitkan, mengisi, dan mengelola respons formulir umum. | Versi formulir, status penerbitan, dan respons. Integrasi ke alur bisnis modul lain belum ditetapkan. |
+| Form | Membuat, menerbitkan, mengisi, dan mengelola respons formulir umum. | Versi formulir, status penerbitan, dan respons. Pembuat memilih apakah pengisian lewat tautan terbit memerlukan login. Integrasi ke alur bisnis modul lain belum ditetapkan. |
 
 Permintaan pekerjaan Creative dimulai di Sub App yang menangani pekerjaan tersebut. Contoh: request desain dibuka lewat ODCS, kebutuhan KV toko melalui Retail Store, dan kendala aplikasi melalui Help and Support. Form digunakan untuk pengumpulan data umum sesuai rancangan saat ini.
 
 ## Navigasi dan batas antarbagian
 
 1. **Dari Home.** Portal menampilkan fitur dan modul sesuai izin. Rincian konten Home mengikuti peran. Usulan navigasi adalah menyediakan cara kembali ke Home dan berpindah modul tanpa mengulang login selama sesi masih sah.
-2. **Dari notifikasi atau tautan langsung.** Identifikasi modul dan objek tujuan. Periksa sesi, akses modul, izin aksi, dan cakupan objek. Usulan awal adalah kembali ke tujuan setelah login jika objek dan izinnya masih berlaku. Jika onboarding belum selesai, dahulukan jalur onboarding.
+2. **Dari notifikasi atau tautan langsung.** Identifikasi modul dan objek tujuan. Periksa sesi, akses modul, izin aksi, dan cakupan objek. Usulan awal adalah kembali ke tujuan setelah login jika objek dan izinnya masih berlaku. Jika onboarding belum selesai, dahulukan jalur onboarding untuk tujuan yang memerlukan akun. Tautan pengisian Form terbit mengikuti mode pengisian. Mode Tanpa login langsung membuka halaman pengisian. Pada mode Wajib login, responden kembali ke formulir setelah berhasil masuk.
 3. **Dari satu modul ke modul lain.** Tautkan ke objek sumber jika pengguna memiliki izin. Contoh: notifikasi ODCS membuka task, atau percakapan task membuka halaman detail yang sama. Usulan awal adalah memakai referensi ke data sumber agar status dan histori tetap konsisten.
 4. **Saat peran utama atau izin berubah.** Jika peran utama berubah saat pengguna masih login, layar yang terbuka langsung beralih ke Home sesuai peran baru tanpa refresh manual. Permintaan berikutnya tetap diperiksa dengan izin terbaru. Jika hanya izin tertentu yang berubah, hentikan aksi yang sudah tidak diizinkan dan sediakan jalan kembali ke Home atau bantuan bila halaman tidak bisa dibuka.
 5. **Saat modul belum tersedia.** Bedakan modul yang belum dirilis, modul yang dimatikan sementara, dan modul yang tidak dapat diakses oleh pengguna. Katalog menyembunyikan modul yang belum dirilis atau tidak diizinkan. Modul yang biasanya diizinkan tetapi sementara dinonaktifkan dapat tampil dengan keterangan dan tanpa tautan aktif.

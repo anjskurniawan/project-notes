@@ -2,7 +2,7 @@
 
 [[Tabel Retail Store]]
 
-Katalog vendor untuk pemilihan vendor pada tugas KV Retail. Daftar saat ini adalah Fushion dan Mireco.
+Katalog vendor untuk pemilihan vendor wajib saat Manajer membuat tugas KV Retail. Daftar saat ini adalah Fushion dan Mireco.
 
 ## Kolom usulan
 
@@ -14,4 +14,4 @@ Katalog vendor untuk pemilihan vendor pada tugas KV Retail. Daftar saat ini adal
 
 ## Relasi dan aturan
 
-`retail_kv_tasks.vendor_id` mengacu ke tabel ini. Usulan data awal adalah kode `fushion` dan `mireco`. PIC disimpan pada tugas sementara kebutuhan katalog kontak belum ditetapkan.
+`retail_kv_tasks.vendor_id` mengacu ke tabel ini. Usulan data awal adalah kode `fushion` dan `mireco`. PIC dicatat sebagai kontak opsional pada tugas melalui vendor_pic.

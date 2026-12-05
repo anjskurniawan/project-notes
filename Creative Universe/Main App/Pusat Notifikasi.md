@@ -16,6 +16,8 @@ Pusat Notifikasi menampilkan pembaruan di dalam portal untuk akun yang berhak. M
 
 Petugas menerima pemberitahuan tanpa menampilkan isi pesan, isi laporan sensitif, atau nomor kontak pada judul. Modul kerja dapat mendaftarkan pemicu setelah aktor dan aturan aksesnya ditetapkan dalam spesifikasi modul tersebut.
 
+Rancangan pemicu dan penerima per Sub App ada di [[Pemicu Notifikasi Lintas Modul]].
+
 ## Daftar, status baca, dan tujuan
 
 1. Navbar menampilkan badge jumlah notifikasi belum dibaca. Panel ringkas memuat pembaruan terakhir dan tautan ke Pusat Notifikasi. Daftar penuh mendukung **Semua**, **Belum Dibaca**, dan **Tandai Semua Dibaca**.

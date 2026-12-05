@@ -4,6 +4,28 @@
 
 Audit ini memeriksa cakupan modul, sambungan antarcatatan, keputusan terbuka, dan keberadaan rancangan tabel. Inventaris sebelum audit berisi 106 catatan aktif dan 38 catatan tabel. Kesiapan dinilai per alur dengan bukti yang dapat diperiksa. Audit dokumentasi ini belum membuktikan perilaku aplikasi, hasil migrasi, atau kemampuan hosting.
 
+## Tinjauan blueprint setelah pembahasan modul
+
+| Area | Acuan untuk review blueprint |
+| --- | --- |
+| Fondasi dan Main App | Cocokkan sesi, peran, dan izin per objek dengan tiap pintu masuk Home, notifikasi, dan tautan. Form yang dibuka tanpa login mengikuti mode pengisian. Lihat [[Peran dan Hak Akses]] dan [[Struktur Portal dan Modul]]. |
+| ODCS | Gunakan [[Alur Design ODCS]] serta [[Workflow Produksi Video dan Foto]] untuk menelusuri penugasan, review, penyerahan, dan histori. Rancangan relasi dan aturan simpan tersedia di [[Tabel ODCS]]. |
+| Creative Space | Gunakan [[Assessment Bulanan Creative]] untuk penilaian. Definisi data kerja ODCS yang dipakai untuk penilaian perlu ditelusuri hingga sumber dan contoh hasilnya. |
+| Retail Store | Hak kelola, status KV, akses CC, aturan vendor, deadline laporan, dan timeline cabang sudah dicatat di [[Retail Store]]. Gunakan keputusan di catatan tersebut saat meninjau riwayat deadline dan akses baca. |
+| Form | Mode login per formulir, satu respons per akun pada mode wajib login, pertanyaan yang dapat dikonfigurasi, dan opsi edit tercatat di [[Form]]. [[Tabel Form]] merinci relasi, versi, izin, dan keunikan respons. |
+
+[[Pemicu Notifikasi Lintas Modul]] merinci peristiwa, penerima, tujuan, dan aturan ketika izin dicabut. [[Skenario Uji Lintas Modul]] memuat data awal, tindakan, serta hasil yang diharapkan. Keduanya masih rancangan. Kontrak IT Doran, kesiapan lingkungan tujuan, dan hasil uji aplikasi perlu diverifikasi saat pekerjaan terkait dijadwalkan.
+
+### Pemetaan data aplikasi lama
+
+Lihat [[Pemetaan Database Lama Creative Universe]] untuk inventaris salinan SQL 5 Desember 2026 dan cakupan yang bisa dipetakan.
+
+Database lama yang akan disediakan menjadi sumber untuk menilai data yang bisa dibawa ke blueprint baru. Tentukan modul, cakupan, dan kebutuhan arsip berdasarkan isi salinan database. Mulai dengan inventaris tabel, relasi, status, jumlah baris, dan referensi berkas. Susun pemetaan kolom, ID lama ke ID baru, serta kebutuhan peninjauan manual.
+
+Pada KV Retail, petakan label status lama ke alur baru dan hubungkan tugas ke cabang yang identitasnya dapat diverifikasi. Status lama tidak cukup untuk menetapkan versi yang disetujui CEO atau waktu pengiriman aktual tanpa bukti. Berkas yang disimpan di luar database perlu dicocokkan dengan salinan penyimpanannya. Data yang tidak bisa dipastikan tetap ditandai untuk review.
+
+Sebelum pemindahan, jalankan uji impor pada database terpisah. Cocokkan jumlah data, relasi, histori, dan sampel tugas aktif. Pastikan percobaan ulang tidak membuat data ganda. Database sumber dipakai sebagai salinan baca saja untuk tahap pemetaan.
+
 ## Audit spesifikasi aplikasi · 26 November 2026
 
 Audit mencakup spesifikasi aktif Creative Universe di Obsidian. Inventaris memuat 151 catatan, termasuk 38 catatan tabel dan 31 komponen tampilan Main App. Pemeriksaan struktur menemukan 269 tautan internal tanpa tujuan yang hilang. Pemeriksaan isi menelusuri alur utama, hak akses, skema, dan cakupan skenario uji. Kesiapan di sini berlaku pada dokumentasi rancangan.
