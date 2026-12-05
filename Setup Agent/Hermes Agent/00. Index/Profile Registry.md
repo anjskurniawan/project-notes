@@ -1,6 +1,6 @@
 # Profile Registry
 
-Cakupan mencakup 53 spesifikasi, yaitu 2 profil inti, 1 template Standalone, dan 50 calon worker. Gunakan tabel ini untuk navigasi. PROFILE.md yang ditautkan menjadi sumber keputusan routing.
+Cakupan mencakup 53 spesifikasi, yaitu 2 profil inti, 1 template Standalone, dan 50 calon worker. Gunakan tabel ini untuk navigasi. `name` pada PROFILE.md menjadi acuan persis untuk `display_name` native, sementara `slug` tetap menjadi identitas teknis. Tabel ini tidak menyatakan status aktivasi.
 
 ## Cara membaca kapabilitas
 
@@ -12,7 +12,7 @@ Cakupan mencakup 53 spesifikasi, yaitu 2 profil inti, 1 template Standalone, dan
 | Skill, tool dan akses | `shared_skills`, `required_tools`, `required_mcp`, `required_plugins` dan `routing.access_by_task`. Daftar kosong berarti tidak ada prasyarat spesifik yang berlaku bagi seluruh task profil. |
 | Input, batas dan kolaborasi | `Input minimum`, `Di luar mandat` dan `routing.collaboration_hints` |
 
-Periksa [[Deployment Registry]] untuk bukti kesiapan per lingkungan dan [[DOC-003 - Worker Governance]] untuk keputusan penugasan. Orchestrator membaca metadata, tanpa memuat prosedur atau memory seluruh worker.
+PROFILE.md yang ditautkan menjadi sumber keputusan routing. Periksa [[Deployment Registry]] untuk status pemasangan dan bukti kesiapan per lingkungan dan [[DOC-003 - Worker Governance]] untuk keputusan penugasan. Orchestrator membaca metadata, tanpa memuat prosedur atau memory seluruh worker.
 
 Saat menambah, menghapus atau memperbarui worker, ubah spesifikasinya dan baris indeks terkait. Gunakan slug aktif sebagai saringan petunjuk kolaborasi. Profil lain tidak harus diperbarui agar routing tetap berfungsi.
 

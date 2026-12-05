@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-05 · Baseline deployment Windows native
+
+- Catat 52 profil terpasang: 4 pilot dan 48 nonaktif. Standalone Domain tetap template; status desain profil tidak berubah.
+- Pin shared OAuth native `openai-codex`, `gpt-6.2-sol`, effort `high` untuk dua profil inti dan `medium` untuk 50 worker. Sinkronkan aturan `display_name` tanpa perubahan slug.
+- Pisahkan provisioning dan aktivasi; catat known issues lifecycle Kanban dan HOLD rollout di luar pilot. Tidak ada perubahan runtime atau pengujian baru pada revisi dokumentasi ini.
+
 ## 1.0 draft · identitas profil
 
 - Gunakan nama tampilan dan slug kanonis pada 53 spesifikasi. Seluruh slug profil dan mandat yang sudah ada tetap.
