@@ -14,8 +14,10 @@ Main App adalah portal bersama Creative Universe. **Home** mengarahkan pengguna 
 
 ## Dashboard
 
-- [[Dashboard Pimpinan Creative]] — antrean keputusan, tiket, rekam jejak tim, dan pengelolaan Creative Space sesuai izin.
-- [[Dashboard Admin dan Operasional]] — status layanan, audit, pengelolaan akses, dan maintenance.
+- [[Dashboard Pimpinan Creative]] — Management Dashboard (/management/): antrean keputusan, Creative Approvals, tiket, rekam jejak tim, dan pengelolaan Creative Space sesuai izin.
+- [[Dashboard Admin dan Operasional]] — Admin Dashboard (/admin/): status layanan, Creative Approvals, audit, pengelolaan akses, dan maintenance.
+
+Creative Approvals merupakan section bersama kedua dashboard, dengan izin per aksi sesuai role. Tidak ada route persetujuan independen.
 
 ## Acuan blueprint
 

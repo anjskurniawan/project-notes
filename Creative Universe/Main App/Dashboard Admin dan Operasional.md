@@ -1,6 +1,6 @@
 # Dashboard Admin dan Operasional
 
-Status layanan dan gangguan dilihat dari Dashboard Admin. Home Admin menyediakan pintasan menuju dashboard ini.
+Status layanan dan gangguan dilihat dari Dashboard Admin. Home Admin menyediakan pintasan menuju Admin Dashboard (/admin/).
 
 [[Main App]]
 
@@ -8,7 +8,7 @@ Dashboard ini adalah ruang Main App untuk development, pemantauan, pengelolaan a
 
 ## Rancangan awal Dashboard Admin
 
-Urutan utama adalah **Ringkasan**, **Pengelolaan Akun**, **Tiket**, **Aktivitas**, dan **Operasional**. Persetujuan Creative tetap dapat ditangani oleh Admin jika diperlukan. Manajer dan SPV menangani pengajuan rutin.
+Urutan utama adalah **Ringkasan**, **Pengelolaan Akun**, **Tiket**, **Aktivitas**, dan **Operasional**. Persetujuan Creative tetap dapat ditangani oleh Admin jika diperlukan, melalui section Creative Approvals di Admin Dashboard (/admin/). Section ini menggunakan view bersama Management Dashboard; tidak ada route persetujuan independen. Pengelolaan akun tetap berada di /admin/accounts/. Manajer dan SPV menangani pengajuan rutin.
 
 Ringkasan menampilkan kesehatan layanan dan pekerjaan operasional yang perlu perhatian. Tampilkan kondisi database, Doran jika tersedia pemeriksaan resmi, scheduler, antrean atau worker yang relevan, status maintenance, dan waktu backup serta uji restore terakhir. Bedakan sehat, bermasalah, belum diperiksa, hasil sudah lama, dan tidak berlaku. Jalankan pemeriksaan manual dan terjadwal. Tampilkan waktu serta hasil terakhir agar operator dapat menilai keadaan ketika pemeriksaan baru gagal.
 

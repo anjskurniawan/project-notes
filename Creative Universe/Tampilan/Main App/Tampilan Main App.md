@@ -12,8 +12,8 @@ Dokumentasi tampilan portal disusun per komponen. Cari komponen melalui Katalog 
 | [[View Pusat Notifikasi]] | Daftar notifikasi, status baca, dan tautan tujuan | Pusat Notifikasi |
 | [[View Pengaturan Akun]] | My Profile (informasi akun) dan Settings (pengelolaan profil, divisi, keamanan, sesi perangkat, dan preferensi) | Pengaturan Akun |
 | [[View Help and Support]] | Panduan, pelaporan kendala, dan riwayat tiket | Help and Support |
-| [[View Dashboard Pimpinan]] | Tampilan untuk Manajer dan SPV Design sesuai cakupan | Dashboard Pimpinan Creative |
-| [[View Dashboard Admin]] | Tampilan status layanan, audit, pengelolaan akun, dan maintenance | Dashboard Admin dan Operasional |
+| [[View Dashboard Pimpinan]] | Management Dashboard untuk Manajer dan SPV Design, termasuk persetujuan Creative | Dashboard Pimpinan Creative |
+| [[View Dashboard Admin]] | Tampilan status layanan, audit, pengelolaan akun, persetujuan Creative, dan maintenance | Dashboard Admin dan Operasional |
 
 Draf tampilan disusun dari keputusan dan kebutuhan di Fondasi Portal serta Main App. Susunan komponen, pilihan interaksi, dan tata letak dibahas saat review setiap view.
 
@@ -42,11 +42,13 @@ Frontend lokal 1 Desember 2026 memakai elemen HTML bawaan untuk memeriksa fungsi
 | /messages/ | [[View Messages]] |
 | /notifications/ | [[View Pusat Notifikasi]] |
 | /support/ | [[View Help and Support]] |
-| /creative-approvals/ | Antrean dan keputusan persetujuan Creative |
-| /admin/, /admin/accounts/ | [[View Dashboard Admin]] serta pengelolaan akun |
-| /creative-leadership/ | [[View Dashboard Pimpinan]] |
+| /admin/ | Admin Dashboard, termasuk Creative Approvals (lihat [[View Dashboard Admin]]) |
+| /admin/accounts/ | Pengelolaan akun oleh Admin |
+| /management/ | Management Dashboard, termasuk Creative Approvals (lihat [[View Dashboard Pimpinan]]) |
 
 Keputusan routing akun 10 Desember 2026: /account/ menjadi halaman utama domain Account. Settings berada di /account/settings/. Divisi merupakan bagian Settings, bukan halaman atau route tersendiri. Rancangan ini menggantikan route profil dan departemen terpisah pada antarmuka pengujian sebelumnya; implementasi frontend belum diperbarui.
+
+Keputusan routing dashboard 10 Desember 2026: gunakan /management/ untuk Management Dashboard. Creative Approvals menjadi section internal pada Admin Dashboard dan Management Dashboard, bukan route atau fitur navigasi utama tersendiri. Gunakan kembali view persetujuan yang sama dengan cakupan aksi sesuai izin. Tautan dari Home dan Notifikasi menuju section persetujuan pada dashboard yang diizinkan, misalnya `/admin/?section=approvals` atau `/management/?section=approvals`; detail mekanisme deep link mengikuti implementasi frontend. Keputusan ini menggantikan rute dashboard pimpinan dan persetujuan terpisah pada rancangan sebelumnya. Kontrak API tidak berubah.
 
 Setiap URL memiliki halaman App Router sendiri. Navigasi portal memakai tautan, dan layout privat memakai sesi serta daftar aksi dari API Home. Rancangan visual tiap view tetap mengikuti catatan pemiliknya.
 

@@ -20,11 +20,11 @@ Utamakan **Pekerjaan Aktif** dan **Perlu Ditindaklanjuti** sesudah sapaan. Kartu
 
 ## Susunan awal Home pimpinan Creative
 
-Gunakan susunan ringkas yang sama untuk Manajer dan SPV. Utamakan tautan ke Dashboard Pimpinan dan tampilkan indikator jumlah pengajuan Creative yang menunggu jika ada. Panel pekerjaan dan performa tim tersedia pada dashboard sesuai cakupan peran.
+Gunakan susunan ringkas yang sama untuk Manajer dan SPV. Utamakan tautan ke Management Dashboard (/management/) dan tampilkan indikator jumlah pengajuan Creative yang menunggu jika ada. Indikator membuka section Creative Approvals dalam dashboard sesuai izin. Panel pekerjaan dan performa tim tersedia pada dashboard sesuai cakupan peran.
 
 ## Susunan awal Home Admin
 
-Utamakan pintasan ke Dashboard Admin. Status layanan dan gangguan ditampilkan di Dashboard Admin.
+Utamakan pintasan ke Admin Dashboard (/admin/). Creative Approvals tersedia sebagai section dalam dashboard. Status layanan dan gangguan ditampilkan di Dashboard Admin.
 
 ## Bahan review
 

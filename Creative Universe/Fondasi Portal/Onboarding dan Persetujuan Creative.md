@@ -31,6 +31,8 @@ Halaman tunggu cukup menampilkan status dan arahan singkat untuk memberi tahu Le
 
 ## Pemeriksaan dan persetujuan
 
+Keputusan routing frontend 10 Desember 2026: pemeriksa membuka Creative Approvals di Management Dashboard (/management/) untuk Manajer dan SPV, atau Admin Dashboard (/admin/) untuk Admin. Antrean, detail, dan aksi keputusan memakai view bersama sesuai wewenang. Tautan dari Home atau Notifikasi menuju section dashboard sesuai izin. Tidak ada route frontend persetujuan independen. Route /onboarding/status/ bagi pemohon, kontrak API persetujuan, dan aturan akses tetap berlaku.
+
 1. **Manajer Creative Production dan SPV Creative Designer** menangani pengajuan rutin. Pemeriksa membuka permohonan yang masih menunggu dan meninjau pengajuan. Verifikasi nama bukan syarat persetujuan. Setelah anggota aktif, Leader dapat mengoreksi nama melalui pengelolaan profil Creative. Admin tetap memiliki wewenang sistem untuk memproses pengajuan. Alur rutin berjalan melalui pimpinan Creative.
 2. Jika menyetujui, pemeriksa wajib memilih salah satu role yang dapat ditetapkan melalui onboarding: Manajer Creative Production, SPV Creative Designer, Creative Designer, Creative Video, Content Creator, atau Creative Video Analyst.
 3. Hanya Admin menetapkan Manajer atau SPV sesuai Peran dan Hak Akses. Admin, Manajer, dan SPV dapat menetapkan empat pilihan Creative Agent. Masing-masing role Manajer dan SPV mempunyai satu slot.

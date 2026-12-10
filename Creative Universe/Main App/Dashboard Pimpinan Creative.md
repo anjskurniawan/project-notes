@@ -1,6 +1,6 @@
 # Dashboard Pimpinan Creative
 
-Home Manajer dan SPV menyediakan pintasan menuju dashboard ini. Detail antrean, pekerjaan, dan performa yang boleh dilihat tetap tersedia di Dashboard Pimpinan sesuai cakupan masing-masing.
+Home Manajer dan SPV menyediakan pintasan menuju Management Dashboard (/management/). Detail antrean, pekerjaan, dan performa yang boleh dilihat tetap tersedia di Dashboard Pimpinan sesuai cakupan masing-masing.
 
 [[Main App]]
 
@@ -22,7 +22,7 @@ Rekam Kerja memakai filter anggota dan periode. Tampilkan indikator hanya jika s
 | Rekam jejak Creative Agent | Daftar anggota dan aktivitas kerja yang sumbernya sudah tersedia. | Profil berasal dari Profil Anggota Divisi Creative. Aktivitas diambil dari Sub App setelah definisi peristiwanya disepakati. |
 | Ringkasan kegiatan Sub App | Ringkasan per modul ketika sumber dan indikatornya sudah jelas. | Retail Store sudah memiliki usulan indikator KV. Tetapkan indikator dan izin sebelum menampilkannya di dashboard. ODCS dan Creative Space mengikuti rancangan masing-masing. |
 
-Manajer dan SPV Design menangani pengajuan Creative sehari-hari. Saat pengajuan baru masuk, keduanya menerima notifikasi di dalam portal. Keduanya dapat memproses semua permohonan dan wajib memilih role sebelum menyetujui. Pilihan yang dapat mereka tetapkan adalah role Creative Agent. Penetapan role Manajer atau SPV diteruskan ke Admin. Penempatan daftar permohonan di dashboard pimpinan masih berupa usulan. Onboarding dan Persetujuan Creative
+Manajer dan SPV Design menangani pengajuan Creative sehari-hari. Saat pengajuan baru masuk, keduanya menerima notifikasi di dalam portal. Keduanya dapat memproses semua permohonan dan wajib memilih role sebelum menyetujui. Pilihan yang dapat mereka tetapkan adalah role Creative Agent. Penetapan role Manajer atau SPV diteruskan ke Admin. Keputusan 10 Desember 2026: antrean, detail, dan tindakan persetujuan berada di section Creative Approvals dalam Management Dashboard (/management/). Gunakan view persetujuan bersama Admin Dashboard dengan izin per aksi yang berbeda. Tidak ada route persetujuan independen. Onboarding dan Persetujuan Creative
 
 ## Alur laporan kendala yang diusulkan
 

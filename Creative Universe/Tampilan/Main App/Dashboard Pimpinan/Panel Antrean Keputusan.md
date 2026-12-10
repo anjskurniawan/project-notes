@@ -2,8 +2,8 @@
 
 ID **CMP-034** · **Draf**
 
-- **Pemakaian** — Dashboard Pimpinan.
-- **Kebutuhan dan interaksi** — Usulan daftar tindakan yang menunggu. Data kerja Manajer mencakup seluruh Creative dan SPV berfokus pada Design. Antrean tiket memakai izin Help and Support.
+- **Pemakaian** — Management Dashboard (/management/).
+- **Kebutuhan dan interaksi** — Usulan daftar tindakan yang menunggu. Data kerja Manajer mencakup seluruh Creative dan SPV berfokus pada Design. Antrean tiket memakai izin Help and Support. Tindakan persetujuan onboarding membuka section Creative Approvals di dashboard yang sama, dengan view persetujuan yang digunakan bersama Admin Dashboard. Hak penetapan role tetap mengikuti Onboarding dan Persetujuan Creative.
 - **Acuan kebutuhan** — Dashboard Pimpinan Creative dan Peran dan Hak Akses.
 
 ## Implementasi terminal

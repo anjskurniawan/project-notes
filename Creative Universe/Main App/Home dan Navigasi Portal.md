@@ -9,8 +9,8 @@ Home adalah halaman awal setelah akses diberikan. Kondisi login, onboarding, dan
 | User luar Creative | Sapaan singkat, pintasan sesuai izin, dan panel Perlu Ditindaklanjuti saat memiliki tindakan yang menunggu. | Buka fitur yang diizinkan atau langsung ke item yang memerlukan tindakan. |
 | Creative Designer | Pekerjaan aktif dan tindakan berikutnya sesuai izin. | Buka tugas yang perlu ditangani atau lanjutkan pekerjaan aktif. |
 | Creative Video, Content Creator, Video Analyst | Pekerjaan aktif dan tindakan berikutnya sesuai peran dan penugasan. | Buka pekerjaan yang ditugaskan atau lanjutkan tindakan yang menunggu. |
-| SPV Design | Sapaan dan pintasan sesuai izin. Tampilkan indikator pengajuan Creative yang menunggu jika ada. | Buka Dashboard Pimpinan atau antrean pengajuan. |
-| Manajer | Sapaan dan pintasan sesuai izin. Tampilkan indikator pengajuan Creative yang menunggu jika ada. | Buka Dashboard Pimpinan atau antrean pengajuan. |
+| SPV Design | Sapaan dan pintasan sesuai izin. Tampilkan indikator pengajuan Creative yang menunggu jika ada. | Buka Management Dashboard (/management/) atau section Creative Approvals di dalamnya. |
+| Manajer | Sapaan dan pintasan sesuai izin. Tampilkan indikator pengajuan Creative yang menunggu jika ada. | Buka Management Dashboard (/management/) atau section Creative Approvals di dalamnya. |
 | Admin | Sapaan dan pintasan sesuai izin. | Buka Dashboard Admin untuk melihat status layanan dan gangguan. |
 | User dengan izin Assessment HRD | Home User. | Dapat membuka bagian HRD pada Assessment sesuai izin tambahan. |
 
@@ -28,7 +28,7 @@ Ringkasan performa dan nilai dibaca pada halaman detail yang menampilkan periode
 
 ## Rancangan awal Home pimpinan Creative
 
-Manajer dan SPV memakai susunan Home yang sama. Prioritaskan sapaan, pintasan ke Dashboard Pimpinan, dan indikator singkat jika ada pengajuan Creative yang menunggu. Isi navigasi tetap mengikuti izin. Detail antrean, pekerjaan tim, dan ringkasan performa dibaca melalui Dashboard Pimpinan sesuai cakupan masing-masing.
+Manajer dan SPV memakai susunan Home yang sama. Prioritaskan sapaan, pintasan ke Management Dashboard (/management/), dan indikator singkat jika ada pengajuan Creative yang menunggu. Indikator atau deep link persetujuan membuka section Creative Approvals di dashboard sesuai izin, bukan route independen. Isi navigasi tetap mengikuti izin. Detail antrean, pekerjaan tim, dan ringkasan performa dibaca melalui Dashboard Pimpinan sesuai cakupan masing-masing.
 
 ## Rancangan awal Home Admin
 

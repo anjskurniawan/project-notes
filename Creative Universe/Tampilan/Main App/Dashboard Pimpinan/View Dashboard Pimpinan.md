@@ -4,11 +4,11 @@
 
 ## Tujuan
 
-Menyajikan hal yang perlu ditangani Manajer dan SPV Design sesuai cakupan.
+Management Dashboard (/management/) menyajikan hal yang perlu ditangani Manajer dan SPV Design sesuai cakupan. Nama view frontend adalah Management Dashboard; nama catatan Dashboard Pimpinan dipertahankan sebagai rujukan domain.
 
 ## Susunan awal yang diusulkan
 
-CMP-034 Panel Antrean Keputusan mengumpulkan jalur tindakan yang relevan. CMP-035 Panel Rekam Kerja Creative merangkum aktivitas. CMP-033 Daftar dan Detail Tiket dapat dipakai untuk antrean dukungan bersama.
+CMP-034 Panel Antrean Keputusan mengumpulkan jalur tindakan yang relevan. Creative Approvals berada di dalam Management Dashboard sebagai section yang memakai kembali view persetujuan pada Admin Dashboard. Antrean, detail, dan keputusan mengikuti izin pemeriksa; tidak ada route persetujuan independen. CMP-035 Panel Rekam Kerja Creative merangkum aktivitas. CMP-033 Daftar dan Detail Tiket dapat dipakai untuk antrean dukungan bersama.
 
 ## Susunan awal Dashboard Pimpinan
 
