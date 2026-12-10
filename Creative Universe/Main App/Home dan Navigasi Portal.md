@@ -36,7 +36,7 @@ Home Admin berisi sapaan dan pintasan ke Dashboard Admin serta fitur lain yang d
 
 ## Navigasi portal
 
-Navbar dipakai bersama pada halaman portal yang sudah login. Tampilkan Home, menu **Aplikasi**, Messages, Notifikasi, dan menu Akun sesuai izin. Tautan dashboard tersedia untuk peran yang berhak. Menu Akun mengelompokkan profil, pengaturan, bantuan, dan keluar. Menu Aplikasi dapat dibuka dari halaman mana pun yang memakai navbar, termasuk lewat keyboard atau ketukan.
+Navbar dipakai bersama pada halaman portal yang sudah login. Tampilkan Home, menu **Aplikasi**, Messages, Notifikasi, dan menu Akun sesuai izin. Tautan dashboard tersedia untuk peran yang berhak. Menu Akun mengelompokkan My Profile (/account/), Settings (/account/settings/), bantuan, dan keluar. Perubahan divisi yang diizinkan berada di Settings, tanpa route atau menu halaman Departemen tersendiri. Menu Aplikasi dapat dibuka dari halaman mana pun yang memakai navbar, termasuk lewat keyboard atau ketukan.
 
 Daftar aplikasi Home dan menu Aplikasi memakai katalog yang sama. Aplikasi yang bisa dibuka memiliki tautan. Aplikasi yang biasanya diizinkan tetapi sementara dinonaktifkan dapat tampil dengan keterangan dan tanpa tautan aktif. Aplikasi yang belum dirilis atau di luar izin pengguna disembunyikan. Jika pengguna belum punya aplikasi, tetap sediakan fitur portal yang dapat dipakai. Favorit dan riwayat aplikasi ditunda.
 

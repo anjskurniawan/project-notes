@@ -4,6 +4,13 @@
 
 Pengguna membuka Pengaturan Akun untuk mengelola profilnya sendiri, melihat aktivitas keamanan, serta memilih bahasa dan tema. User yang memilih divisi di luar Creative dapat langsung membuka Pengaturan Akun setelah onboarding lengkap. Definisi dan sumber atribut ada di Pengelolaan Akun. Pengelolaan akun orang lain dibuka dari dashboard sesuai peran pengelola dan wewenang pada akun target.
 
+## Pembagian view akun (disetujui 10 Desember 2026)
+
+- **My Profile** (/account/): melihat informasi profil sendiri, termasuk identitas, kontak, divisi, role, dan status akun. Tidak menyediakan aksi edit langsung.
+- **Settings** (/account/settings/): mengelola atribut profil yang diizinkan, foto profil, divisi, keamanan, sesi perangkat, riwayat login, tema dan bahasa. Divisi tidak memiliki route tersendiri.
+
+Pembagian view ini berlaku untuk rancangan frontend Main App. Aturan sumber atribut, kepemilikan akun, perubahan divisi, role, dan akses tetap mengikuti Pengelolaan Akun. Catatan implementasi terminal dan pengujian terdahulu tetap menjadi riwayat, bukan kontrak routing terbaru. Detail tampilan mengikuti [[View Pengaturan Akun]].
+
 ## Profil
 
 Tampilkan nama lengkap, email, nomor WhatsApp, username, divisi, dan foto profil. Username Doran mengikuti API dan hanya dapat dilihat di halaman ini. Untuk atribut lain, server menentukan kolom yang boleh diubah menurut sumber akun. User non-Creative dapat langsung memilih dan menyimpan divisi non-Creative lain dari katalog di Pengaturan Akun. Perannya tetap User. Pilihan Creative tidak tersedia di pemilih ini. Perpindahan ke Creative dilakukan oleh Manajer Creative Production, SPV Creative Designer, atau Admin. Akses Creative langsung aktif saat perpindahan dan peran yang dipilih tersimpan. Koreksi username lokal mengikuti pengelolaan akun Admin. Username Doran tetap mengikuti sumber.

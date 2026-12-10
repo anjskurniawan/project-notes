@@ -10,7 +10,7 @@ Dokumentasi tampilan portal disusun per komponen. Cari komponen melalui Katalog 
 | [[View Home dan Navigasi]] | Home sesuai peran dan jalur ke fitur atau modul | Home dan Navigasi Portal |
 | [[View Messages]] | Percakapan langsung, grup task, dan percakapan tiket | Percakapan Langsung dan Grup Task |
 | [[View Pusat Notifikasi]] | Daftar notifikasi, status baca, dan tautan tujuan | Pusat Notifikasi |
-| [[View Pengaturan Akun]] | Profil, keamanan, sesi perangkat, dan preferensi | Pengaturan Akun |
+| [[View Pengaturan Akun]] | My Profile (informasi akun) dan Settings (pengelolaan profil, divisi, keamanan, sesi perangkat, dan preferensi) | Pengaturan Akun |
 | [[View Help and Support]] | Panduan, pelaporan kendala, dan riwayat tiket | Help and Support |
 | [[View Dashboard Pimpinan]] | Tampilan untuk Manajer dan SPV Design sesuai cakupan | Dashboard Pimpinan Creative |
 | [[View Dashboard Admin]] | Tampilan status layanan, audit, pengelolaan akun, dan maintenance | Dashboard Admin dan Operasional |
@@ -37,13 +37,16 @@ Frontend lokal 1 Desember 2026 memakai elemen HTML bawaan untuk memeriksa fungsi
 | /onboarding/ | CMP-030 Form Onboarding |
 | /onboarding/status/ | CMP-031 Panel Status Persetujuan |
 | / | [[View Home dan Navigasi]] |
-| /profile/, /account/settings/, /account/department/ | [[View Pengaturan Akun]] serta profil, sesi, dan perubahan departemen |
+| /account/ | My Profile — informasi akun sendiri (lihat [[View Pengaturan Akun]]) |
+| /account/settings/ | Settings — pengelolaan akun sendiri, termasuk divisi (lihat [[View Pengaturan Akun]]) |
 | /messages/ | [[View Messages]] |
 | /notifications/ | [[View Pusat Notifikasi]] |
 | /support/ | [[View Help and Support]] |
 | /creative-approvals/ | Antrean dan keputusan persetujuan Creative |
 | /admin/, /admin/accounts/ | [[View Dashboard Admin]] serta pengelolaan akun |
 | /creative-leadership/ | [[View Dashboard Pimpinan]] |
+
+Keputusan routing akun 10 Desember 2026: /account/ menjadi halaman utama domain Account. Settings berada di /account/settings/. Divisi merupakan bagian Settings, bukan halaman atau route tersendiri. Rancangan ini menggantikan route profil dan departemen terpisah pada antarmuka pengujian sebelumnya; implementasi frontend belum diperbarui.
 
 Setiap URL memiliki halaman App Router sendiri. Navigasi portal memakai tautan, dan layout privat memakai sesi serta daftar aksi dari API Home. Rancangan visual tiap view tetap mengikuti catatan pemiliknya.
 

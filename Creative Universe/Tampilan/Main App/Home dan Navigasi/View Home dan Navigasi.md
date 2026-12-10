@@ -45,6 +45,6 @@ Home berada di /. Navbar menautkan ke halaman fitur berdasarkan daftar actions d
 
 Pada halaman Home, navigasi membungkus sesuai lebar layar. Ringkasan memakai grid responsif. Katalog modul tampil di panel di bawah tombol Modul portal saat kursor diarahkan ke tombol. Nama dan status modul ditampilkan sebagai daftar berpoin. Panel juga bisa dibuka lewat ketukan atau keyboard dan ditutup dengan Escape. Pemeriksaan tujuan tautan, status katalog, respons API Home, dan muat ulang sesi tersedia di halaman privat /backend-checks/. Home menampilkan navigasi, ringkasan, dan daftar modul sesuai akses akun.
 
-Navbar mengelompokkan Profil dan sesi, Pengaturan akun, Departemen jika tersedia, Bantuan dan tiket, serta Keluar di menu Akun. Dashboard Admin dan Pengelolaan akun Admin dikelompokkan di menu Admin sesuai izin sesi. Tautan fitur utama tetap langsung terlihat.
+Pada antarmuka pengujian HTML sebelumnya, Navbar mengelompokkan Profil dan sesi, Pengaturan akun, Departemen jika tersedia, Bantuan dan tiket, serta Keluar di menu Akun. Untuk rancangan terbaru, gunakan My Profile (/account/) dan Settings (/account/settings/); pengelolaan divisi dan sesi berada di Settings, tanpa tujuan halaman Departemen terpisah. Dashboard Admin dan Pengelolaan akun Admin dikelompokkan di menu Admin sesuai izin sesi. Tautan fitur utama tetap langsung terlihat.
 
 Semua halaman privat memakai layout dan menu portal yang sama. Muat ulang sesi dan izin tersedia pada /backend-checks/. Pemohon dapat memeriksa keputusan terbaru langsung dari /onboarding/status/.
